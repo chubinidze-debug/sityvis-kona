@@ -46,7 +46,7 @@ export const TRANSLATIONS = {
     phPassword: '••••',
     lblAvatar: 'აირჩიე ავატარი',
     btnLoginSubmit: 'შესვლა',
-    btnRegisterSubmit: 'ანგარიშის შექმნა (+100 ⭐)',
+    btnRegisterSubmit: 'ანგარიშის შექმნა (+50 ⭐)',
     btnGuestPlay: 'სტუმრად თამაში',
     accountSummaryTitle: 'ჩემი პროფილი',
     accountLogout: 'გასვლა / სხვა ანგარიში',
@@ -90,9 +90,9 @@ export const TRANSLATIONS = {
 
     // Help Modal
     helpTitle: 'როგორ ვითამაშოთ',
-    helpIntro: 'დააკვირდი ფოტოს და ასოებიდან ააწყვე ის ქართული სიტყვა, რომელსაც ფოტო ასოცირდება.',
+    helpIntro: 'დააკვირდი ორივე ფოტოს და ასოებიდან ააწყვე ის ქართული სიტყვა, რომელსაც ისინი ასოცირდება.',
     helpItem1: '• ყოველ გამოცნობილ სიტყვაზე იღებ ქულებს (⭐), დახმარების გარეშე გამოცნობასა და სერიებზე კი დამატებითი ბონუსები გემატება.',
-    helpItem2: '• ქულებით შეგიძლია იყიდო 4 დახმარება: „მინიშნება“ (20 ⭐), „პირველი ასო“ (25 ⭐), „ზედმეტი ასოები“ (30 ⭐) და „მეორე ფოტო“ (40 ⭐).',
+    helpItem2: '• ქულებით შეგიძლია იყიდო 3 დახმარება: „მინიშნება“ (20 ⭐), „პირველი ასო“ (25 ⭐) და „ზედმეტი ასოები“ (30 ⭐).',
     helpItem3: '• ლეველები იყოფა 4 სირთულედ: დამწყები, საშუალო, რთული და ოსტატი.',
 
     // Settings & Install Modals
@@ -153,7 +153,7 @@ export const TRANSLATIONS = {
     phPassword: '••••',
     lblAvatar: 'Pick an Avatar',
     btnLoginSubmit: 'Sign In',
-    btnRegisterSubmit: 'Create Account (+100 ⭐)',
+    btnRegisterSubmit: 'Create Account (+50 ⭐)',
     btnGuestPlay: 'Play as Guest',
     accountSummaryTitle: 'My Profile',
     accountLogout: 'Log Out / Switch Account',
@@ -197,9 +197,9 @@ export const TRANSLATIONS = {
 
     // Help Modal
     helpTitle: 'How to Play',
-    helpIntro: 'Look at the photo and assemble the Georgian word associated with it using the letter tiles.',
+    helpIntro: 'Look at both photos and assemble the Georgian word they represent using the letter tiles.',
     helpItem1: '• Earn points (⭐) for every word solved, plus extra bonuses for streaks and solving without hints.',
-    helpItem2: '• Spend points on 4 hints: "Text Clue" (20 ⭐), "1st Letter" (25 ⭐), "Trim Letters" (30 ⭐), and "2nd Photo" (40 ⭐).',
+    helpItem2: '• Spend points on 3 hints: "Text Clue" (20 ⭐), "1st Letter" (25 ⭐), and "Trim Letters" (30 ⭐).',
     helpItem3: '• 60 progressive levels across 4 tiers: Beginner, Intermediate, Hard, and Master.',
 
     // Settings & Install Modals

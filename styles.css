@@ -383,24 +383,26 @@ body {
 /* Hint Bar */
 .hint-bar {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .hint-action-btn {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 4px;
-  padding: 5px 8px;
+  padding: 6px 4px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
   transition: border-color 0.15s ease, transform 0.1s ease;
 }
@@ -1184,7 +1186,7 @@ body {
 
 @media (max-height: 700px) {
   .photo-stage {
-    max-height: 158px;
+    max-height: 175px;
   }
   .tray-tile {
     height: 36px;

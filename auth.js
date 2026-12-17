@@ -5,12 +5,12 @@ const AUTH_STORAGE_KEY = 'sityvis_kona_auth_v2';
 export const AVATARS = ['🦊', '🦁', '🦉', '🐺', '🦅', '🐼', '🌟', '🔥', '🏔️', '🎭'];
 
 const BENCHMARK_PLAYERS = [
-  { username: 'nino_k', displayName: 'ნინო', avatar: '🦉', totalEarned: 1850, solvedCount: 42, bestStreak: 14, isBenchmark: true },
-  { username: 'giorgi_t', displayName: 'გიორგი', avatar: '🦅', totalEarned: 1420, solvedCount: 33, bestStreak: 11, isBenchmark: true },
-  { username: 'mariami_m', displayName: 'მარიამი', avatar: '🌟', totalEarned: 980, solvedCount: 24, bestStreak: 8, isBenchmark: true },
-  { username: 'luka_g', displayName: 'ლუკა', avatar: '🐺', totalEarned: 640, solvedCount: 16, bestStreak: 6, isBenchmark: true },
-  { username: 'ana_b', displayName: 'ანა', avatar: '🦊', totalEarned: 390, solvedCount: 9, bestStreak: 4, isBenchmark: true },
-  { username: 'daviti_s', displayName: 'დავითი', avatar: '🦁', totalEarned: 210, solvedCount: 4, bestStreak: 3, isBenchmark: true },
+  { username: 'nino_k', displayName: 'ნინო', avatar: '🦉', totalEarned: 1120, solvedCount: 44, bestStreak: 14, isBenchmark: true },
+  { username: 'giorgi_t', displayName: 'გიორგი', avatar: '🦅', totalEarned: 860, solvedCount: 35, bestStreak: 11, isBenchmark: true },
+  { username: 'mariami_m', displayName: 'მარიამი', avatar: '🌟', totalEarned: 580, solvedCount: 24, bestStreak: 8, isBenchmark: true },
+  { username: 'luka_g', displayName: 'ლუკა', avatar: '🐺', totalEarned: 370, solvedCount: 16, bestStreak: 6, isBenchmark: true },
+  { username: 'ana_b', displayName: 'ანა', avatar: '🦊', totalEarned: 210, solvedCount: 9, bestStreak: 4, isBenchmark: true },
+  { username: 'daviti_s', displayName: 'დავითი', avatar: '🦁', totalEarned: 115, solvedCount: 4, bestStreak: 3, isBenchmark: true },
 ];
 
 function loadStore() {
@@ -71,8 +71,8 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     salt,
     passwordHash,
     isGuest,
-    points: 100,
-    totalEarned: 100,
+    points: 50,
+    totalEarned: 50,
     currentLevelIdx: 0,
     solvedIds: [],
     streak: 0,

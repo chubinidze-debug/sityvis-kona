@@ -116,12 +116,11 @@ function buildTrayForLevel(level) {
 
 function getLevelHints(levelId) {
   if (!currentUser || !currentUser.levelHints) {
-    return { firstLetter: false, secondPhoto: false, removedDistractors: false, textClue: false };
+    return { firstLetter: false, removedDistractors: false, textClue: false };
   }
   const saved = currentUser.levelHints[levelId] || {};
   return {
     firstLetter: Boolean(saved.firstLetter),
-    secondPhoto: Boolean(saved.secondPhoto),
     removedDistractors: Boolean(saved.removedDistractors),
     textClue: Boolean(saved.textClue),
   };
@@ -186,19 +185,21 @@ function startLevel(idx, { animatePhoto = false } = {}) {
     applyRemovedDistractors();
   }
 
-  renderPhotos(level, hints, animatePhoto);
-  preloadNextLevelPhoto(activeLevelIdx + 1);
+  renderPhotos(level);
+  preloadNextLevelPhotos(activeLevelIdx + 1);
   renderAll();
 }
 
-function preloadNextLevelPhoto(nextIdx) {
+function preloadNextLevelPhotos(nextIdx) {
   if (nextIdx >= 0 && nextIdx < LEVELS.length) {
-    const img = new Image();
-    img.src = LEVELS[nextIdx].photo1;
+    const img1 = new Image();
+    img1.src = LEVELS[nextIdx].photo1;
+    const img2 = new Image();
+    img2.src = LEVELS[nextIdx].photo2;
   }
 }
 
-function renderPhotos(level, hints, animateSecond = false) {
+function renderPhotos(level) {
   const img1 = document.getElementById('img-photo-1');
   const shimmer1 = document.getElementById('shimmer-1');
   shimmer1.classList.remove('hidden');
@@ -209,39 +210,14 @@ function renderPhotos(level, hints, animateSecond = false) {
     shimmer1.classList.add('hidden');
   }
 
-  const card2 = document.getElementById('photo-card-2');
-  const lockOverlay = document.getElementById('photo-2-lock');
-  const shimmer2 = document.getElementById('shimmer-2');
   const img2 = document.getElementById('img-photo-2');
-  const tag2 = document.getElementById('tag-photo-2');
-  const zoom2 = document.getElementById('zoom-badge-2');
-
-  card2.classList.remove('unlocked-flip');
-  if (hints.secondPhoto) {
-    card2.classList.remove('locked');
-    lockOverlay.classList.add('hidden');
-    img2.classList.remove('hidden');
-    tag2.classList.remove('hidden');
-    zoom2.classList.remove('hidden');
-    shimmer2.classList.remove('hidden');
-    img2.onload = () => shimmer2.classList.add('hidden');
-    img2.onerror = () => shimmer2.classList.add('hidden');
-    img2.src = level.photo2;
-    if (img2.complete && img2.naturalWidth > 0) {
-      shimmer2.classList.add('hidden');
-    }
-    if (animateSecond) {
-      void card2.offsetWidth;
-      card2.classList.add('unlocked-flip');
-    }
-  } else {
-    card2.classList.add('locked');
-    lockOverlay.classList.remove('hidden');
+  const shimmer2 = document.getElementById('shimmer-2');
+  shimmer2.classList.remove('hidden');
+  img2.onload = () => shimmer2.classList.add('hidden');
+  img2.onerror = () => shimmer2.classList.add('hidden');
+  img2.src = level.photo2;
+  if (img2.complete && img2.naturalWidth > 0) {
     shimmer2.classList.add('hidden');
-    img2.classList.add('hidden');
-    img2.removeAttribute('src');
-    tag2.classList.add('hidden');
-    zoom2.classList.add('hidden');
   }
 }
 
@@ -326,12 +302,6 @@ function renderHud() {
   btnLetter.disabled = Boolean(hints.firstLetter);
   costLetter.textContent = hints.firstLetter ? t('hintUsedBadge') : `${HINT_PRICES.firstLetter} ⭐`;
 
-  const btnPhoto = document.getElementById('btn-hint-photo');
-  const costPhoto = document.getElementById('badge-cost-photo');
-  btnPhoto.classList.toggle('used', Boolean(hints.secondPhoto));
-  btnPhoto.disabled = Boolean(hints.secondPhoto);
-  costPhoto.textContent = hints.secondPhoto ? t('hintUsedBadge') : `${HINT_PRICES.secondPhoto} ⭐`;
-
   const btnTrim = document.getElementById('btn-hint-trim');
   const costTrim = document.getElementById('badge-cost-trim');
   btnTrim.classList.toggle('used', Boolean(hints.removedDistractors));
@@ -362,10 +332,7 @@ function applyPrefsAndTranslations() {
 
   document.getElementById('tag-photo-1').textContent = t('photo1Label');
   document.getElementById('tag-photo-2').textContent = t('photo2Label');
-  document.getElementById('lbl-locked-title').textContent = t('lockedPhotoTitle');
-  document.getElementById('lbl-locked-cta').textContent = t('lockedPhotoCta', HINT_PRICES.secondPhoto);
   document.getElementById('lbl-hint-letter').textContent = t('hintFirstLetter');
-  document.getElementById('lbl-hint-photo').textContent = t('hintSecondPhoto');
   document.getElementById('lbl-hint-trim').textContent = t('hintRemoveWrong');
   document.getElementById('lbl-hint-clue').textContent = t('hintTextClue');
   document.getElementById('lbl-clear').textContent = t('btnClear');
@@ -534,7 +501,7 @@ function handleLevelWin(level) {
   const hints = getLevelHints(level.id);
   const alreadySolved = (currentUser.solvedIds || []).includes(level.id);
   const usedAnyHint = Boolean(
-    hints.firstLetter || hints.secondPhoto || hints.removedDistractors || hints.textClue
+    hints.firstLetter || hints.removedDistractors || hints.textClue
   );
 
   let breakdown = [];
@@ -542,10 +509,10 @@ function handleLevelWin(level) {
 
   if (!alreadySolved) {
     const baseReward = tier.baseReward;
-    const noHintBonus = usedAnyHint ? 0 : 10;
-    const streakBonus = Math.min(30, (currentUser.streak || 0) * 5);
+    const noHintBonus = usedAnyHint ? 0 : 5;
+    const streakBonus = Math.min(15, (currentUser.streak || 0) * 2);
     const nextSolvedCount = (currentUser.solvedIds?.length || 0) + 1;
-    const milestoneBonus = nextSolvedCount % 5 === 0 ? 50 : 0;
+    const milestoneBonus = nextSolvedCount % 5 === 0 ? 25 : 0;
 
     totalAdded = baseReward + noHintBonus + streakBonus + milestoneBonus;
     breakdown.push({ label: t('rewardBase'), value: `+${baseReward} ⭐` });
@@ -674,35 +641,6 @@ function buyFirstLetterHint() {
   if (currentSlots.every((s) => s !== null)) {
     checkAnswer();
   }
-}
-
-function buySecondPhotoHint() {
-  if (isLevelLockedAnim) return;
-  const level = LEVELS[activeLevelIdx];
-  const hints = getLevelHints(level.id);
-  if (hints.secondPhoto) {
-    openZoomModal(level.photo2, t('photo2Label'));
-    return;
-  }
-  const price = HINT_PRICES.secondPhoto;
-  if ((currentUser?.points || 0) < price) {
-    soundFX.playError();
-    showToast(t('notEnoughPoints', price));
-    return;
-  }
-
-  currentUser = saveCurrentUser((u) => {
-    u.points -= price;
-    u.hintsUsed = (u.hintsUsed || 0) + 1;
-    u.levelHints = u.levelHints || {};
-    u.levelHints[level.id] = { ...(u.levelHints[level.id] || {}), secondPhoto: true };
-    return u;
-  });
-
-  soundFX.playHintBuy();
-  showToast(t('boughtSecondPhoto'));
-  renderPhotos(level, getLevelHints(level.id), true);
-  renderHud();
 }
 
 function buyRemoveDistractorsHint() {
@@ -1033,18 +971,11 @@ function wireEvents() {
     openZoomModal(LEVELS[activeLevelIdx].photo1, t('photo1Label'));
   });
   document.getElementById('photo-card-2').addEventListener('click', () => {
-    const level = LEVELS[activeLevelIdx];
-    const hints = getLevelHints(level.id);
-    if (hints.secondPhoto) {
-      openZoomModal(level.photo2, t('photo2Label'));
-    } else {
-      buySecondPhotoHint();
-    }
+    openZoomModal(LEVELS[activeLevelIdx].photo2, t('photo2Label'));
   });
 
   // Hints & Tray Controls
   document.getElementById('btn-hint-letter').addEventListener('click', buyFirstLetterHint);
-  document.getElementById('btn-hint-photo').addEventListener('click', buySecondPhotoHint);
   document.getElementById('btn-hint-trim').addEventListener('click', buyRemoveDistractorsHint);
   document.getElementById('btn-hint-clue').addEventListener('click', buyTextClueHint);
   document.getElementById('btn-clear').addEventListener('click', clearUnlockedSlots);

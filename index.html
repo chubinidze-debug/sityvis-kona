@@ -71,7 +71,7 @@
 
       <div class="points-pill" id="btn-points-info" title="Points">
         <span class="coin-star">⭐</span>
-        <span id="hud-points">100</span>
+        <span id="hud-points">50</span>
       </div>
 
       <div class="header-actions">
@@ -98,7 +98,7 @@
     <!-- Toast Container -->
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-    <!-- Photo Stage (1st Photo + Locked/Unlocked 2nd Photo) -->
+    <!-- Photo Stage (Both Association Photos Open) -->
     <section class="photo-stage" id="photo-stage" aria-label="Association Photos">
       <div class="photo-card" id="photo-card-1">
         <div class="photo-shimmer" id="shimmer-1"></div>
@@ -107,28 +107,19 @@
         <span class="zoom-badge" aria-hidden="true">🔍</span>
       </div>
 
-      <div class="photo-card locked" id="photo-card-2">
-        <div class="photo-locked-overlay" id="photo-2-lock">
-          <span class="lock-icon">🔒</span>
-          <span class="lock-title" id="lbl-locked-title">მეორე ფოტო</span>
-          <span class="lock-price" id="lbl-locked-cta">გახსნა · 40 ⭐</span>
-        </div>
-        <div class="photo-shimmer hidden" id="shimmer-2"></div>
-        <img id="img-photo-2" class="hidden" alt="Association clue 2" loading="lazy" decoding="async" />
-        <span class="photo-tag hidden" id="tag-photo-2">ფოტო 2</span>
-        <span class="zoom-badge hidden" id="zoom-badge-2" aria-hidden="true">🔍</span>
+      <div class="photo-card" id="photo-card-2">
+        <div class="photo-shimmer" id="shimmer-2"></div>
+        <img id="img-photo-2" alt="Association clue 2" loading="eager" decoding="async" />
+        <span class="photo-tag" id="tag-photo-2">ფოტო 2</span>
+        <span class="zoom-badge" aria-hidden="true">🔍</span>
       </div>
     </section>
 
-    <!-- Paid Hint Bar (2x2 Grid) -->
+    <!-- Paid Hint Bar (3 Hints) -->
     <div class="hint-bar">
       <button class="hint-action-btn" id="btn-hint-letter" type="button">
         <span class="hint-left">🔤 <span id="lbl-hint-letter">პირველი ასო</span></span>
         <span class="hint-cost" id="badge-cost-letter">25 ⭐</span>
-      </button>
-      <button class="hint-action-btn" id="btn-hint-photo" type="button">
-        <span class="hint-left">🖼️ <span id="lbl-hint-photo">მეორე ფოტო</span></span>
-        <span class="hint-cost" id="badge-cost-photo">40 ⭐</span>
       </button>
       <button class="hint-action-btn" id="btn-hint-trim" type="button">
         <span class="hint-left">✂️ <span id="lbl-hint-trim">ზედმეტი ასოები</span></span>
@@ -233,7 +224,7 @@
               <span id="lbl-reg-avatar">აირჩიე ავატარი</span>
               <div class="avatar-picker" id="avatar-picker"></div>
             </div>
-            <button class="primary-btn full-width" id="btn-register-submit" type="submit">ანგარიშის შექმნა (+100 ⭐)</button>
+            <button class="primary-btn full-width" id="btn-register-submit" type="submit">ანგარიშის შექმნა (+50 ⭐)</button>
           </form>
 
           <div class="divider-or"><span>ან</span></div>

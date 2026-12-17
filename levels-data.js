@@ -5,7 +5,6 @@ export const GEORGIAN_LETTERS = 'აბგდევზთიკლმნოპ�
 
 export const HINT_PRICES = {
   firstLetter: 25,
-  secondPhoto: 40,
   removeDistractors: 30,
   textClue: 20,
 };
@@ -15,28 +14,28 @@ export const DIFFICULTY_TIERS = {
     id: 'beginner',
     ka: 'დამწყები',
     en: 'Beginner',
-    baseReward: 25,
+    baseReward: 12,
     color: '#10b981',
   },
   intermediate: {
     id: 'intermediate',
     ka: 'საშუალო',
     en: 'Intermediate',
-    baseReward: 35,
+    baseReward: 16,
     color: '#38bdf8',
   },
   hard: {
     id: 'hard',
     ka: 'რთული',
     en: 'Hard',
-    baseReward: 45,
+    baseReward: 22,
     color: '#f59e0b',
   },
   master: {
     id: 'master',
     ka: 'ოსტატი',
     en: 'Master',
-    baseReward: 60,
+    baseReward: 30,
     color: '#f43f5e',
   },
 };
