@@ -1,7 +1,7 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=15';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=15';
-import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=15';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=15';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=16';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=16';
+import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=16';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=16';
 import {
   DUEL_TOPICS,
   DUEL_COUNTS,
@@ -12,7 +12,7 @@ import {
   TURKISH_SERIES_QUESTIONS,
   // [TEMP_TURKISH_END]
   buildDuelDeck,
-} from './duel-data.js?v=15';
+} from './duel-data.js?v=16';
 import {
   createDuelRoom,
   joinDuelRoom,
@@ -22,7 +22,7 @@ import {
   rematchDuelRoom,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=15';
+} from './live-duel.js?v=16';
 import {
   getUserRank,
   getNextRank,
@@ -31,11 +31,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=15';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=15';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=15';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=15';
-import { soundFX } from './sound.js?v=15';
+} from './progression.js?v=16';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=16';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=16';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=16';
+import { soundFX } from './sound.js?v=16';
 import {
   AVATARS,
   getCurrentUser,
@@ -50,7 +50,7 @@ import {
   totalSolvedCount,
   syncAccountToCloud,
   recordSeenQuizIds,
-} from './auth.js?v=15';
+} from './auth.js?v=16';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS, ...EXTRA_PHOTO_LEVELS];
@@ -3989,7 +3989,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=15')
+        .register('./sw.js?v=16')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
