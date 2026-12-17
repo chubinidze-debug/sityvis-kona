@@ -6,8 +6,8 @@ export const DUEL_TOPICS = [
     icon: '🎲',
     ka: 'შერეული (ყველა)',
     en: 'Mixed (All Topics)',
-    descKa: 'ფოტოები, ფეხბურთი, საქართველო და ზოგადი',
-    descEn: 'Photos, Football, Georgia & General',
+    descKa: 'ფოტოები, ფეხბურთი, ფილმები, საქართველო და ზოგადი',
+    descEn: 'Photos, Football, Movies, Georgia & General',
   },
   {
     id: 'football',
@@ -16,6 +16,14 @@ export const DUEL_TOPICS = [
     en: 'Football & Sports',
     descKa: '3-ნაწილიანი სახე, კარიერა, დოსიე, ქვიზი',
     descEn: '3-Split faces, Careers, Dossiers & Quiz',
+  },
+  {
+    id: 'movies',
+    icon: '🎬',
+    ka: 'ფილმები და სერიალები',
+    en: 'Movies & TV Series',
+    descKa: 'ოსკარები, ლეგენდარული კინო, ჰიტ-სერიალები და გმირები',
+    descEn: 'Oscars, Iconic Cinema, Hit TV Series & Characters',
   },
   {
     id: 'photos',
@@ -38,8 +46,8 @@ export const DUEL_TOPICS = [
     icon: '🧠',
     ka: 'ზოგადი ინტელექტი',
     en: 'General Knowledge',
-    descKa: 'მეცნიერება, მსოფლიო, კინო, გამოგონებები',
-    descEn: 'Science, World History, Cinema, Inventions',
+    descKa: 'მეცნიერება, მსოფლიო, გამოგონებები, ლოგიკა',
+    descEn: 'Science, World History, Inventions, Logic',
   },
 ];
 
@@ -80,13 +88,13 @@ export const GEORGIA_CULTURE_QUESTIONS = [
     ['თერგი', 'არაგვი', 'ალაზანი', 'იორი'], ['Tergi', 'Aragvi', 'Alazani', 'Iori'], 1),
   q('g12', 'ვინ დახატა „მეთევზე წითელ პერანგში“ და „აქტრისა მარგარიტა“?', 'Who painted "Fisherman in a Red Shirt" and "Actress Margarita"?',
     ['ლადო გუდიაშვილი', 'ნიკო ფიროსმანი', 'ელენე ახვლედიანი', 'დავით კაკაბაძე'], ['Lado Gudiashvili', 'Niko Pirosmani', 'Elene Akhvlediani', 'David Kakabadze'], 1),
-  q('g13', 'რომელ ნაწარმოებში მოქმედებენ პერსონაჟები კვაჭი, ლუარსაბი და დარეჯანი? — უფრო ზუსტად: ლუარსაბ თათქარიძე რომელი ნაწარმოების გმირია?', 'In which Ilia Chavchavadze novella is Luarsab Tatkaridze the main character?',
+  q('g13', 'ილია ჭავჭავაძის რომელ ნაწარმოებშია მთავარი გმირი ლუარსაბ თათქარიძე?', 'In which Ilia Chavchavadze novella is Luarsab Tatkaridze the main character?',
     ['მგზავრის წერილები', 'კაცია-ადამიანი?!', 'ოთარაანთ ქვრივი', 'გლახის ნაამბობი'], ['Letters of a Traveler', 'Is a Man a Human?!', "Otar's Widow", 'A Beggar’s Story'], 1),
   q('g14', 'სად მდებარეობს ვარძიის კლდეში ნაკვეთი სამონასტრო კომპლექსი?', 'In which Georgian region is the Vardzia cave monastery located?',
     ['სამცხე-ჯავახეთი', 'შიდა ქართლი', 'იმერეთი', 'მცხეთა-მთიანეთი'], ['Samtskhe-Javakheti', 'Shida Kartli', 'Imereti', 'Mtskheta-Mtianeti'], 0),
   q('g15', 'ვინ არის კომპოზიტორი ოპერისა „აბესალომ და ეთერი“?', 'Who composed the Georgian opera "Abesalom and Eteri"?',
     ['ზაქარია ფალიაშვილი', 'დიმიტრი არაყიშვილი', 'მელიტონ ბალანჩივაძე', 'გია ყანჩელი'], ['Zakaria Paliashvili', 'Dimitri Arakishvili', 'Meliton Balanchivadze', 'Giya Kancheli'], 0),
-  q('g16', 'რომელ ქალაქშია მსოფლიოში ერთ-ერთი უმოკლესი რკინიგზა? არა — საქართველოს რომელი ქალაქია „ოქროს საწმისის“ ლეგენდასთან დაკავშირებული (ძვ. ფაზისი)?', 'Which Georgian Black Sea city stands on the ancient Greek colony of Phasis?',
+  q('g16', 'საქართველოს შავიზღვისპირა რომელი ქალაქია აგებული უძველესი კოლხური ფაზისის ადგილზე?', 'Which Georgian Black Sea city stands on the ancient Greek colony of Phasis?',
     ['ბათუმი', 'ფოთი', 'ქობულეთი', 'სოხუმი'], ['Batumi', 'Poti', 'Kobuleti', 'Sokhumi'], 1),
   q('g17', 'რომელი წელი აღინიშნება საქართველოს პირველი დემოკრატიული რესპუბლიკის დამოუკიდებლობის გამოცხადებად (26 მაისი)?', 'In what year did the First Democratic Republic of Georgia declare independence on May 26?',
     ['1917', '1918', '1921', '1991'], ['1917', '1918', '1921', '1991'], 1),
@@ -114,7 +122,7 @@ export const GEORGIA_CULTURE_QUESTIONS = [
     ['ექვთიმე თაყაიშვილი', 'იაკობ გოგებაშვილი', 'კორნელი კეკელიძე', 'სიმონ ჯანაშია'], ['Ekvtime Takaishvili', 'Iakob Gogebashvili', 'Korneli Kekelidze', 'Simon Janashia'], 0),
   q('g29', 'რა ქვია შოთა რუსთაველის პოემის „ვეფხისტყაოსანი“ ინდოელ გმირს?', 'Who is the Indian prince protagonist of Shota Rustaveli’s "The Knight in the Panther’s Skin"?',
     ['ავთანდილი', 'ტარიელი', 'ფრიდონი', 'როსტევანი'], ['Avtandil', 'Tariel', 'Phridon', 'Rostevan'], 1),
-  q('g30', 'რომელ ქართულ ციფრს შეესაბამება ასომთავრული/ქართული ასო „მ“ (მანი) ანბანურ რიგში? — სხვა მარტივი/საინტერესო: რამდენი ასოა თანამედროვე ქართულ მხედრულ ანბანში?', 'How many letters are in the modern Georgian Mkhedruli alphabet?',
+  q('g30', 'რამდენი ასოა თანამედროვე ქართულ მხედრულ ანბანში?', 'How many letters are in the modern Georgian Mkhedruli alphabet?',
     ['30', '33', '35', '38'], ['30', '33', '35', '38'], 1),
 ];
 
@@ -165,7 +173,7 @@ export const GENERAL_KNOWLEDGE_QUESTIONS = [
     ['სერვერის შეცდომა', 'რესურსი ვერ მოიძებნა (Not Found)', 'აკრძალული წვდომა', 'წარმატებული მოთხოვნა'], ['Server Error', 'Not Found', 'Forbidden', 'Success'], 1),
   q('k23', 'რომელი ცხოველია ყველაზე დიდი ძუძუმწოვარი დედამიწაზე (და ისტორიაში)?', 'What is the largest mammal ever known to have lived on Earth?',
     ['აფრიკული სპილო', 'ლურჯი ვეშაპი', 'კაშალოტი', 'თეთრი ზვიგენი'], ['African Elephant', 'Blue Whale', 'Sperm Whale', 'Great White Shark'], 1),
-  q('k24', 'რომელი ქვეყანა მდებარეობს ორ კონტინენტზე და აქვს ყველაზე მეტი კუნძული მსოფლიოში? არა — რომელი ქალაქი დგას ორ კონტინენტზე (ევროპა და აზია)?', 'Which famous city spans both Europe and Asia across a strait?',
+  q('k24', 'რომელი ცნობილი მეგაპოლისი მდებარეობს ერთდროულად ორ კონტინენტზე — ევროპასა და აზიაში?', 'Which famous city spans both Europe and Asia across a strait?',
     ['ათენი', 'სტამბოლი', 'ბუქარესტი', 'თესალონიკი'], ['Athens', 'Istanbul', 'Bucharest', 'Thessaloniki'], 1),
   q('k25', 'რამდენი კბილი აქვს ზრდასრულ ადამიანს სრულ კომპლექტში (სიბრძნის კბილების ჩათვლით)?', 'How many permanent teeth does a full adult set have (including wisdom teeth)?',
     ['28', '30', '32', '34'], ['28', '30', '32', '34'], 2),
@@ -179,6 +187,91 @@ export const GENERAL_KNOWLEDGE_QUESTIONS = [
     ['ჰიგრომეტრი', 'ბარომეტრი', 'ანემომეტრი', 'თერმომეტრი'], ['Hygrometer', 'Barometer', 'Anemometer', 'Thermometer'], 1),
   q('k30', 'რომელი ქვეყნის ავტომობილის ბრენდია Volvo?', 'Which country originally founded the car brand Volvo?',
     ['გერმანია', 'შვედეთი', 'ნორვეგია', 'ფინეთი'], ['Germany', 'Sweden', 'Norway', 'Finland'], 1),
+];
+
+export const MOVIES_SERIES_QUESTIONS = [
+  q('m1', '🎬 „ნათლიაში“ (The Godfather) ვის ეკუთვნის ცნობილი ფრაზა: „შემოთავაზებას გავუკეთებ, რომელზეც უარს ვერ იტყვის“?', '🎬 In "The Godfather", who says "I’m gonna make him an offer he can’t refuse"?',
+    ['მაიკლ კორლეონე', 'ვიტო კორლეონე', 'სონი კორლეონე', 'ტომ ჰეიგენი'], ['Michael Corleone', 'Vito Corleone', 'Sonny Corleone', 'Tom Hagen'], 1),
+  q('m2', '🎬 ფილმ „დასაწყისში“ (Inception) რა ნივთია დომ კობის (დიკაპრიოს) ტოტემი?', '🎬 In "Inception", what object is Dom Cobb’s personal totem?',
+    ['ოქროს საათი', 'მეტალის ბზრიალა', 'სათამაშო კამათელი', 'ჭადრაკის ფიგურა'], ['Gold pocket watch', 'Metal spinning top', 'Loaded die', 'Chess piece'], 1),
+  q('m3', '🎬 „მატრიცაში“ (The Matrix) მორფეუსი ნეოს სიმართლის გასაგებად რომელი ფერის აბს სთავაზობს?', '🎬 In "The Matrix", which pill does Morpheus offer Neo to show him the truth?',
+    ['ლურჯი აბი', 'წითელი აბი', 'მწვანე აბი', 'თეთრი აბი'], ['Blue pill', 'Red pill', 'Green pill', 'White pill'], 1),
+  q('m4', '🎬 რა არის ფილმ „მებრძოლთა კლუბის“ (Fight Club) პირველი და მეორე წესი?', '🎬 What are the first and second rules of "Fight Club"?',
+    ['იბრძოლე ფეხსაცმლის გარეშე', 'არავის უთხრა მებრძოლთა კლუბზე', 'მხოლოდ ორი კაცი რინგზე', 'არ წააგო ღამით'], ['Fight without shoes', 'Do not talk about Fight Club', 'Only two guys to a fight', 'Never quit early'], 1),
+  q('m5', '🎬 „გაქცევა შოუშენკიდან“-ში სად მალავს ენდი დიუფრეინი კედლის გასათხრელ ჩაქუჩს?', '🎬 In "The Shawshank Redemption", where does Andy Dufresne hide his rock hammer?',
+    ['ლეიბის ქვეშ', 'ბიბლიის ფურცლებში', 'ჭადრაკის დაფაში', 'ფეხსაცმლის ყუთში'], ['Under his mattress', 'Inside a hollowed-out Bible', 'Inside a chess board', 'In a shoe box'], 1),
+  q('m6', '🎬 „ბნელ რაინდში“ (The Dark Knight) ვის მოუტანა ჯოკერის როლმა სიკვდილის შემდგომი ოსკარი?', '🎬 Who won a posthumous Oscar for playing the Joker in "The Dark Knight"?',
+    ['ხოაკინ ფენიქსი', 'ჰით ლეჯერი', 'ჯარედ ლეტო', 'ჯეკ ნიკოლსონი'], ['Joaquin Phoenix', 'Heath Ledger', 'Jared Leto', 'Jack Nicholson'], 1),
+  q('m7', '🎬 კვენტინ ტარანტინოს „მაკულატურაში“ (Pulp Fiction) რა დევს საიდუმლო ჩემოდანში ეკრანზე?', '🎬 In "Pulp Fiction", how is the inside of Marsellus Wallace’s mysterious briefcase shown?',
+    ['ბრილიანტები ჩანს', 'მხოლოდ ოქროსფერი ნათება', 'ფულის დასტები', 'ძველი საათი'], ['Diamonds visible', 'Only a golden glow', 'Stacks of cash', 'An antique watch'], 1),
+  q('m8', '🎬 რომელი რეჟისორის ფილმმა „პარაზიტი“ მოიგო 4 ოსკარი 2020 წელს?', '🎬 Who directed "Parasite", winner of 4 Academy Awards including Best Picture?',
+    ['პარკ ჩან-ვუკი', 'ბონგ ჯუნ-ჰო', 'ჰაიაო მიაძაკი', 'ვონგ კარ-ვაი'], ['Park Chan-wook', 'Bong Joon-ho', 'Hayao Miyazaki', 'Wong Kar-wai'], 1),
+  q('m9', '🎬 „ინტერსტელარში“ (Interstellar) რომელ პლანეტაზე უდრის 1 საათი დედამიწის 7 წელს?', '🎬 In "Interstellar", on which planet does 1 hour equal 7 Earth years?',
+    ['მანის პლანეტა', 'მილერის წყლის პლანეტა', 'ედმუნდსის პლანეტა', 'კუპერის სადგური'], ['Mann’s planet', 'Miller’s ocean planet', 'Edmunds’ planet', 'Cooper Station'], 1),
+  q('m10', '🎬 „ოპენჰაიმერში“ (2023) ვინ შეასრულა ჯ. რობერტ ოპენჰაიმერის მთავარი როლი?', '🎬 Who starred as J. Robert Oppenheimer in Christopher Nolan’s "Oppenheimer"?',
+    ['რობერტ დაუნი უმცროსი', 'კილიან მერფი', 'მეტ დეიმონი', 'რამი მალეკი'], ['Robert Downey Jr.', 'Cillian Murphy', 'Matt Damon', 'Rami Malek'], 1),
+  q('m11', '🎬 „ბეჭდების მბრძანებლის“ რომელ ნაწილმა მოიგო 11-დან 11-ვე ნომინირებული ოსკარი?', '🎬 Which "Lord of the Rings" film swept all 11 Oscars it was nominated for?',
+    ['ბეჭდის საძმო', 'ორი ციხე-კოშკი', 'მეფის დაბრუნება', 'ჰობიტი'], ['Fellowship of the Ring', 'The Two Towers', 'The Return of the King', 'The Hobbit'], 2),
+  q('m12', '🎬 „გლადიატორში“ რა ჰქვია რასელ ქროუს პერსონაჟს („მე მქვია ...“)?', '🎬 In "Gladiator", what is Russell Crowe’s general named?',
+    ['ტრაიანე', 'მაქსიმუს დეციმუს მერიდიუსი', 'კომოდუსი', 'პროქსიმო'], ['Trajan', 'Maximus Decimus Meridius', 'Commodus', 'Proximo'], 1),
+  q('m13', '🎬 „კრავთა დუმილში“ სულ რამდენი წუთი ჩანს ეკრანზე ოსკაროსანი ჰანიბალ ლექტერი (ენტონი ჰოპკინსი)?', '🎬 Roughly how much screentime did Anthony Hopkins have to win Best Actor in "The Silence of the Lambs"?',
+    ['დაახლ. 16 წუთი', 'დაახლ. 45 წუთი', 'დაახლ. 70 წუთი', 'დაახლ. 95 წუთი'], ['Around 16 minutes', 'Around 45 minutes', 'Around 70 minutes', 'Around 95 minutes'], 0),
+  q('m14', '🎬 ფილმ „ფორესტ გამპში“ რა ქვია ფორესტის კრევეტების გემს?', '🎬 In "Forrest Gump", what does Forrest name his shrimp boat?',
+    ['ბაბა (Bubba)', 'ჯენი (Jenny)', 'ალაბამა', 'დანი (Dan)'], ['Bubba', 'Jenny', 'Alabama', 'Dan'], 1),
+  q('m15', '🎬 „ტიტანიკში“ (1997) რამდენი ოსკარი მოიპოვა ფილმმა (რეკორდი გაიმეორა)?', '🎬 How many Oscars did James Cameron’s "Titanic" (1997) win?',
+    ['8', '9', '11', '13'], ['8', '9', '11', '13'], 2),
+  q('m16', '🎬 „ჰარი პოტერში“ რომელი ბაქნიდან გადის ჰოგვორტს-ექსპრესი ლონდონში?', '🎬 In "Harry Potter", from which platform does the Hogwarts Express depart?',
+    ['ბაქანი 7 ½', 'ბაქანი 9 ¾', 'ბაქანი 10 ¼', 'ბაქანი 13'], ['Platform 7 ½', 'Platform 9 ¾', 'Platform 10 ¼', 'Platform 13'], 1),
+  q('m17', '🎬 „კარიბის ზღვის მეკობრეებში“ რა ჰქვია კაპიტან ჯეკ ბეღურას ლეგენდარულ გემს?', '🎬 In "Pirates of the Caribbean", what is Captain Jack Sparrow’s ship called?',
+    ['მფრინავი ჰოლანდიელი', 'შავი მარგალიტი', 'დედოფალ ანას შურისძიება', 'ინტერსეპტორი'], ['Flying Dutchman', 'The Black Pearl', 'Queen Anne’s Revenge', 'The Interceptor'], 1),
+  q('m18', '🎬 ფილმ „დიუნში“ (Dune) რომელი უდაბნოს პლანეტიდან მოიპოვებენ „სანელებელს“ (Spice)?', '🎬 In "Dune", on which desert planet is the precious Spice Melange harvested?',
+    ['კალადანი', 'არაკისი', 'გიდი პრაიმი', 'ტატუინი'], ['Caladan', 'Arrakis', 'Giedi Prime', 'Tatooine'], 1),
+  q('m19', '🎬 „ავატარში“ (2009) რა ჰქვია პლანეტას/მთვარეს, სადაც ნავის ტომი ცხოვრობს?', '🎬 In James Cameron’s "Avatar", what is the habitable moon home to the Na’vi called?',
+    ['ელისიუმი', 'პანდორა', 'არაკისი', 'კრიპტონი'], ['Elysium', 'Pandora', 'Arrakis', 'Krypton'], 1),
+  q('m20', '🎬 „ჯოკერში“ (2019) რა პროფესიით მუშაობს ართურ ფლეკი ფილმის დასაწყისში?', '🎬 In "Joker" (2019), what is Arthur Fleck’s day job at the start of the film?',
+    ['ტაქსის მძღოლი', 'დაქირავებული კლოუნი', 'ბიბლიოთეკარი', 'საგაზეთო ჟურნალისტი'], ['Taxi driver', 'Party & sign-spinning clown', 'Librarian', 'Newspaper reporter'], 1),
+  q('m21', '🎬 ლეგენდარულ ქართულ ფილმში „შერეკილები“ ვის ეკუთვნის ფრაზა: „სიყვარული ვერტიკალურია და თანაც ბრუნვადი!“?', '🎬 Who directed the cult Georgian sci-fi comedy "The Eccentrics" (Sherekilebi)?',
+    ['გიორგი დანელია', 'ელდარ შენგელაია', 'ოთარ იოსელიანი', 'თენგიზ აბულაძე'], ['Georgiy Daneliya', 'Eldar Shengelaia', 'Otar Iosseliani', 'Tengiz Abuladze'], 1),
+  q('m22', '🎬 ქართულ ფილმ „მიმინოში“ რა ვერტმფრენზე და თვითმფრინავზე მუშაობს ვალიკო მიზანდარი?', '🎬 In "Mimino", what is the nickname & profession of Vakhtang Kikabidze’s hero?',
+    ['მეზღვაური (კაპიტანი)', 'მფრინავი („მიმინო“)', 'მეღვინე', 'მხატვარი'], ['Sea captain', 'Helicopter & airline pilot', 'Winemaker', 'Painter'], 1),
+
+  // TV Series (m23..m40)
+  q('m23', '📺 სერიალ „Breaking Bad“-ში რა მეტსახელს ირქმევს უოლტერ უაიტი?', '📺 In "Breaking Bad", what alias does Walter White adopt?',
+    ['აინშტაინი', 'ჰაიზენბერგი', 'პლანკი', 'კაპონე'], ['Einstein', 'Heisenberg', 'Planck', 'Capone'], 1),
+  q('m24', '📺 „სამეფო კარის თამაშებში“ (Game of Thrones) რომელი საგვარეულოს დევიზია „ზამთარი მოდის“ (Winter Is Coming)?', '📺 In "Game of Thrones", which House’s words are "Winter Is Coming"?',
+    ['ლანისტერები', 'სტარკები', 'ტარგარიენები', 'ბარათეონები'], ['House Lannister', 'House Stark', 'House Targaryen', 'House Baratheon'], 1),
+  q('m25', '📺 „Stranger Things“-ში რა ჰქვია პატარა ქალაქს, სადაც უცნაური მოვლენები ხდება?', '📺 In "Stranger Things", what is the name of the Indiana town where events unfold?',
+    ['დერი (Derry)', 'ჰოკინსი (Hawkins)', 'ტვინ პიქსი', 'კასლ როკი'], ['Derry', 'Hawkins', 'Twin Peaks', 'Castle Rock'], 1),
+  q('m26', '📺 „Peaky Blinders“-ში რომელ ბრიტანულ ქალაქში მოქმედებს ტომას შელბის ბანდა?', '📺 In "Peaky Blinders", which English city is the Shelby family’s stronghold?',
+    ['მანჩესტერი', 'ლივერპული', 'ბირმინგემი', 'ლონდონი'], ['Manchester', 'Liverpool', 'Birmingham', 'London'], 2),
+  q('m27', '📺 „ქაღალდის სახლში“ (Money Heist) ვის საპატივსაცემოდ არიან შერჩეული მძარცველების სახელები?', '📺 In "Money Heist" (La Casa de Papel), what do the robbers use as codenames?',
+    ['ცნობილი მხატვრების', 'მსოფლიოს ქალაქების', 'ქიმიური ელემენტების', 'საფეხბურთო კლუბების'], ['Famous painters', 'World cities', 'Chemical elements', 'Football clubs'], 1),
+  q('m28', '📺 „Squid Game“-ში რამდენი მოთამაშე ერთვება თამაშში თავიდანვე?', '📺 In "Squid Game" (Season 1), how many players start the deadly competition?',
+    ['100', '256', '456', '500'], ['100', '256', '456', '500'], 2),
+  q('m29', '📺 სერიალ „Friends“-ში რა ქვია მთავარი გმირების საყვარელ კაფეს?', '📺 In "Friends", what is the name of the gang’s favorite Manhattan coffee house?',
+    ['MacLaren’s', 'Central Perk', 'Luke’s Diner', 'Monk’s Café'], ['MacLaren’s', 'Central Perk', 'Luke’s Diner', 'Monk’s Café'], 1),
+  q('m30', '📺 BBC-ის სერიალ „Sherlock“-ში ვინ ასრულებს შერლოკ ჰოლმსის როლს?', '📺 Who stars as Sherlock Holmes in the BBC series "Sherlock"?',
+    ['ტომ ჰიდლსტონი', 'ბენედიქტ კამბერბეჩი', 'მარტინ ფრიმენი', 'დევიდ ტენანტი'], ['Tom Hiddleston', 'Benedict Cumberbatch', 'Martin Freeman', 'David Tennant'], 1),
+  q('m31', '📺 HBO-ს მინისერიალ „ჩერნობილში“ (2019) რომელი მეცნიერი იძიებს კატასტროფას ბორის შჩერბინასთან ერთად?', '📺 In HBO’s "Chernobyl", which Soviet scientist investigates the disaster alongside Boris Shcherbina?',
+    ['ანდრეი სახაროვი', 'ვალერი ლეგასოვი', 'იგორ კურჩატოვი', 'ანატოლი დიატლოვი'], ['Andrei Sakharov', 'Valery Legasov', 'Igor Kurchatov', 'Anatoly Dyatlov'], 1),
+  q('m32', '📺 „სოპრანოს კლანში“ (The Sopranos) რა ქვია ტონი სოპრანოს ფსიქიატრს?', '📺 In "The Sopranos", what is Tony Soprano’s psychiatrist named?',
+    ['დოქტორი ჯენიფერ მელფი', 'კარმელა სოპრანო', 'ადრიანა ლა სერვა', 'ჯანის სოპრანო'], ['Dr. Jennifer Melfi', 'Carmela Soprano', 'Adriana La Cerva', 'Janice Soprano'], 0),
+  q('m33', '📺 „Prison Break“-ში სად იხატავს მაიკლ სკოფილდი ფოქს-რივერის ციხის გეგმას?', '📺 In "Prison Break", how does Michael Scofield smuggle the Fox River prison blueprints inside?',
+    ['წიგნის ყდაში', 'საკუთარ სხეულზე ტატუში', 'საათის მექანიზმში', 'წერილების კოდში'], ['Inside a book cover', 'Tattooed across his body', 'Inside a wristwatch', 'Coded in letters'], 1),
+  q('m34', '📺 „Better Call Saul“-ში რა არის სოლ გუდმანის ნამდვილი სახელი და გვარი?', '📺 In "Better Call Saul", what is Saul Goodman’s real birth name?',
+    ['ჰოვარდ ჰემლინი', 'ჯიმი მაკგილი', 'ჩაკ მაკვილი', 'გას ფრინგი'], ['Howard Hamlin', 'Jimmy McGill', 'Chuck McGill', 'Gus Fring'], 1),
+  q('m35', '📺 გერმანულ sci-fi სერიალ „Dark“-ში რამდენ წელიწადში ერთხელ მეორდება დროის ციკლი ვინდენში?', '📺 In the German Netflix series "Dark", how many years apart is each time cycle?',
+    ['11 წელი', '25 წელი', '33 წელი', '50 წელი'], ['11 years', '25 years', '33 years', '50 years'], 2),
+  q('m36', '📺 „ვიკინგებში“ (Vikings) რა ქვია მთავარ გმირს, რომელიც პირველ სეზონებში დასავლეთით ინგლისში მიცურავს?', '📺 In "Vikings", who is the Norse farmer-turned-king leading the first raids west to England?',
+    ['ბიორნ აირონსაიდი', 'რაგნარ ლოდბროკი', 'აივარ უძვლო', 'როლო'], ['Bjorn Ironside', 'Ragnar Lothbrok', 'Ivar the Boneless', 'Rollo'], 1),
+  q('m37', '📺 „ექიმ ჰაუსში“ (House M.D.) რა არის გრეგორი ჰაუსის მთავარი ცხოვრებისეული წესი?', '📺 What is Dr. Gregory House’s famous catchphrase in "House M.D."?',
+    ['„დრო ყველაფერს კურნავს“', '„ყველა იტყუება“ (Everybody lies)', '„არასოდეს დანებდე“', '„ანალიზი არ ცდება“'], ['Time heals all', 'Everybody lies', 'Never surrender', 'Labs don’t err'], 1),
+  q('m38', '📺 „დაკარგულებში“ (Lost) რომელი რეისის თვითმფრინავი ვარდება იდუმალ კუნძულზე?', '📺 In "Lost", which Oceanic Airlines flight crashes on the mysterious island?',
+    ['Flight 370', 'Flight 815', 'Flight 108', 'Flight 404'], ['Flight 370', 'Flight 815', 'Flight 108', 'Flight 404'], 1),
+  q('m39', '📺 ამერიკულ „The Office“-ში რა პროდუქტს ყიდის კომპანია Dunder Mifflin?', '📺 What product does Dunder Mifflin sell in "The Office" (US)?',
+    ['პრინტერებს', 'ქაღალდს', 'საკანცელარიო ავეჯს', 'ყავას'], ['Printers', 'Paper', 'Office furniture', 'Coffee'], 1),
+  q('m40', '📺 „მხედვარში“ (The Witcher) რა მასალის ხმალს იყენებს გერალტი მონსტრების წინააღმდეგ?', '📺 In "The Witcher", what type of sword does Geralt of Rivia specifically draw for monsters?',
+    ['მეტეორიტის ფოლადს', 'ვერცხლის ხმალს', 'ოქროს ხმალს', 'ობსიდიანის ხანჯალს'], ['Meteorite steel', 'Silver sword', 'Gold sword', 'Obsidian blade'], 1),
 ];
 
 function seededRng(seed) {
@@ -264,6 +357,11 @@ export function buildDuelDeck(topicId, count, seed, allPhotoLevels, sportsChalle
     return picked.map((item) => cloneMcqForDuel(item, rng));
   }
 
+  if (topicId === 'movies') {
+    const picked = shuffleWithRng(MOVIES_SERIES_QUESTIONS, rng).slice(0, count);
+    return picked.map((item) => cloneMcqForDuel(item, rng));
+  }
+
   if (topicId === 'general') {
     const picked = shuffleWithRng(GENERAL_KNOWLEDGE_QUESTIONS, rng).slice(0, count);
     return picked.map((item) => cloneMcqForDuel(item, rng));
@@ -276,26 +374,28 @@ export function buildDuelDeck(topicId, count, seed, allPhotoLevels, sportsChalle
     return merged.map((item) => cloneSportItemForDuel(item, rng));
   }
 
-  // 'mixed': Balanced variety across Photo Associations, Football/Sports, Georgia Culture, General Knowledge
+  // 'mixed': Balanced variety across Football, Movies & Series, Photo Associations, Georgia Culture, General Knowledge
   const pPool = shuffleWithRng(allPhotoLevels, rng);
+  const mPool = shuffleWithRng(MOVIES_SERIES_QUESTIONS, rng);
   const sSplitPool = shuffleWithRng(sportsChallenges.filter((c) => c.type === 'split3'), rng);
   const sOtherPool = shuffleWithRng(sportsChallenges.filter((c) => c.type !== 'split3'), rng);
   const gPool = shuffleWithRng(GEORGIA_CULTURE_QUESTIONS, rng);
   const kPool = shuffleWithRng(GENERAL_KNOWLEDGE_QUESTIONS, rng);
 
-  let pi = 0, ssi = 0, soi = 0, gi = 0, ki = 0;
-  // Pattern rotates: Football(non-split) -> Photo -> Georgia -> General -> Football(split3 max 2) -> Photo -> Georgia -> General ...
+  let pi = 0, mi = 0, ssi = 0, soi = 0, gi = 0, ki = 0;
   for (let slot = 0; slot < count; slot++) {
-    const mod = slot % 4;
+    const mod = slot % 5;
     if (mod === 0) {
-      if ((slot === 4 || slot === 8) && ssi < sSplitPool.length) {
+      if ((slot === 5 || slot === 10) && ssi < sSplitPool.length) {
         deck.push(cloneSportItemForDuel(sSplitPool[ssi++], rng));
       } else if (soi < sOtherPool.length) {
         deck.push(cloneSportItemForDuel(sOtherPool[soi++], rng));
       }
-    } else if (mod === 1 && pi < pPool.length) {
+    } else if (mod === 1 && mi < mPool.length) {
+      deck.push(cloneMcqForDuel(mPool[mi++], rng));
+    } else if (mod === 2 && pi < pPool.length) {
       deck.push(photoLevelToMcq(pPool[pi++], allPhotoLevels, rng));
-    } else if (mod === 2 && gi < gPool.length) {
+    } else if (mod === 3 && gi < gPool.length) {
       deck.push(cloneMcqForDuel(gPool[gi++], rng));
     } else if (ki < kPool.length) {
       deck.push(cloneMcqForDuel(kPool[ki++], rng));

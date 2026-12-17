@@ -1,7 +1,7 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=12';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=12';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=12';
-import { DUEL_TOPICS, DUEL_COUNTS, buildDuelDeck } from './duel-data.js?v=12';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=13';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=13';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=13';
+import { DUEL_TOPICS, DUEL_COUNTS, buildDuelDeck } from './duel-data.js?v=13';
 import {
   createDuelRoom,
   joinDuelRoom,
@@ -10,7 +10,7 @@ import {
   updateDuelProgress,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=12';
+} from './live-duel.js?v=13';
 import {
   getUserRank,
   getNextRank,
@@ -19,11 +19,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=12';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=12';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=12';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=12';
-import { soundFX } from './sound.js?v=12';
+} from './progression.js?v=13';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=13';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=13';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=13';
+import { soundFX } from './sound.js?v=13';
 import {
   AVATARS,
   getCurrentUser,
@@ -36,7 +36,7 @@ import {
   getLocalAccounts,
   resetLocalPassword,
   totalSolvedCount,
-} from './auth.js?v=12';
+} from './auth.js?v=13';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -778,6 +778,10 @@ function applyPrefsAndTranslations() {
   document.getElementById('home-sports-badge').textContent = t('homeSportsBadge');
   document.getElementById('home-sports-title').textContent = t('homeSportsTitle');
   document.getElementById('home-sports-desc').textContent = t('homeSportsDesc');
+  document.getElementById('home-movies-badge').textContent = t('homeMoviesBadge');
+  document.getElementById('home-movies-title').textContent = t('homeMoviesTitle');
+  document.getElementById('home-movies-desc').textContent = t('homeMoviesDesc');
+  document.getElementById('home-movies-count').textContent = prefs.lang === 'en' ? '40 ❓ · Solo / 1v1' : '40 ❓ · სოლო / 1v1';
   document.getElementById('lbl-home-daily').textContent = t('dailyTitle');
   document.getElementById('lbl-home-blitz').textContent = t('navBlitz');
   document.getElementById('lbl-home-packs').textContent = t('navPacks');
@@ -2527,12 +2531,13 @@ function setDuelView(view) {
   document.getElementById('duel-finish-view').classList.toggle('hidden', view !== 'finish');
 }
 
-function openDuelScreen(autoJoinCode = '') {
+function openDuelScreen(autoJoinCode = '', presetTopic = '') {
   stopActiveTimers();
   stopLiveDuelTimers();
   if (!currentUser) currentUser = loginAsGuest(prefs.lang);
   liveDuel = {
     ...liveDuel,
+    topic: presetTopic || liveDuel.topic || 'mixed',
     solo: false,
     roomCode: '',
     seed: 0,
@@ -2558,6 +2563,8 @@ function openDuelScreen(autoJoinCode = '') {
     document.getElementById('tab-duel-join').click();
     document.getElementById('duel-join-code').value = autoJoinCode.toUpperCase();
     joinAndEnterDuelRoom(autoJoinCode);
+  } else {
+    document.getElementById('tab-duel-create').click();
   }
 }
 
@@ -3359,6 +3366,7 @@ function wireEvents() {
     startCampaignLevel(currentUser?.currentLevelIdx || 0);
   });
   document.getElementById('card-home-sports').addEventListener('click', startSportsArena);
+  document.getElementById('card-home-movies').addEventListener('click', () => openDuelScreen('', 'movies'));
   document.getElementById('card-home-daily').addEventListener('click', () => openModal('daily'));
   document.getElementById('card-home-blitz').addEventListener('click', startBlitzMode);
   document.getElementById('card-home-packs').addEventListener('click', () => openModal('packs'));
@@ -3657,7 +3665,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=12')
+        .register('./sw.js?v=13')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });

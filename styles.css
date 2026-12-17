@@ -1944,6 +1944,49 @@ body {
   flex-shrink: 0;
 }
 
+.hub-movies-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+  border: 1.5px solid rgba(168, 85, 247, 0.52);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.hub-movies-card:active {
+  transform: scale(0.98);
+}
+
+.hub-movies-badge {
+  background: #a855f7;
+  color: #faf5ff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hub-movies-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #a855f7;
+  color: #faf5ff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
 .hub-modes-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
