@@ -2953,3 +2953,61 @@ body {
     font-size: 0.81rem;
   }
 }
+
+/* Temporary 30s Supra Pause Overlay */
+.supra-pause-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(11, 16, 27, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.supra-pause-card {
+  width: min(100%, 380px);
+  background: linear-gradient(155deg, #23111c 0%, #131b2e 100%);
+  border: 2px solid #e11d48;
+  border-radius: 22px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.supra-pause-icon {
+  font-size: 3rem;
+  line-height: 1;
+}
+
+.supra-pause-title {
+  margin: 0;
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: #f8fafc;
+}
+
+.supra-pause-sub {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fda4af;
+}
+
+.supra-pause-timer {
+  margin-top: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.16);
+  border: 1.5px solid rgba(251, 191, 36, 0.55);
+  color: #fbbf24;
+  font-size: 1.25rem;
+  font-weight: 800;
+}

@@ -56,10 +56,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=16" />
+  <link rel="stylesheet" href="./styles.css?v=17" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <!-- Temporary 30s Supra Pause Overlay -->
+  <div class="supra-pause-overlay hidden" id="supra-pause-overlay" role="alertdialog" aria-modal="true">
+    <div class="supra-pause-card">
+      <div class="supra-pause-icon">🍷🥂</div>
+      <h2 class="supra-pause-title">გადი თამაშიდან და დაბრუნდი სუფრაზე!</h2>
+      <p class="supra-pause-sub">თამაში დროებით დაპაუზებულია 30 წამით</p>
+      <div class="supra-pause-timer" id="supra-pause-timer">⏳ 30წმ</div>
+    </div>
+  </div>
   <!-- Global Toast Container (shared across all screens) -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
@@ -907,6 +916,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=16"></script>
+  <script type="module" src="./app.js?v=17"></script>
 </body>
 </html>

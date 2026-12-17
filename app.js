@@ -1,7 +1,7 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=16';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=16';
-import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=16';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=16';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=17';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=17';
+import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=17';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=17';
 import {
   DUEL_TOPICS,
   DUEL_COUNTS,
@@ -12,7 +12,7 @@ import {
   TURKISH_SERIES_QUESTIONS,
   // [TEMP_TURKISH_END]
   buildDuelDeck,
-} from './duel-data.js?v=16';
+} from './duel-data.js?v=17';
 import {
   createDuelRoom,
   joinDuelRoom,
@@ -22,7 +22,7 @@ import {
   rematchDuelRoom,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=16';
+} from './live-duel.js?v=17';
 import {
   getUserRank,
   getNextRank,
@@ -31,11 +31,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=16';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=16';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=16';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=16';
-import { soundFX } from './sound.js?v=16';
+} from './progression.js?v=17';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=17';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=17';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=17';
+import { soundFX } from './sound.js?v=17';
 import {
   AVATARS,
   getCurrentUser,
@@ -50,7 +50,7 @@ import {
   totalSolvedCount,
   syncAccountToCloud,
   recordSeenQuizIds,
-} from './auth.js?v=16';
+} from './auth.js?v=17';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS, ...EXTRA_PHOTO_LEVELS];
@@ -75,6 +75,8 @@ function loadPrefs() {
 
 let prefs = loadPrefs();
 let currentUser = getCurrentUser();
+
+let isSupraPaused = false;
 
 // Screen & Game Mode State
 let activeScreen = 'auth'; // 'auth' | 'home' | 'game' | 'sports' | 'duel'
@@ -440,6 +442,7 @@ function startBlitzMode() {
       stopActiveTimers();
       return;
     }
+    if (isSupraPaused) return;
     blitzState.timeLeft -= 1;
     if (blitzState.timeLeft <= 0) {
       blitzState.timeLeft = 0;
@@ -3081,6 +3084,7 @@ function loadDuelQuestion(idx) {
       clearInterval(liveDuel.qTimerId);
       return;
     }
+    if (isSupraPaused) return;
     liveDuel.qTimeLeft -= 1;
     const timerEl = document.getElementById('duel-q-timer');
     timerEl.textContent = `⏱️ ${Math.max(0, liveDuel.qTimeLeft)}წმ`;
@@ -3985,12 +3989,48 @@ function wireEvents() {
   });
 }
 
+function maybeStartSupraPause() {
+  const SUPRA_KEY = 'sityvis_kona_supra_pause_20261217';
+  const SUPRA_EXPIRES_MS = Date.parse('2026-12-17T18:30:00Z');
+  try {
+    if (Date.now() > SUPRA_EXPIRES_MS) return;
+    if (localStorage.getItem(SUPRA_KEY) === '1') return;
+    localStorage.setItem(SUPRA_KEY, '1');
+  } catch {
+    return;
+  }
+  const overlay = document.getElementById('supra-pause-overlay');
+  const timerEl = document.getElementById('supra-pause-timer');
+  if (!overlay || !timerEl) return;
+
+  isSupraPaused = true;
+  let left = 30;
+  timerEl.textContent = `⏳ ${left}წმ`;
+  overlay.classList.remove('hidden');
+
+  const id = setInterval(() => {
+    left -= 1;
+    if (left <= 0) {
+      clearInterval(id);
+      isSupraPaused = false;
+      overlay.classList.add('hidden');
+      return;
+    }
+    timerEl.textContent = `⏳ ${left}წმ`;
+  }, 1000);
+}
+
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=16')
-        .then((reg) => reg.update().catch(() => {}))
+        .register('./sw.js?v=17')
+        .then((reg) => {
+          reg.update().catch(() => {});
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) reg.update().catch(() => {});
+          });
+        })
         .catch(() => {});
     });
   }
@@ -4000,6 +4040,7 @@ function registerServiceWorker() {
 wireEvents();
 registerServiceWorker();
 applyPrefsAndTranslations();
+maybeStartSupraPause();
 
 const urlParams = new URLSearchParams(window.location.search);
 const incomingSeed = Number(urlParams.get('c'));
