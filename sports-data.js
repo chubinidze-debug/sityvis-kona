@@ -2641,5 +2641,1449 @@ export const SPORTS_CHALLENGES = [
       "ka": "ნადალმა როლან გაროსზე 112 მატჩი მოიგო და 14 ჩემპიონობა იზეიმა!",
       "en": "Rafael Nadal won 14 Roland-Garros titles with a 112–4 match record."
     }
+  },
+  {
+    "id": 249,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Andrés_Iniesta",
+        "img": "./assets/faces/andres_iniesta.jpg?v=12",
+        "ka": "ანდრეს ინიესტა",
+        "en": "Andrés Iniesta"
+      },
+      {
+        "id": "Andrea_Pirlo",
+        "img": "./assets/faces/andrea_pirlo.jpg?v=12",
+        "ka": "ანდრეა პირლო",
+        "en": "Andrea Pirlo"
+      },
+      {
+        "id": "Kevin_De_Bruyne",
+        "img": "./assets/faces/kevin_de_bruyne.jpg?v=12",
+        "ka": "კევინ დე ბრუინე",
+        "en": "Kevin De Bruyne"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Luka_Modrić",
+        "ka": "ლუკა მოდრიჩი",
+        "en": "Luka Modrić"
+      },
+      {
+        "id": "Andrés_Iniesta",
+        "ka": "ანდრეს ინიესტა",
+        "en": "Andrés Iniesta"
+      },
+      {
+        "id": "Zinedine_Zidane",
+        "ka": "ზინედინ ზიდანი",
+        "en": "Zinedine Zidane"
+      },
+      {
+        "id": "Andrea_Pirlo",
+        "ka": "ანდრეა პირლო",
+        "en": "Andrea Pirlo"
+      },
+      {
+        "id": "Jude_Bellingham",
+        "ka": "ჯუდ ბელინგემი",
+        "en": "Jude Bellingham"
+      },
+      {
+        "id": "Kevin_De_Bruyne",
+        "ka": "კევინ დე ბრუინე",
+        "en": "Kevin De Bruyne"
+      }
+    ],
+    "answer": [
+      "Andrés_Iniesta",
+      "Andrea_Pirlo",
+      "Kevin_De_Bruyne"
+    ],
+    "hint": {
+      "ka": "სამი მოედნის მაესტრო: ესპანელი, იტალიელი და ბელგიელი.",
+      "en": "Three midfield maestros: Spanish, Italian, and Belgian."
+    },
+    "fact": {
+      "ka": "ანდრეს ინიესტა + ანდრეა პირლო + კევინ დე ბრუინე!",
+      "en": "Andrés Iniesta + Andrea Pirlo + Kevin De Bruyne!"
+    }
+  },
+  {
+    "id": 250,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Gianluigi_Buffon",
+        "img": "./assets/faces/gianluigi_buffon.jpg?v=12",
+        "ka": "ჯანლუიჯი ბუფონი",
+        "en": "Gianluigi Buffon"
+      },
+      {
+        "id": "Sergio_Ramos",
+        "img": "./assets/faces/sergio_ramos.jpg?v=12",
+        "ka": "სერხიო რამოსი",
+        "en": "Sergio Ramos"
+      },
+      {
+        "id": "Giorgi_Mamardashvili",
+        "img": "./assets/faces/giorgi_mamardashvili.jpg?v=12",
+        "ka": "გიორგი მამარდაშვილი",
+        "en": "Giorgi Mamardashvili"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Andrea_Pirlo",
+        "ka": "ანდრეა პირლო",
+        "en": "Andrea Pirlo"
+      },
+      {
+        "id": "Gianluigi_Buffon",
+        "ka": "ჯანლუიჯი ბუფონი",
+        "en": "Gianluigi Buffon"
+      },
+      {
+        "id": "Harry_Kane",
+        "ka": "ჰარი კეინი",
+        "en": "Harry Kane"
+      },
+      {
+        "id": "Sergio_Ramos",
+        "ka": "სერხიო რამოსი",
+        "en": "Sergio Ramos"
+      },
+      {
+        "id": "Luka_Modrić",
+        "ka": "ლუკა მოდრიჩი",
+        "en": "Luka Modrić"
+      },
+      {
+        "id": "Giorgi_Mamardashvili",
+        "ka": "გიორგი მამარდაშვილი",
+        "en": "Giorgi Mamardashvili"
+      }
+    ],
+    "answer": [
+      "Gianluigi_Buffon",
+      "Sergio_Ramos",
+      "Giorgi_Mamardashvili"
+    ],
+    "hint": {
+      "ka": "იტალიელი მეკარე ლეგენდა, ესპანელი მცველი და ქართველი მეკარე.",
+      "en": "Italian GK legend, Spanish defender, and Georgian goalkeeper."
+    },
+    "fact": {
+      "ka": "ჯანლუიჯი ბუფონი + სერხიო რამოსი + გიორგი მამარდაშვილი!",
+      "en": "Gianluigi Buffon + Sergio Ramos + Giorgi Mamardashvili!"
+    }
+  },
+  {
+    "id": 251,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Jude_Bellingham",
+        "img": "./assets/faces/jude_bellingham.jpg?v=12",
+        "ka": "ჯუდ ბელინგემი",
+        "en": "Jude Bellingham"
+      },
+      {
+        "id": "Vinícius_Júnior",
+        "img": "./assets/faces/vinicius_junior.jpg?v=12",
+        "ka": "ვინისიუს ჟუნიორი",
+        "en": "Vinícius Júnior"
+      },
+      {
+        "id": "Kylian_Mbappé",
+        "img": "./assets/faces/kylian_mbappe.jpg?v=12",
+        "ka": "კილიან მბაპე",
+        "en": "Kylian Mbappé"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Erling_Haaland",
+        "ka": "ერლინგ ჰოლანდი",
+        "en": "Erling Haaland"
+      },
+      {
+        "id": "Jude_Bellingham",
+        "ka": "ჯუდ ბელინგემი",
+        "en": "Jude Bellingham"
+      },
+      {
+        "id": "Karim_Benzema",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      },
+      {
+        "id": "Vinícius_Júnior",
+        "ka": "ვინისიუს ჟუნიორი",
+        "en": "Vinícius Júnior"
+      },
+      {
+        "id": "Neymar",
+        "ka": "ნეიმარი",
+        "en": "Neymar"
+      },
+      {
+        "id": "Kylian_Mbappé",
+        "ka": "კილიან მბაპე",
+        "en": "Kylian Mbappé"
+      }
+    ],
+    "answer": [
+      "Jude_Bellingham",
+      "Vinícius_Júnior",
+      "Kylian_Mbappé"
+    ],
+    "hint": {
+      "ka": "მადრიდის „რეალის“ ახალი თაობის სამეული.",
+      "en": "Real Madrid's superstar attacking trio."
+    },
+    "fact": {
+      "ka": "ჯუდ ბელინგემი + ვინისიუს ჟუნიორი + კილიან მბაპე!",
+      "en": "Jude Bellingham + Vinícius Júnior + Kylian Mbappé!"
+    }
+  },
+  {
+    "id": 252,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Robert_Lewandowski",
+        "img": "./assets/faces/robert_lewandowski.jpg?v=12",
+        "ka": "რობერტ ლევანდოვსკი",
+        "en": "Robert Lewandowski"
+      },
+      {
+        "id": "Erling_Haaland",
+        "img": "./assets/faces/erling_haaland.jpg?v=12",
+        "ka": "ერლინგ ჰოლანდი",
+        "en": "Erling Haaland"
+      },
+      {
+        "id": "Karim_Benzema",
+        "img": "./assets/faces/karim_benzema.jpg?v=12",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Harry_Kane",
+        "ka": "ჰარი კეინი",
+        "en": "Harry Kane"
+      },
+      {
+        "id": "Robert_Lewandowski",
+        "ka": "რობერტ ლევანდოვსკი",
+        "en": "Robert Lewandowski"
+      },
+      {
+        "id": "Zlatan_Ibrahimović",
+        "ka": "ზლატან იბრაჰიმოვიჩი",
+        "en": "Zlatan Ibrahimović"
+      },
+      {
+        "id": "Erling_Haaland",
+        "ka": "ერლინგ ჰოლანდი",
+        "en": "Erling Haaland"
+      },
+      {
+        "id": "Cristiano_Ronaldo",
+        "ka": "კრიშტიანუ რონალდუ",
+        "en": "Cristiano Ronaldo"
+      },
+      {
+        "id": "Karim_Benzema",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      }
+    ],
+    "answer": [
+      "Robert_Lewandowski",
+      "Erling_Haaland",
+      "Karim_Benzema"
+    ],
+    "hint": {
+      "ka": "სამი ელიტარული ცენტრფორვარდი (#9).",
+      "en": "Three lethal center-forwards (#9s)."
+    },
+    "fact": {
+      "ka": "რობერტ ლევანდოვსკი + ერლინგ ჰოლანდი + კარიმ ბენზემა!",
+      "en": "Robert Lewandowski + Erling Haaland + Karim Benzema!"
+    }
+  },
+  {
+    "id": 253,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Georges_Mikautadze",
+        "img": "./assets/faces/georges_mikautadze.jpg?v=12",
+        "ka": "ჟორჟ მიქაუტაძე",
+        "en": "Georges Mikautadze"
+      },
+      {
+        "id": "Khvicha_Kvaratskhelia",
+        "img": "./assets/faces/khvicha_kvaratskhelia.jpg?v=12",
+        "ka": "ხვიჩა კვარაცხელია",
+        "en": "Khvicha Kvaratskhelia"
+      },
+      {
+        "id": "Neymar",
+        "img": "./assets/faces/neymar.jpg?v=12",
+        "ka": "ნეიმარი",
+        "en": "Neymar"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Vinícius_Júnior",
+        "ka": "ვინისიუს ჟუნიორი",
+        "en": "Vinícius Júnior"
+      },
+      {
+        "id": "Georges_Mikautadze",
+        "ka": "ჟორჟ მიქაუტაძე",
+        "en": "Georges Mikautadze"
+      },
+      {
+        "id": "Lionel_Messi",
+        "ka": "ლიონელ მესი",
+        "en": "Lionel Messi"
+      },
+      {
+        "id": "Khvicha_Kvaratskhelia",
+        "ka": "ხვიჩა კვარაცხელია",
+        "en": "Khvicha Kvaratskhelia"
+      },
+      {
+        "id": "Mohamed_Salah",
+        "ka": "მოჰამედ სალაჰი",
+        "en": "Mohamed Salah"
+      },
+      {
+        "id": "Neymar",
+        "ka": "ნეიმარი",
+        "en": "Neymar"
+      }
+    ],
+    "answer": [
+      "Georges_Mikautadze",
+      "Khvicha_Kvaratskhelia",
+      "Neymar"
+    ],
+    "hint": {
+      "ka": "ორი ქართველი შემტევი და ბრაზილიელი ტექნიკოსი.",
+      "en": "Two Georgian attackers plus the Brazilian flair star."
+    },
+    "fact": {
+      "ka": "ჟორჟ მიქაუტაძე + ხვიჩა კვარაცხელია + ნეიმარი!",
+      "en": "Georges Mikautadze + Khvicha Kvaratskhelia + Neymar!"
+    }
+  },
+  {
+    "id": 254,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Mohamed_Salah",
+        "img": "./assets/faces/mohamed_salah.jpg?v=12",
+        "ka": "მოჰამედ სალაჰი",
+        "en": "Mohamed Salah"
+      },
+      {
+        "id": "Harry_Kane",
+        "img": "./assets/faces/harry_kane.jpg?v=12",
+        "ka": "ჰარი კეინი",
+        "en": "Harry Kane"
+      },
+      {
+        "id": "Kevin_De_Bruyne",
+        "img": "./assets/faces/kevin_de_bruyne.jpg?v=12",
+        "ka": "კევინ დე ბრუინე",
+        "en": "Kevin De Bruyne"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Jude_Bellingham",
+        "ka": "ჯუდ ბელინგემი",
+        "en": "Jude Bellingham"
+      },
+      {
+        "id": "Mohamed_Salah",
+        "ka": "მოჰამედ სალაჰი",
+        "en": "Mohamed Salah"
+      },
+      {
+        "id": "David_Beckham",
+        "ka": "დევიდ ბექჰემი",
+        "en": "David Beckham"
+      },
+      {
+        "id": "Harry_Kane",
+        "ka": "ჰარი კეინი",
+        "en": "Harry Kane"
+      },
+      {
+        "id": "Erling_Haaland",
+        "ka": "ერლინგ ჰოლანდი",
+        "en": "Erling Haaland"
+      },
+      {
+        "id": "Kevin_De_Bruyne",
+        "ka": "კევინ დე ბრუინე",
+        "en": "Kevin De Bruyne"
+      }
+    ],
+    "answer": [
+      "Mohamed_Salah",
+      "Harry_Kane",
+      "Kevin_De_Bruyne"
+    ],
+    "hint": {
+      "ka": "პრემიერლიგის ბომბარდირები და ასისტების მეფე.",
+      "en": "Three Premier League icons from Liverpool, Spurs, and Man City."
+    },
+    "fact": {
+      "ka": "მოჰამედ სალაჰი + ჰარი კეინი + კევინ დე ბრუინე!",
+      "en": "Mohamed Salah + Harry Kane + Kevin De Bruyne!"
+    }
+  },
+  {
+    "id": 255,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Zinedine_Zidane",
+        "img": "./assets/faces/zinedine_zidane.jpg?v=12",
+        "ka": "ზინედინ ზიდანი",
+        "en": "Zinedine Zidane"
+      },
+      {
+        "id": "Ronaldinho",
+        "img": "./assets/faces/ronaldinho.jpg?v=12",
+        "ka": "რონალდინიო",
+        "en": "Ronaldinho"
+      },
+      {
+        "id": "Zlatan_Ibrahimović",
+        "img": "./assets/faces/zlatan_ibrahimovic.jpg?v=12",
+        "ka": "ზლატან იბრაჰიმოვიჩი",
+        "en": "Zlatan Ibrahimović"
+      }
+    ],
+    "choices": [
+      {
+        "id": "David_Beckham",
+        "ka": "დევიდ ბექჰემი",
+        "en": "David Beckham"
+      },
+      {
+        "id": "Zinedine_Zidane",
+        "ka": "ზინედინ ზიდანი",
+        "en": "Zinedine Zidane"
+      },
+      {
+        "id": "Andrea_Pirlo",
+        "ka": "ანდრეა პირლო",
+        "en": "Andrea Pirlo"
+      },
+      {
+        "id": "Ronaldinho",
+        "ka": "რონალდინიო",
+        "en": "Ronaldinho"
+      },
+      {
+        "id": "Cristiano_Ronaldo",
+        "ka": "კრიშტიანუ რონალდუ",
+        "en": "Cristiano Ronaldo"
+      },
+      {
+        "id": "Zlatan_Ibrahimović",
+        "ka": "ზლატან იბრაჰიმოვიჩი",
+        "en": "Zlatan Ibrahimović"
+      }
+    ],
+    "answer": [
+      "Zinedine_Zidane",
+      "Ronaldinho",
+      "Zlatan_Ibrahimović"
+    ],
+    "hint": {
+      "ka": "ფრანგი #5/#10, ბრაზილიელი ჯადოქარი და შვედი გოლიათი.",
+      "en": "French maestro, Brazilian magician, and Swedish giant."
+    },
+    "fact": {
+      "ka": "ზინედინ ზიდანი + რონალდინიო + ზლატან იბრაჰიმოვიჩი!",
+      "en": "Zinedine Zidane + Ronaldinho + Zlatan Ibrahimović!"
+    }
+  },
+  {
+    "id": 256,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Lionel_Messi",
+        "img": "./assets/faces/lionel_messi.jpg?v=12",
+        "ka": "ლიონელ მესი",
+        "en": "Lionel Messi"
+      },
+      {
+        "id": "Neymar",
+        "img": "./assets/faces/neymar.jpg?v=12",
+        "ka": "ნეიმარი",
+        "en": "Neymar"
+      },
+      {
+        "id": "Ronaldinho",
+        "img": "./assets/faces/ronaldinho.jpg?v=12",
+        "ka": "რონალდინიო",
+        "en": "Ronaldinho"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Cristiano_Ronaldo",
+        "ka": "კრიშტიანუ რონალდუ",
+        "en": "Cristiano Ronaldo"
+      },
+      {
+        "id": "Lionel_Messi",
+        "ka": "ლიონელ მესი",
+        "en": "Lionel Messi"
+      },
+      {
+        "id": "Andrés_Iniesta",
+        "ka": "ანდრეს ინიესტა",
+        "en": "Andrés Iniesta"
+      },
+      {
+        "id": "Neymar",
+        "ka": "ნეიმარი",
+        "en": "Neymar"
+      },
+      {
+        "id": "Karim_Benzema",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      },
+      {
+        "id": "Ronaldinho",
+        "ka": "რონალდინიო",
+        "en": "Ronaldinho"
+      }
+    ],
+    "answer": [
+      "Lionel_Messi",
+      "Neymar",
+      "Ronaldinho"
+    ],
+    "hint": {
+      "ka": "ბარსელონას სამი ლეგენდარული სამხრეთამერიკელი.",
+      "en": "Three South American Barcelona legends."
+    },
+    "fact": {
+      "ka": "ლიონელ მესი + ნეიმარი + რონალდინიო!",
+      "en": "Lionel Messi + Neymar + Ronaldinho!"
+    }
+  },
+  {
+    "id": 257,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "David_Beckham",
+        "img": "./assets/faces/david_beckham.jpg?v=12",
+        "ka": "დევიდ ბექჰემი",
+        "en": "David Beckham"
+      },
+      {
+        "id": "Luka_Modrić",
+        "img": "./assets/faces/luka_modric.jpg?v=12",
+        "ka": "ლუკა მოდრიჩი",
+        "en": "Luka Modrić"
+      },
+      {
+        "id": "Andrés_Iniesta",
+        "img": "./assets/faces/andres_iniesta.jpg?v=12",
+        "ka": "ანდრეს ინიესტა",
+        "en": "Andrés Iniesta"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Andrea_Pirlo",
+        "ka": "ანდრეა პირლო",
+        "en": "Andrea Pirlo"
+      },
+      {
+        "id": "David_Beckham",
+        "ka": "დევიდ ბექჰემი",
+        "en": "David Beckham"
+      },
+      {
+        "id": "Kevin_De_Bruyne",
+        "ka": "კევინ დე ბრუინე",
+        "en": "Kevin De Bruyne"
+      },
+      {
+        "id": "Luka_Modrić",
+        "ka": "ლუკა მოდრიჩი",
+        "en": "Luka Modrić"
+      },
+      {
+        "id": "Zinedine_Zidane",
+        "ka": "ზინედინ ზიდანი",
+        "en": "Zinedine Zidane"
+      },
+      {
+        "id": "Andrés_Iniesta",
+        "ka": "ანდრეს ინიესტა",
+        "en": "Andrés Iniesta"
+      }
+    ],
+    "answer": [
+      "David_Beckham",
+      "Luka_Modrić",
+      "Andrés_Iniesta"
+    ],
+    "hint": {
+      "ka": "ინგლისელი #7/#23, ხორვატი ოქროს ბურთის მფლობელი და კატალონიელი ლეგენდა.",
+      "en": "English set-piece king, Croatian Ballon d'Or winner, and Spanish legend."
+    },
+    "fact": {
+      "ka": "დევიდ ბექჰემი + ლუკა მოდრიჩი + ანდრეს ინიესტა!",
+      "en": "David Beckham + Luka Modrić + Andrés Iniesta!"
+    }
+  },
+  {
+    "id": 258,
+    "type": "split3",
+    "category": "football",
+    "reward": 35,
+    "prompt": {
+      "ka": "ამოიცანი 3 ფეხბურთელი (ზემოდან ქვემოთ)",
+      "en": "Identify all 3 footballers (top to bottom)"
+    },
+    "slices": [
+      {
+        "id": "Cristiano_Ronaldo",
+        "img": "./assets/faces/cristiano_ronaldo.jpg?v=12",
+        "ka": "კრიშტიანუ რონალდუ",
+        "en": "Cristiano Ronaldo"
+      },
+      {
+        "id": "Karim_Benzema",
+        "img": "./assets/faces/karim_benzema.jpg?v=12",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      },
+      {
+        "id": "Sergio_Ramos",
+        "img": "./assets/faces/sergio_ramos.jpg?v=12",
+        "ka": "სერხიო რამოსი",
+        "en": "Sergio Ramos"
+      }
+    ],
+    "choices": [
+      {
+        "id": "Zinedine_Zidane",
+        "ka": "ზინედინ ზიდანი",
+        "en": "Zinedine Zidane"
+      },
+      {
+        "id": "Cristiano_Ronaldo",
+        "ka": "კრიშტიანუ რონალდუ",
+        "en": "Cristiano Ronaldo"
+      },
+      {
+        "id": "Luka_Modrić",
+        "ka": "ლუკა მოდრიჩი",
+        "en": "Luka Modrić"
+      },
+      {
+        "id": "Karim_Benzema",
+        "ka": "კარიმ ბენზემა",
+        "en": "Karim Benzema"
+      },
+      {
+        "id": "Jude_Bellingham",
+        "ka": "ჯუდ ბელინგემი",
+        "en": "Jude Bellingham"
+      },
+      {
+        "id": "Sergio_Ramos",
+        "ka": "სერხიო რამოსი",
+        "en": "Sergio Ramos"
+      }
+    ],
+    "answer": [
+      "Cristiano_Ronaldo",
+      "Karim_Benzema",
+      "Sergio_Ramos"
+    ],
+    "hint": {
+      "ka": "ჩემპიონთა ლიგის სამგზის ზედიზედ ჩემპიონი რეალის ბირთვი.",
+      "en": "Core trio of Real Madrid's UCL three-peat."
+    },
+    "fact": {
+      "ka": "კრიშტიანუ რონალდუ + კარიმ ბენზემა + სერხიო რამოსი!",
+      "en": "Cristiano Ronaldo + Karim Benzema + Sergio Ramos!"
+    }
+  },
+  {
+    "id": 259,
+    "type": "career",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "რომელი ფეხბურთელის კარიერის გზაა?",
+      "en": "Whose club career path is this?"
+    },
+    "clubs": {
+      "ka": [
+        "სან-პაულუ",
+        "მილანი",
+        "რეალ მადრიდი",
+        "მილანი",
+        "ორლანდო სიტი"
+      ],
+      "en": [
+        "São Paulo",
+        "AC Milan",
+        "Real Madrid",
+        "AC Milan",
+        "Orlando City"
+      ]
+    },
+    "options": [
+      {
+        "id": "Kaka",
+        "ka": "კაკა (Kaká)",
+        "en": "Kaká"
+      },
+      {
+        "id": "Rivaldo",
+        "ka": "რივალდო",
+        "en": "Rivaldo"
+      },
+      {
+        "id": "Robinho",
+        "ka": "რობინიო",
+        "en": "Robinho"
+      },
+      {
+        "id": "Adriano",
+        "ka": "ადრიანო",
+        "en": "Adriano"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "2007 წლის ოქროს ბურთის მფლობელი ბრაზილიელი.",
+      "en": "Brazilian 2007 Ballon d'Or winner."
+    },
+    "fact": {
+      "ka": "კაკამ 2007 წელს მილანთან ერთად ჩემპიონთა ლიგა და ოქროს ბურთი მოიგო!",
+      "en": "Kaká won the 2007 UCL & Ballon d'Or with AC Milan!"
+    }
+  },
+  {
+    "id": 260,
+    "type": "career",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "რომელი ფეხბურთელის კარიერის გზაა?",
+      "en": "Whose club career path is this?"
+    },
+    "clubs": {
+      "ka": [
+        "მონაკო",
+        "იუვენტუსი",
+        "არსენალი",
+        "ბარსელონა",
+        "ნიუ იორკ რედ ბულსი"
+      ],
+      "en": [
+        "Monaco",
+        "Juventus",
+        "Arsenal",
+        "Barcelona",
+        "New York Red Bulls"
+      ]
+    },
+    "options": [
+      {
+        "id": "Henry",
+        "ka": "ტიერი ანრი",
+        "en": "Thierry Henry"
+      },
+      {
+        "id": "Trezeguet",
+        "ka": "დავიდ ტრეზეგე",
+        "en": "David Trezeguet"
+      },
+      {
+        "id": "Pires",
+        "ka": "რობერ პირესი",
+        "en": "Robert Pires"
+      },
+      {
+        "id": "Anelka",
+        "ka": "ნიკოლა ანელკა",
+        "en": "Nicolas Anelka"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "ლონდონის „არსენალის“ ყველა დროის საუკეთესო ბომბარდირი.",
+      "en": "Arsenal's all-time top scorer and King of Highbury."
+    },
+    "fact": {
+      "ka": "ტიერი ანრიმ არსენალში 228 გოლი გაიტანა და 2004 წელს „დაუმარცხებელი“ სეზონი მოიგო.",
+      "en": "Thierry Henry scored 228 goals for Arsenal and led the Invincibles."
+    }
+  },
+  {
+    "id": 261,
+    "type": "career",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "რომელი ფეხბურთელის კარიერის გზაა?",
+      "en": "Whose club career path is this?"
+    },
+    "clubs": {
+      "ka": [
+        "რეალ სოსიედადი",
+        "ატლეტიკო მადრიდი",
+        "ბარსელონა",
+        "ატლეტიკო მადრიდი"
+      ],
+      "en": [
+        "Real Sociedad",
+        "Atlético Madrid",
+        "Barcelona",
+        "Atlético Madrid"
+      ]
+    },
+    "options": [
+      {
+        "id": "Griezmann",
+        "ka": "ანტუან გრიზმანი",
+        "en": "Antoine Griezmann"
+      },
+      {
+        "id": "Vela",
+        "ka": "კარლოს ველა",
+        "en": "Carlos Vela"
+      },
+      {
+        "id": "Dembele",
+        "ka": "უსმან დემბელე",
+        "en": "Ousmane Dembélé"
+      },
+      {
+        "id": "Lemar",
+        "ka": "ტომა ლემარი",
+        "en": "Thomas Lemar"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "ბასკურ „სოსიედადში“ გაიზარდა და ატლეტიკოს ყველა დროის ბომბარდირი გახდა.",
+      "en": "Rose through Real Sociedad and became Atlético Madrid's all-time top scorer."
+    },
+    "fact": {
+      "ka": "ანტუან გრიზმანი: რეალ სოსიედადი → ატლეტიკო → ბარსელონა → ატლეტიკო!",
+      "en": "Antoine Griezmann went Real Sociedad → Atlético → Barcelona → back to Atlético!"
+    }
+  },
+  {
+    "id": 262,
+    "type": "career",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "რომელი ფეხბურთელის კარიერის გზაა?",
+      "en": "Whose club career path is this?"
+    },
+    "clubs": {
+      "ka": [
+        "სპორტინგ გიხონი",
+        "სარაგოსა",
+        "ვალენსია",
+        "ბარსელონა",
+        "ატლეტიკო",
+        "ვისელ კობე"
+      ],
+      "en": [
+        "Sporting Gijón",
+        "Zaragoza",
+        "Valencia",
+        "Barcelona",
+        "Atlético",
+        "Vissel Kobe"
+      ]
+    },
+    "options": [
+      {
+        "id": "Villa",
+        "ka": "დავიდ ვილია",
+        "en": "David Villa"
+      },
+      {
+        "id": "Torres",
+        "ka": "ფერნანდო ტორესი",
+        "en": "Fernando Torres"
+      },
+      {
+        "id": "Silva",
+        "ka": "დავიდ სილვა",
+        "en": "David Silva"
+      },
+      {
+        "id": "Morientes",
+        "ka": "ფერნანდო მორიენტესი",
+        "en": "Fernando Morientes"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "ესპანეთის ნაკრების ყველა დროის საუკეთესო ბომბარდირი (59 გოლი).",
+      "en": "Spain's all-time leading goalscorer (59 goals)."
+    },
+    "fact": {
+      "ka": "ელ გუახე — დავიდ ვილია იყო ევრო 2008-სა და 2010 წლის მსოფლიო ჩემპიონატის მთავარი გოლეადორი.",
+      "en": "El Guaje David Villa top-scored at Euro 2008 and starred in Spain's 2010 World Cup win."
+    }
+  },
+  {
+    "id": 263,
+    "type": "stat",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "გამოიცანი ფეხბურთელი საიდუმლო დოსიეთი",
+      "en": "Guess the player from the secret dossier"
+    },
+    "stats": {
+      "ka": [
+        "🏆 3× ოქროს ბურთი (1971, 73, 74)",
+        "🔴⚪ აიაქსი და ბარსელონა",
+        "🧠 „ტოტალური ფეხბურთის“ სიმბოლო",
+        "👕 ლეგენდარული #14"
+      ],
+      "en": [
+        "🏆 3× Ballon d'Or",
+        "🔴⚪ Ajax & Barcelona icon",
+        "🧠 Symbol of Total Football",
+        "👕 Famous #14 shirt"
+      ]
+    },
+    "options": [
+      {
+        "id": "Cruyff",
+        "ka": "იოჰან კრუიფი",
+        "en": "Johan Cruyff"
+      },
+      {
+        "id": "VanBasten",
+        "ka": "მარკო ვან ბასტენი",
+        "en": "Marco van Basten"
+      },
+      {
+        "id": "Neeskens",
+        "ka": "იოჰან ნეესკენსი",
+        "en": "Johan Neeskens"
+      },
+      {
+        "id": "Koeman",
+        "ka": "რონალდ კუმანი",
+        "en": "Ronald Koeman"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "ამსტერდამის არენა მის სახელს ატარებს.",
+      "en": "Ajax's stadium is named after him."
+    },
+    "fact": {
+      "ka": "იოჰან კრუიფმა ბარსელონას ისტორიაში ახალი ეპოქა შექმნა როგორც ფეხბურთელმა და მწვრთნელმა.",
+      "en": "Johan Cruyff transformed both Ajax and FC Barcelona on the pitch and touchline."
+    }
+  },
+  {
+    "id": 264,
+    "type": "stat",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "გამოიცანი ფეხბურთელი საიდუმლო დოსიეთი",
+      "en": "Guess the player from the secret dossier"
+    },
+    "stats": {
+      "ka": [
+        "🧤 ერთადერთი მეკარე ოქროს ბურთით",
+        "🏅 1963 წლის გამარჯვებული",
+        "🕷️ მეტსახელი: „შავი ობობა“",
+        "🏟️ მთელი კარიერა ერთ კლუბში"
+      ],
+      "en": [
+        "🧤 Only GK to win Ballon d'Or",
+        "🏅 Won award in 1963",
+        "🕷️ Nickname: The Black Spider",
+        "🏟️ One-club legend"
+      ]
+    },
+    "options": [
+      {
+        "id": "Yashin",
+        "ka": "ლევ იაშინი",
+        "en": "Lev Yashin"
+      },
+      {
+        "id": "Zoff",
+        "ka": "დინო ძოფი",
+        "en": "Dino Zoff"
+      },
+      {
+        "id": "Banks",
+        "ka": "გორდონ ბენქსი",
+        "en": "Gordon Banks"
+      },
+      {
+        "id": "Kahn",
+        "ka": "ოლივერ კანი",
+        "en": "Oliver Kahn"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "საუკეთესო მეკარის ჯილდო ოქროს ბურთის ცერემონიაზე მისი სახელობისაა.",
+      "en": "France Football's Best Goalkeeper trophy carries his name."
+    },
+    "fact": {
+      "ka": "ლევ იაშინი დღემდე ერთადერთი მეკარეა, რომელმაც Ballon d'Or მოიპოვა (1963).",
+      "en": "Lev Yashin remains the sole goalkeeper ever to win the Ballon d'Or (1963)."
+    }
+  },
+  {
+    "id": 265,
+    "type": "stat",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "გამოიცანი ფეხბურთელი საიდუმლო დოსიეთი",
+      "en": "Guess the player from the secret dossier"
+    },
+    "stats": {
+      "ka": [
+        "🔴⚫ 902 მატჩი მილანის მაისურით",
+        "🏆 5× ჩემპიონთა ლიგა",
+        "🛡️ ნომერი #3 ხელშეუხებელია",
+        "👨‍👦 25 სეზონი სერია A-ში"
+      ],
+      "en": [
+        "🔴⚫ 902 appearances for AC Milan",
+        "🏆 5× European Cup / UCL",
+        "🛡️ Retired #3 shirt",
+        "⏳ 25 seasons at top flight"
+      ]
+    },
+    "options": [
+      {
+        "id": "Maldini",
+        "ka": "პაოლო მალდინი",
+        "en": "Paolo Maldini"
+      },
+      {
+        "id": "Baresi",
+        "ka": "ფრანკო ბარეზი",
+        "en": "Franco Baresi"
+      },
+      {
+        "id": "Nesta",
+        "ka": "ალესანდრო ნესტა",
+        "en": "Alessandro Nesta"
+      },
+      {
+        "id": "Costacurta",
+        "ka": "ალესანდრო კოსტაკურტა",
+        "en": "Alessandro Costacurta"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "მამაც და შვილებიც მილანში თამაშობდნენ, ის კი ილ კაპიტანო იყო.",
+      "en": "Il Capitano of AC Milan from 1985 to 2009."
+    },
+    "fact": {
+      "ka": "პაოლო მალდინიმ 5 ევროპული თასი აღმართა და 25 წელი მილანს უერთგულა.",
+      "en": "Paolo Maldini won 5 European Cups across 25 seasons with AC Milan."
+    }
+  },
+  {
+    "id": 266,
+    "type": "stat",
+    "category": "football",
+    "reward": 25,
+    "prompt": {
+      "ka": "გამოიცანი ფეხბურთელი საიდუმლო დოსიეთი",
+      "en": "Guess the player from the secret dossier"
+    },
+    "stats": {
+      "ka": [
+        "⚡ სპრინტში მეფე, ბრაზილიელი",
+        "⚽ 2002 მუნდიალის ბომბარდირი (8 გოლი)",
+        "🏆 2× ოქროს ბურთი (1997, 2002)",
+        "🔄 პსვ, ბარსა, ინტერი, რეალი, მილანი"
+      ],
+      "en": [
+        "🇧🇷 El Fenómeno",
+        "⚽ 2002 World Cup Golden Boot (8 goals)",
+        "🏆 2× Ballon d'Or (1997, 2002)",
+        "👕 Played for Barça, Inter, Real, Milan"
+      ]
+    },
+    "options": [
+      {
+        "id": "R9",
+        "ka": "რონალდო (ფენომენო / R9)",
+        "en": "Ronaldo Nazário (R9)"
+      },
+      {
+        "id": "Romario",
+        "ka": "რომარიო",
+        "en": "Romário"
+      },
+      {
+        "id": "Rivaldo",
+        "ka": "რივალდო",
+        "en": "Rivaldo"
+      },
+      {
+        "id": "Bebeto",
+        "ka": "ბებეტო",
+        "en": "Bebeto"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "21 წლის ასაკში უკვე ყველაზე ახალგაზრდა ოქროს ბურთის მფლობელი გახდა.",
+      "en": "Became the youngest Ballon d'Or winner ever at age 21."
+    },
+    "fact": {
+      "ka": "რონალდო ნაზარიომ 2002 წლის მსოფლიო ჩემპიონატის ფინალში გერმანიას 2 გოლი გაუტანა.",
+      "en": "Ronaldo Nazário scored both goals in the 2002 World Cup Final against Germany."
+    }
+  },
+  {
+    "id": 267,
+    "type": "trivia",
+    "category": "football",
+    "reward": 20,
+    "prompt": {
+      "ka": "ევრო 2024-ზე პორტუგალიასთან 2:0 მოგებაში რომელი ორი ქართველი ფეხბურთელის ანგარიშზე იყო გოლები?",
+      "en": "Which two Georgian players scored in the historic 2–0 win over Portugal at Euro 2024?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "კვარაცხელია და მიქაუტაძე",
+        "en": "Kvaratskhelia & Mikautadze"
+      },
+      {
+        "id": "o1",
+        "ka": "ჩაკვეტაძე და ზივზივაძე",
+        "en": "Chakvetadze & Zivzivadze"
+      },
+      {
+        "id": "o2",
+        "ka": "კვარაცხელია და ქოჩორაშვილი",
+        "en": "Kvaratskhelia & Kochorashvili"
+      },
+      {
+        "id": "o3",
+        "ka": "მიქაუტაძე და კიტეიშვილი",
+        "en": "Mikautadze & Kiteishvili"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "პირველი გოლი 92-ე წამზე გავიდა, მეორე კი პენალტით.",
+      "en": "One struck after 92 seconds; the second from the penalty spot."
+    },
+    "fact": {
+      "ka": "კვარაცხელიამ მე-2 წუთზე გახსნა ანგარიში, მიქაუტაძემ კი 57-ე წუთზე პენალტით დააგვირგვინა!",
+      "en": "Kvaratskhelia scored in the 2nd minute and Mikautadze converted a 57th-minute penalty!"
+    }
+  },
+  {
+    "id": 268,
+    "type": "trivia",
+    "category": "football",
+    "reward": 20,
+    "prompt": {
+      "ka": "⚽ რომელმა მწვრთნელმა მოიგო ჩემპიონთა ლიგა ჯერ „პორტუსთან“ (2004), ხოლო შემდეგ „ინტერთან“ (2010 ტრიპლეტი)?",
+      "en": "⚽ Which manager won the UEFA Champions League with both FC Porto (2004) and Inter Milan (2010 treble)?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "ჟოზე მოურინიო",
+        "en": "José Mourinho"
+      },
+      {
+        "id": "o1",
+        "ka": "კარლო ანჩელოტი",
+        "en": "Carlo Ancelotti"
+      },
+      {
+        "id": "o2",
+        "ka": "პეპ გვარდიოლა",
+        "en": "Pep Guardiola"
+      },
+      {
+        "id": "o3",
+        "ka": "იუპ ჰაინკესი",
+        "en": "Jupp Heynckes"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "პორტო 2004 და ინტერი 2010!",
+      "en": "The Special One who stunned Europe in 2004 & 2010."
+    },
+    "fact": {
+      "ka": "ჟოზე მოურინიომ 2004 წელს პორტუსთან და 2010 წელს ინტერთან მოიგო ჩემპიონთა ლიგა!",
+      "en": "José Mourinho lifted the UCL with FC Porto (2004) and Inter Milan (2010)!"
+    }
+  },
+  {
+    "id": 269,
+    "type": "trivia",
+    "category": "sport",
+    "reward": 20,
+    "prompt": {
+      "ka": "🥋 რომელი ქართველი ძიუდოისტი გახდა პირველი, ვინც ოლიმპიური ჩემპიონი ზედიზედ ორჯერ (ტოკიო 2020 & პარიზი 2024) გახდა?",
+      "en": "🥋 Which Georgian judoka won back-to-back Olympic gold medals at Tokyo 2020 & Paris 2024?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "ლაშა ბექაური",
+        "en": "Lasha Bekauri"
+      },
+      {
+        "id": "o1",
+        "ka": "ტატო გრიგალაშვილი",
+        "en": "Tato Grigalashvili"
+      },
+      {
+        "id": "o2",
+        "ka": "ილია სულამანიძე",
+        "en": "Ilia Sulamanidze"
+      },
+      {
+        "id": "o3",
+        "ka": "გურამ თუშიშვილი",
+        "en": "Guram Tushishvili"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "90 კგ წონით კატეგორიაში ასპარეზობს.",
+      "en": "Competes in the men's -90 kg weight class."
+    },
+    "fact": {
+      "ka": "ლაშა ბექაურმა 24 წლის ასაკში უკვე ორი ოლიმპიური ოქრო მოიპოვა!",
+      "en": "Lasha Bekauri captured consecutive Olympic -90kg golds at just 24!"
+    }
+  },
+  {
+    "id": 270,
+    "type": "trivia",
+    "category": "sport",
+    "reward": 20,
+    "prompt": {
+      "ka": "🥊 რომელი ორი ქართველი მებრძოლი ფლობდა UFC-ის საჩემპიონო ქამარს 2024 წელს?",
+      "en": "🥊 Which two Georgian fighters became UFC champions in 2024?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "ილია თოფურია და მერაბ დვალიშვილი",
+        "en": "Ilia Topuria & Merab Dvalishvili"
+      },
+      {
+        "id": "o1",
+        "ka": "გიგა ჭიკაძე და რომან დოლიძე",
+        "en": "Giga Chikadze & Roman Dolidze"
+      },
+      {
+        "id": "o2",
+        "ka": "მერაბ დვალიშვილი და გურამ ქუთათელაძე",
+        "en": "Merab Dvalishvili & Guram Kutateladze"
+      },
+      {
+        "id": "o3",
+        "ka": "ილია თოფურია და ალექსანდრე თოფურია",
+        "en": "Ilia Topuria & Aleksandre Topuria"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "„ელ მატადორი“ ქვემსუბუქში და „მანქანა“ (The Machine) სუპერმსუბუქში!",
+      "en": "El Matador (Featherweight) and The Machine (Bantamweight)!"
+    },
+    "fact": {
+      "ka": "თოფურიამ ვოლკანოვსკი და ჰოლოუეი დაამარცხა, დვალიშვილმა კი შონ ო'მალის აართვა ქამარი!",
+      "en": "Ilia Topuria & Merab Dvalishvili both captured UFC belts in historic 2024 wins!"
+    }
+  },
+  {
+    "id": 271,
+    "type": "trivia",
+    "category": "football",
+    "reward": 20,
+    "prompt": {
+      "ka": "⚽ ჩემპიონთა ლიგის ფინალში („მილანი“ 3:3 „ლივერპული“, 2005 სტამბოლი) რამდენ წუთში გაათანაბრა ლივერპულმა 0:3-დან ანგარიში?",
+      "en": "⚽ In the 2005 UCL Miracle of Istanbul, in how many minutes did Liverpool equalize from 0–3 down?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "6 წუთში (54–60 წთ)",
+        "en": "6 minutes (54'–60')"
+      },
+      {
+        "id": "o1",
+        "ka": "15 წუთში",
+        "en": "15 minutes"
+      },
+      {
+        "id": "o2",
+        "ka": "25 წუთში",
+        "en": "25 minutes"
+      },
+      {
+        "id": "o3",
+        "ka": "32 წუთში",
+        "en": "32 minutes"
+      }
+    ],
+    "answerIdx": 0,
+    "hint": {
+      "ka": "ჯერარდი 54', შმიცერი 56', ჩაბი ალონსო 60'!",
+      "en": "Gerrard 54', Šmicer 56', Xabi Alonso 60'!"
+    },
+    "fact": {
+      "ka": "სტამბოლის სასწაული: ლივერპულმა სულ რაღაც 6 წუთში შემოატრიალა ფინალი და პენალტებით მოიგო!",
+      "en": "Liverpool scored 3 goals in just 6 second-half minutes before winning on penalties!"
+    }
+  },
+  {
+    "id": 272,
+    "type": "trivia",
+    "category": "sport",
+    "reward": 20,
+    "prompt": {
+      "ka": "🏋️‍♂️ რამდენჯერ მოიგო ლაშა ტალახაძემ ოლიმპიური ოქროს მედალი მძიმე წონაში?",
+      "en": "🏋️‍♂️ How many Olympic gold medals has Georgian weightlifter Lasha Talakhadze won?"
+    },
+    "options": [
+      {
+        "id": "o0",
+        "ka": "1-ჯერ",
+        "en": "1"
+      },
+      {
+        "id": "o1",
+        "ka": "2-ჯერ",
+        "en": "2"
+      },
+      {
+        "id": "o2",
+        "ka": "3-ჯერ (რიო, ტოკიო, პარიზი)",
+        "en": "3 (Rio, Tokyo, Paris)"
+      },
+      {
+        "id": "o3",
+        "ka": "4-ჯერ",
+        "en": "4"
+      }
+    ],
+    "answerIdx": 2,
+    "hint": {
+      "ka": "2016, 2021 და 2024 წლების ოლიმპიადები!",
+      "en": "2016, 2020, and 2024 Summer Olympics!"
+    },
+    "fact": {
+      "ka": "ლაშა ტალახაძე 3-გზის ოლიმპიური, 7-გზის მსოფლიო და 7-გზის ევროპის ჩემპიონია!",
+      "en": "Lasha Talakhadze is a 3× Olympic champion and 7× World champion!"
+    }
   }
 ];

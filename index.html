@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=13" />
+  <link rel="stylesheet" href="./styles.css?v=14" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -69,7 +69,8 @@
   <section class="screen scrollable hidden" id="screen-auth" aria-label="Welcome & Sign In">
     <div class="screen-inner welcome-wrap">
       <div class="welcome-top-row">
-        <div class="welcome-brand-pill">✨ PWA · Offline Ready</div>
+        <button class="back-home-btn hidden" id="btn-auth-back" type="button">← უკან</button>
+        <div class="welcome-brand-pill">✨ PWA · Cloud Sync</div>
         <button class="lang-pill" id="btn-welcome-lang" type="button" aria-label="Toggle Language">KA</button>
       </div>
 
@@ -78,9 +79,9 @@
         <h1 class="welcome-title" id="welcome-title">სიტყვის კონა</h1>
         <p class="welcome-tagline" id="welcome-tagline">ასოციაციების, ფეხბურთისა და ინტელექტუალური გამოწვევების სამყარო</p>
         <div class="welcome-features">
-          <div class="welcome-feature-item" id="welcome-f1">📸 100+ ფოტო-ასოციაციის ლეველი და ბლიც-რეჟიმი</div>
-          <div class="welcome-feature-item" id="welcome-f2">⚽ სპორტული არენა: 34 საფეხბურთო და სპორტული ქვიზი</div>
-          <div class="welcome-feature-item" id="welcome-f3">🌍 გლობალური ტოპ-50, 1v1 დუელები და ჯილდოების მაღაზია</div>
+          <div class="welcome-feature-item" id="welcome-f1">📸 150 ფოტო-ასოციაციის სიტყვა და ბლიც-რეჟიმი</div>
+          <div class="welcome-feature-item" id="welcome-f2">⚽ სპორტული არენა: 72 გამოწვევა და 65 კინო-კითხვა</div>
+          <div class="welcome-feature-item" id="welcome-f3">🌍 გლობალური ტოპ-50, 1v1 რევანში და ქლაუდ-სინქი</div>
         </div>
       </div>
 
@@ -93,13 +94,17 @@
         <div class="form-error hidden" id="welcome-auth-error"></div>
 
         <form id="welcome-form-login" class="auth-form">
+          <div class="saved-accounts-row hidden" id="welcome-login-saved"></div>
           <label class="form-field">
             <span id="lbl-w-login-user">მომხმარებლის სახელი</span>
             <input type="text" id="welcome-login-username" autocomplete="username" required />
           </label>
           <label class="form-field">
             <span id="lbl-w-login-pass">პაროლი</span>
-            <input type="password" id="welcome-login-password" autocomplete="current-password" required />
+            <div class="pass-input-wrap">
+              <input type="password" id="welcome-login-password" autocomplete="current-password" required />
+              <button type="button" class="pass-eye-btn" data-toggle-pass="welcome-login-password" aria-label="Show password">👁️</button>
+            </div>
           </label>
           <button class="primary-btn full-width" id="btn-w-login-submit" type="submit">შესვლა</button>
           <button class="text-link-btn" id="btn-w-forgot-pass" type="button">🔑 პაროლი დაგავიწყდა?</button>
@@ -116,7 +121,10 @@
           </label>
           <label class="form-field">
             <span id="lbl-w-reg-pass">პაროლი (მინ. 4 სიმბოლო)</span>
-            <input type="password" id="welcome-reg-password" autocomplete="new-password" required />
+            <div class="pass-input-wrap">
+              <input type="password" id="welcome-reg-password" autocomplete="new-password" required />
+              <button type="button" class="pass-eye-btn" data-toggle-pass="welcome-reg-password" aria-label="Show password">👁️</button>
+            </div>
           </label>
           <div class="form-field">
             <span id="lbl-w-reg-avatar">აირჩიე ავატარი</span>
@@ -134,7 +142,10 @@
           </label>
           <label class="form-field">
             <span id="lbl-w-reset-pass">ახალი პაროლი (მინ. 4 სიმბოლო)</span>
-            <input type="password" id="welcome-reset-password" autocomplete="new-password" required />
+            <div class="pass-input-wrap">
+              <input type="password" id="welcome-reset-password" autocomplete="new-password" required />
+              <button type="button" class="pass-eye-btn" data-toggle-pass="welcome-reset-password" aria-label="Show password">👁️</button>
+            </div>
           </label>
           <button class="primary-btn full-width" id="btn-w-reset-submit" type="submit">პაროლის შეცვლა და შესვლა</button>
           <button class="text-link-btn" id="btn-w-back-login" type="button">← შესვლაზე დაბრუნება</button>
@@ -188,7 +199,7 @@
         <div class="hub-sports-left">
           <div class="hub-sports-top-row">
             <span class="hub-sports-badge" id="home-sports-badge">⚽ ახალი</span>
-            <span class="hub-sports-progress" id="home-sports-progress">0/48 გავლილი</span>
+            <span class="hub-sports-progress" id="home-sports-progress">0/72 გავლილი</span>
           </div>
           <h3 class="hub-sports-title" id="home-sports-title">სპორტული არენა</h3>
           <p class="hub-sports-desc" id="home-sports-desc">3-ნაწილიანი ფოტოები, კარიერები, სტატისტიკა და ქვიზები (ფეხბურთი)</p>
@@ -201,13 +212,20 @@
         <div class="hub-sports-left">
           <div class="hub-sports-top-row">
             <span class="hub-movies-badge" id="home-movies-badge">🎬 ახალი</span>
-            <span class="hub-sports-progress" id="home-movies-count">40 ❓ · 1v1 / სოლო</span>
+            <span class="hub-sports-progress" id="home-movies-count">65 ❓ · 1v1 / სოლო</span>
           </div>
           <h3 class="hub-sports-title" id="home-movies-title">ფილმები და სერიალები</h3>
           <p class="hub-sports-desc" id="home-movies-desc">ოსკარები, ლეგენდარული კინო, ჰიტ-სერიალები — სოლო ან მეგობართან</p>
         </div>
         <div class="hub-movies-arrow">▶</div>
       </button>
+
+      <!-- Solo Topic Quick-Launcher -->
+      <div class="home-section-head">
+        <span class="home-section-title" id="home-solo-title">🎯 სოლო თამაში თემებით</span>
+        <span class="home-section-sub" id="home-solo-sub">არამეორებადი კითხვები</span>
+      </div>
+      <div class="home-topics-grid" id="home-solo-topics"></div>
 
       <!-- 2x2 Secondary Game Modes -->
       <div class="hub-modes-grid">
@@ -437,6 +455,7 @@
       <!-- View 2: Synchronized Waiting Lobby & 3-2-1 Countdown -->
       <div id="duel-lobby-view" class="duel-section hidden">
         <div class="duel-code-card">
+          <div class="duel-round-pill hidden" id="duel-round-badge">რაუნდი 1</div>
           <div class="duel-code-lbl" id="lbl-duel-room-code">ოთახის კოდი:</div>
           <div class="duel-code-val" id="duel-room-code">------</div>
           <div class="duel-lobby-meta" id="duel-lobby-meta"></div>
@@ -515,9 +534,14 @@
 
         <div class="info-box success-box" id="duel-final-reward"></div>
 
+        <div class="duel-rematch-box" id="duel-rematch-box">
+          <select id="duel-rematch-topic" class="duel-rematch-select" aria-label="Next round topic"></select>
+          <button class="primary-btn full-width" id="btn-duel-rematch" type="button">🔁 მეორე ხელი იგივე ოთახში</button>
+        </div>
+
         <div class="victory-actions">
           <button class="secondary-btn" id="btn-duel-go-home" type="button">← მთავარი</button>
-          <button class="primary-btn" id="btn-duel-new-match" type="button">ახალი დუელი ⚔️</button>
+          <button class="secondary-btn" id="btn-duel-new-match" type="button">ახალი ოთახი / თემა</button>
         </div>
       </div>
     </div>
@@ -539,6 +563,7 @@
             <div class="account-info">
               <div class="account-display" id="acc-display">მოთამაშე</div>
               <div class="account-handle" id="acc-username">@user</div>
+              <div class="acc-sync-badge" id="acc-sync-badge">☁️ ქლაუდ-სინქი</div>
             </div>
           </div>
           <div class="stats-grid compact">
@@ -555,69 +580,22 @@
               <div class="stat-lbl" id="lbl-acc-streak">მაქს. სერია</div>
             </div>
           </div>
-          <button class="secondary-btn full-width" id="btn-logout" type="button">გასვლა / სხვა ანგარიში</button>
+          <div class="acc-actions-col">
+            <button class="primary-btn full-width" id="btn-switch-account" type="button">🔄 სხვა ანგარიში / რეგისტრაცია</button>
+            <button class="secondary-btn full-width" id="btn-logout" type="button">🚪 გასვლა</button>
+          </div>
         </div>
 
-        <!-- Login / Register Forms -->
-        <div id="auth-forms-view">
-          <p class="muted-text" id="auth-subtitle"></p>
-          <div class="auth-tabs">
-            <button class="auth-tab active" id="tab-auth-login" type="button">შესვლა</button>
-            <button class="auth-tab" id="tab-auth-register" type="button">რეგისტრაცია</button>
-          </div>
-
-          <div class="form-error hidden" id="auth-error"></div>
-
-          <form id="form-login" class="auth-form">
-            <label class="form-field">
-              <span id="lbl-login-user">მომხმარებლის სახელი</span>
-              <input type="text" id="login-username" autocomplete="username" required />
-            </label>
-            <label class="form-field">
-              <span id="lbl-login-pass">პაროლი</span>
-              <input type="password" id="login-password" autocomplete="current-password" required />
-            </label>
-            <button class="primary-btn full-width" id="btn-login-submit" type="submit">შესვლა</button>
-            <button class="text-link-btn" id="btn-forgot-pass" type="button">🔑 პაროლი დაგავიწყდა?</button>
-          </form>
-
-          <form id="form-register" class="auth-form hidden">
-            <label class="form-field">
-              <span id="lbl-reg-user">მომხმარებლის სახელი (ლათინურად)</span>
-              <input type="text" id="reg-username" autocomplete="username" required />
-            </label>
-            <label class="form-field">
-              <span id="lbl-reg-display">სახელი თამაშში</span>
-              <input type="text" id="reg-display" />
-            </label>
-            <label class="form-field">
-              <span id="lbl-reg-pass">პაროლი (მინ. 4 სიმბოლო)</span>
-              <input type="password" id="reg-password" autocomplete="new-password" required />
-            </label>
-            <div class="form-field">
-              <span id="lbl-reg-avatar">აირჩიე ავატარი</span>
-              <div class="avatar-picker" id="avatar-picker"></div>
+        <!-- Guest View -->
+        <div id="auth-guest-view" class="hidden">
+          <div class="account-hero">
+            <div class="account-big-avatar">🎭</div>
+            <div class="account-info">
+              <div class="account-display" id="acc-guest-title">სტუმრის რეჟიმი</div>
+              <p class="muted-text" id="acc-guest-desc" style="margin:4px 0 0;">შედი ან შექმენი უფასო ანგარიში, რომ პროგრესი შეინახოს ყველა მოწყობილობაზე.</p>
             </div>
-            <button class="primary-btn full-width" id="btn-register-submit" type="submit">ანგარიშის შექმნა (+50 ⭐)</button>
-          </form>
-
-          <form id="form-reset" class="auth-form hidden">
-            <p class="muted-text compact-hint" id="lbl-reset-hint"></p>
-            <div class="saved-accounts-row hidden" id="modal-saved-accounts"></div>
-            <label class="form-field">
-              <span id="lbl-reset-user">მომხმარებლის სახელი</span>
-              <input type="text" id="reset-username" autocomplete="username" required />
-            </label>
-            <label class="form-field">
-              <span id="lbl-reset-pass">ახალი პაროლი (მინ. 4 სიმბოლო)</span>
-              <input type="password" id="reset-password" autocomplete="new-password" required />
-            </label>
-            <button class="primary-btn full-width" id="btn-reset-submit" type="submit">პაროლის შეცვლა და შესვლა</button>
-            <button class="text-link-btn" id="btn-back-login" type="button">← შესვლაზე დაბრუნება</button>
-          </form>
-
-          <div class="divider-or"><span>ან</span></div>
-          <button class="secondary-btn full-width" id="btn-guest-play" type="button">სტუმრად თამაში</button>
+          </div>
+          <button class="primary-btn full-width" id="btn-guest-open-auth" type="button">🔐 შესვლა / რეგისტრაცია</button>
         </div>
       </div>
     </section>
@@ -929,6 +907,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=13"></script>
+  <script type="module" src="./app.js?v=14"></script>
 </body>
 </html>

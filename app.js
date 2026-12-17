@@ -1,16 +1,25 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=13';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=13';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=13';
-import { DUEL_TOPICS, DUEL_COUNTS, buildDuelDeck } from './duel-data.js?v=13';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=14';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=14';
+import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=14';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=14';
+import {
+  DUEL_TOPICS,
+  DUEL_COUNTS,
+  GEORGIA_CULTURE_QUESTIONS,
+  GENERAL_KNOWLEDGE_QUESTIONS,
+  MOVIES_SERIES_QUESTIONS,
+  buildDuelDeck,
+} from './duel-data.js?v=14';
 import {
   createDuelRoom,
   joinDuelRoom,
   fetchDuelRoom,
   setDuelReady,
   updateDuelProgress,
+  rematchDuelRoom,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=13';
+} from './live-duel.js?v=14';
 import {
   getUserRank,
   getNextRank,
@@ -19,11 +28,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=13';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=13';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=13';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=13';
-import { soundFX } from './sound.js?v=13';
+} from './progression.js?v=14';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=14';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=14';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=14';
+import { soundFX } from './sound.js?v=14';
 import {
   AVATARS,
   getCurrentUser,
@@ -36,10 +45,12 @@ import {
   getLocalAccounts,
   resetLocalPassword,
   totalSolvedCount,
-} from './auth.js?v=13';
+  syncAccountToCloud,
+  recordSeenQuizIds,
+} from './auth.js?v=14';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
-const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
+const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS, ...EXTRA_PHOTO_LEVELS];
 const DUEL_COUNT = 5;
 
 function loadPrefs() {
@@ -72,6 +83,7 @@ let activePackIdx = 0;
 
 let sportsState = {
   idx: 0,
+  order: [],
   splitPicks: [null, null, null],
   hintUsed: false,
   answered: false,
@@ -86,6 +98,8 @@ let liveDuel = {
   count: 10,
   solo: false,
   roomCode: '',
+  roundNum: 1,
+  usedRoomIds: [],
   seed: 0,
   playerId: '',
   isHost: false,
@@ -117,6 +131,7 @@ let activeLbTab = 'global';
 
 function triggerOnlineSync() {
   if (!currentUser || currentUser.isGuest) return Promise.resolve({ ok: false });
+  syncAccountToCloud(currentUser);
   return syncScoreToOnline(currentUser, totalSolvedCount(currentUser));
 }
 
@@ -371,19 +386,49 @@ function startDailyChallenge() {
   loadBoardForLevel(lvl, 999);
 }
 
+function buildUnseenBlitzQueue() {
+  const rng = seededRng(Date.now());
+  const seenSet = new Set(currentUser?.seenBlitzIds || []);
+  const unseen = ALL_LEVELS.filter((l) => !seenSet.has(l.id));
+  if (unseen.length === 0) {
+    currentUser = saveCurrentUser((u) => {
+      u.seenBlitzIds = [];
+      return u;
+    });
+    return shuffleWithRng(ALL_LEVELS, rng);
+  }
+  const seen = ALL_LEVELS.filter((l) => seenSet.has(l.id));
+  return [...shuffleWithRng(unseen, rng), ...shuffleWithRng(seen, rng)];
+}
+
+function markBlitzWordSeen(levelId) {
+  if (!levelId) return;
+  currentUser = saveCurrentUser((u) => {
+    const set = new Set(u.seenBlitzIds || []);
+    set.add(levelId);
+    if (set.size >= ALL_LEVELS.length) {
+      u.seenBlitzIds = [levelId];
+    } else {
+      u.seenBlitzIds = Array.from(set);
+    }
+    return u;
+  });
+}
+
 function startBlitzMode() {
   stopActiveTimers();
   gameMode = 'blitz';
-  const rng = seededRng(Date.now());
+  const queue = buildUnseenBlitzQueue();
   blitzState = {
     timerId: null,
     timeLeft: 60,
     solved: 0,
     earned: 0,
-    queue: shuffleWithRng(ALL_LEVELS, rng),
+    queue,
     queueIdx: 0,
   };
   showScreen('game');
+  markBlitzWordSeen(blitzState.queue[0]?.id);
   loadBoardForLevel(blitzState.queue[0], Date.now() & 0xffff);
   preloadNextPhotos(blitzState.queue[1]);
 
@@ -535,6 +580,7 @@ function skipTimedWord() {
       return;
     }
     blitzState.queueIdx = (blitzState.queueIdx + 1) % blitzState.queue.length;
+    markBlitzWordSeen(blitzState.queue[blitzState.queueIdx]?.id);
     loadBoardForLevel(blitzState.queue[blitzState.queueIdx], blitzState.queueIdx * 31);
     preloadNextPhotos(blitzState.queue[(blitzState.queueIdx + 1) % blitzState.queue.length]);
     return;
@@ -746,6 +792,7 @@ function applyPrefsAndTranslations() {
   document.getElementById('btn-sports-home').textContent = t('homeBackBtn');
 
   // Welcome Auth screen strings
+  document.getElementById('btn-auth-back').textContent = t('authBackBtn');
   document.getElementById('welcome-title').textContent = t('appTitle');
   document.getElementById('welcome-tagline').textContent = t('welcomeTagline');
   document.getElementById('welcome-f1').textContent = t('welcomeFeature1');
@@ -781,7 +828,12 @@ function applyPrefsAndTranslations() {
   document.getElementById('home-movies-badge').textContent = t('homeMoviesBadge');
   document.getElementById('home-movies-title').textContent = t('homeMoviesTitle');
   document.getElementById('home-movies-desc').textContent = t('homeMoviesDesc');
-  document.getElementById('home-movies-count').textContent = prefs.lang === 'en' ? '40 ❓ · Solo / 1v1' : '40 ❓ · სოლო / 1v1';
+  document.getElementById('home-movies-count').textContent =
+    prefs.lang === 'en'
+      ? `${MOVIES_SERIES_QUESTIONS.length} ❓ · Solo / 1v1`
+      : `${MOVIES_SERIES_QUESTIONS.length} ❓ · სოლო / 1v1`;
+  document.getElementById('home-solo-title').textContent = t('homeSoloTitle');
+  document.getElementById('home-solo-sub').textContent = t('homeSoloSub');
   document.getElementById('lbl-home-daily').textContent = t('dailyTitle');
   document.getElementById('lbl-home-blitz').textContent = t('navBlitz');
   document.getElementById('lbl-home-packs').textContent = t('navPacks');
@@ -828,31 +880,15 @@ function applyPrefsAndTranslations() {
 
   // Auth modal strings
   document.getElementById('auth-title').textContent = t('authTitle');
-  document.getElementById('auth-subtitle').textContent = t('authSubtitle');
-  document.getElementById('tab-auth-login').textContent = t('tabLogin');
-  document.getElementById('tab-auth-register').textContent = t('tabRegister');
-  document.getElementById('lbl-login-user').textContent = t('lblUsername');
-  document.getElementById('lbl-login-pass').textContent = t('lblPassword');
-  document.getElementById('btn-login-submit').textContent = t('btnLoginSubmit');
-  document.getElementById('lbl-reg-user').textContent = t('lblUsername');
-  document.getElementById('reg-username').placeholder = t('phUsername');
-  document.getElementById('lbl-reg-display').textContent = t('lblDisplayName');
-  document.getElementById('reg-display').placeholder = t('phDisplayName');
-  document.getElementById('lbl-reg-pass').textContent = t('lblPassword');
-  document.getElementById('lbl-reg-avatar').textContent = t('lblAvatar');
-  document.getElementById('btn-register-submit').textContent = t('btnRegisterSubmit');
-  document.getElementById('btn-forgot-pass').textContent = t('btnForgotPass');
-  document.getElementById('lbl-reset-hint').textContent = t('resetPassHint');
-  document.getElementById('lbl-reset-user').textContent = t('lblUsername');
-  document.getElementById('reset-username').placeholder = t('phUsername');
-  document.getElementById('lbl-reset-pass').textContent = t('lblNewPass');
-  document.getElementById('btn-reset-submit').textContent = t('btnResetSubmit');
-  document.getElementById('btn-back-login').textContent = t('btnBackToLogin');
-  document.getElementById('btn-guest-play').textContent = t('btnGuestPlay');
-  document.getElementById('btn-logout').textContent = t('accountLogout');
+  document.getElementById('btn-switch-account').textContent = t('accSwitchBtn');
+  document.getElementById('btn-logout').textContent = t('accLogoutBtn');
   document.getElementById('lbl-acc-bal').textContent = t('statBalance');
   document.getElementById('lbl-acc-solved').textContent = t('statSolved');
   document.getElementById('lbl-acc-streak').textContent = t('statBestStreak');
+  document.getElementById('acc-guest-title').textContent = t('accGuestTitle');
+  document.getElementById('acc-guest-desc').textContent = t('accGuestDesc');
+  document.getElementById('btn-guest-open-auth').textContent = t('accGuestCta');
+  if (activeScreen === 'home') renderHomeHub();
 
   // Records, Levels, Daily, Packs, Shop, Blitz, Duel, Help, Settings, Install
   document.getElementById('records-title').textContent = t('recordsTitle');
@@ -1067,6 +1103,7 @@ function handleLevelWin(level) {
     setTimeout(() => {
       if (gameMode !== 'blitz') return;
       blitzState.queueIdx = (blitzState.queueIdx + 1) % blitzState.queue.length;
+      markBlitzWordSeen(blitzState.queue[blitzState.queueIdx]?.id);
       loadBoardForLevel(blitzState.queue[blitzState.queueIdx], blitzState.queueIdx * 31);
       preloadNextPhotos(blitzState.queue[(blitzState.queueIdx + 1) % blitzState.queue.length]);
     }, 450);
@@ -1791,44 +1828,76 @@ function handleBonusAnswer(chosenIdx) {
 }
 
 function renderAuthModal() {
-  const errEl = document.getElementById('auth-error');
-  errEl.classList.add('hidden');
-
   const profileView = document.getElementById('auth-profile-view');
-  const formsView = document.getElementById('auth-forms-view');
+  const guestView = document.getElementById('auth-guest-view');
 
   if (currentUser && !currentUser.isGuest) {
     profileView.classList.remove('hidden');
-    formsView.classList.add('hidden');
+    guestView.classList.add('hidden');
     document.getElementById('acc-avatar').textContent = currentUser.avatar;
     document.getElementById('acc-display').textContent = currentUser.displayName;
     document.getElementById('acc-username').textContent = `@${currentUser.username}`;
+    document.getElementById('acc-sync-badge').textContent = currentUser.cloudSynced
+      ? t('accCloudSynced')
+      : t('accLocalOnly');
     document.getElementById('acc-points').textContent = String(currentUser.points || 0);
     document.getElementById('acc-solved').textContent = String(totalSolvedCount(currentUser));
     document.getElementById('acc-streak').textContent = String(currentUser.bestStreak || 0);
   } else {
     profileView.classList.add('hidden');
-    formsView.classList.remove('hidden');
-    renderAvatarPicker();
+    guestView.classList.remove('hidden');
   }
 }
 
 function renderAvatarPicker() {
-  for (const id of ['avatar-picker', 'welcome-avatar-picker']) {
-    const el = document.getElementById(id);
-    if (!el) continue;
-    el.innerHTML = '';
-    for (const av of AVATARS) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `avatar-opt${av === selectedAvatar ? ' selected' : ''}`;
-      btn.textContent = av;
-      btn.addEventListener('click', () => {
-        selectedAvatar = av;
-        renderAvatarPicker();
-      });
-      el.appendChild(btn);
-    }
+  const el = document.getElementById('welcome-avatar-picker');
+  if (!el) return;
+  el.innerHTML = '';
+  for (const av of AVATARS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `avatar-opt${av === selectedAvatar ? ' selected' : ''}`;
+    btn.textContent = av;
+    btn.addEventListener('click', () => {
+      selectedAvatar = av;
+      renderAvatarPicker();
+    });
+    el.appendChild(btn);
+  }
+}
+
+function renderWelcomeSavedLoginChips() {
+  const el = document.getElementById('welcome-login-saved');
+  const userInput = document.getElementById('welcome-login-username');
+  const passInput = document.getElementById('welcome-login-password');
+  if (!el) return;
+  const accounts = getLocalAccounts();
+  el.innerHTML = '';
+  if (accounts.length === 0) {
+    el.classList.add('hidden');
+    return;
+  }
+  const lbl = document.createElement('span');
+  lbl.className = 'saved-accounts-lbl';
+  lbl.textContent = t('savedAccountsLabel');
+  el.appendChild(lbl);
+  for (const acc of accounts) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'saved-account-chip';
+    chip.textContent = `${acc.avatar} ${acc.username}`;
+    chip.addEventListener('click', () => {
+      if (userInput) userInput.value = acc.username;
+      if (passInput) {
+        passInput.value = '';
+        passInput.focus();
+      }
+    });
+    el.appendChild(chip);
+  }
+  el.classList.remove('hidden');
+  if (userInput && !userInput.value && accounts.length === 1) {
+    userInput.value = accounts[0].username;
   }
 }
 
@@ -1891,7 +1960,8 @@ function renderLeaderboardRows(rows) {
 
 async function renderRecordsModal() {
   document.getElementById('rec-total-earned').textContent = String(currentUser?.totalEarned || 0);
-  document.getElementById('rec-solved').textContent = `${totalSolvedCount(currentUser)}/${ALL_LEVELS.length}`;
+  const fullPoolTotal = LEVELS.length + ALL_PACK_LEVELS.length + SPORTS_CHALLENGES.length;
+  document.getElementById('rec-solved').textContent = `${totalSolvedCount(currentUser)}/${fullPoolTotal}`;
   document.getElementById('rec-streak').textContent = String(currentUser?.bestStreak || 0);
   document.getElementById('rec-nohint').textContent = String(currentUser?.noHintWins || 0);
 
@@ -2079,8 +2149,70 @@ function showScreen(name) {
     el.classList.toggle('hidden', s !== name);
     if (s === name) el.scrollTop = 0;
   }
-  if (name === 'auth') renderAvatarPicker();
+  if (name === 'auth') {
+    document.getElementById('btn-auth-back').classList.toggle('hidden', !currentUser);
+    renderAvatarPicker();
+    renderWelcomeSavedLoginChips();
+  }
   if (name === 'home') renderHomeHub();
+}
+
+function getTopicKeys(topicId) {
+  if (topicId === 'photos') return ALL_LEVELS.map((l) => `photo_${l.id}`);
+  if (topicId === 'georgia') return GEORGIA_CULTURE_QUESTIONS.map((q) => q.id);
+  if (topicId === 'movies') return MOVIES_SERIES_QUESTIONS.map((q) => q.id);
+  if (topicId === 'general') return GENERAL_KNOWLEDGE_QUESTIONS.map((q) => q.id);
+  if (topicId === 'football') return SPORTS_CHALLENGES.map((s) => `sport_${s.id}`);
+  return [
+    ...ALL_LEVELS.map((l) => `photo_${l.id}`),
+    ...GEORGIA_CULTURE_QUESTIONS.map((q) => q.id),
+    ...MOVIES_SERIES_QUESTIONS.map((q) => q.id),
+    ...GENERAL_KNOWLEDGE_QUESTIONS.map((q) => q.id),
+    ...SPORTS_CHALLENGES.map((s) => `sport_${s.id}`),
+  ];
+}
+
+function getTopicUnseenStats(topicId) {
+  const keys = getTopicKeys(topicId);
+  const seen = new Set(currentUser?.seenQuizIds || []);
+  let unseen = 0;
+  for (const k of keys) {
+    if (!seen.has(k)) unseen += 1;
+  }
+  return { unseen, total: keys.length };
+}
+
+function startSoloTopic(topicId) {
+  stopActiveTimers();
+  stopLiveDuelTimers();
+  if (!currentUser) currentUser = loginAsGuest(prefs.lang);
+  liveDuel = {
+    ...liveDuel,
+    topic: topicId || 'mixed',
+    count: 10,
+    solo: true,
+    roomCode: '',
+    roundNum: 1,
+    usedRoomIds: [],
+    seed: (Date.now() % 900000) + 100000,
+    playerId: getDuelPlayerId(currentUser.username),
+    isHost: true,
+    room: null,
+    view: 'play',
+    deck: [],
+    idx: 0,
+    score: 0,
+    correct: 0,
+    splitPicks: [null, null, null],
+    answered: false,
+    wrongOptIds: new Set(),
+    qTimeLeft: 20,
+    countdownStarted: false,
+    rewardGranted: false,
+  };
+  document.getElementById('duel-points').textContent = String(currentUser.points ?? 0);
+  showScreen('duel');
+  startDuelMatch();
 }
 
 function renderHomeHub() {
@@ -2107,6 +2239,41 @@ function renderHomeHub() {
     solvedSports,
     SPORTS_CHALLENGES.length
   );
+
+  const topicsGrid = document.getElementById('home-solo-topics');
+  if (topicsGrid) {
+    topicsGrid.innerHTML = '';
+    const lang = prefs.lang === 'en' ? 'en' : 'ka';
+    for (const tp of DUEL_TOPICS) {
+      const stats = getTopicUnseenStats(tp.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'home-topic-btn';
+      btn.dataset.soloTopic = tp.id;
+
+      const ic = document.createElement('span');
+      ic.className = 'home-topic-icon';
+      ic.textContent = tp.icon;
+
+      const info = document.createElement('div');
+      info.className = 'home-topic-info';
+
+      const nm = document.createElement('div');
+      nm.className = 'home-topic-name';
+      nm.textContent = tp[lang];
+
+      const mt = document.createElement('div');
+      mt.className = 'home-topic-meta';
+      mt.textContent = t('homeSoloLeft', stats.unseen, stats.total);
+
+      info.appendChild(nm);
+      info.appendChild(mt);
+      btn.appendChild(ic);
+      btn.appendChild(info);
+      btn.addEventListener('click', () => startSoloTopic(tp.id));
+      topicsGrid.appendChild(btn);
+    }
+  }
 
   const todayDone = Boolean(currentUser.dailyHistory?.[getLocalDateStr()]);
   document.getElementById('sub-home-daily').textContent = todayDone ? '✓ +35 ⭐' : '+35 ⭐';
@@ -2136,11 +2303,25 @@ function enterHomeAfterAuth(user) {
 }
 
 // ---------- Sports Arena ----------
-function resetSportRoundState(idx) {
+function buildSportsOrder() {
+  const rng = seededRng(Date.now());
+  const solvedSet = new Set(currentUser?.solvedSportIds || []);
+  const unsolved = SPORTS_CHALLENGES.filter((c) => !solvedSet.has(c.id));
+  const solved = SPORTS_CHALLENGES.filter((c) => solvedSet.has(c.id));
+  return [...shuffleWithRng(unsolved, rng), ...shuffleWithRng(solved, rng)];
+}
+
+function getActiveSportItem() {
+  const list = sportsState.order?.length ? sportsState.order : SPORTS_CHALLENGES;
+  return list[sportsState.idx];
+}
+
+function resetSportRoundState(idx, orderOverride = null) {
   clearTimeout(sportsAutoNextTimer);
   sportsAutoNextTimer = null;
   sportsState = {
     idx,
+    order: orderOverride || (sportsState.order?.length ? sportsState.order : buildSportsOrder()),
     splitPicks: [null, null, null],
     hintUsed: false,
     answered: false,
@@ -2152,9 +2333,7 @@ function startSportsArena() {
   stopActiveTimers();
   if (!currentUser) currentUser = loginAsGuest(prefs.lang);
   sportsSession = { ok: 0, wrong: 0 };
-  const solvedSet = new Set(currentUser.solvedSportIds || []);
-  const firstUnsolved = SPORTS_CHALLENGES.findIndex((c) => !solvedSet.has(c.id));
-  resetSportRoundState(firstUnsolved >= 0 ? firstUnsolved : 0);
+  resetSportRoundState(0, buildSportsOrder());
   showScreen('sports');
   renderSportChallenge();
 }
@@ -2169,9 +2348,10 @@ function renderSportChallenge() {
   document.getElementById('sports-points').textContent = String(currentUser?.points ?? 0);
   document.getElementById('sports-session-pill').textContent = `✅ ${sportsSession.ok} · ❌ ${sportsSession.wrong}`;
 
-  if (sportsState.idx >= SPORTS_CHALLENGES.length) {
+  const sportPool = sportsState.order?.length ? sportsState.order : SPORTS_CHALLENGES;
+  if (sportsState.idx >= sportPool.length) {
     document.getElementById('sports-type-badge').textContent = t('sportsTitle');
-    document.getElementById('sports-progress').textContent = `${SPORTS_CHALLENGES.length} / ${SPORTS_CHALLENGES.length}`;
+    document.getElementById('sports-progress').textContent = `${sportPool.length} / ${sportPool.length}`;
     document.getElementById('sports-reward-pill').textContent = '🏆';
     clueBox.classList.add('hidden');
     factBox.classList.add('hidden');
@@ -2189,9 +2369,9 @@ function renderSportChallenge() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'primary-btn full-width';
-    btn.textContent = prefs.lang === 'en' ? 'Play Again from #1' : 'თავიდან დაწყება (#1)';
+    btn.textContent = prefs.lang === 'en' ? 'Play Again (Shuffled)' : 'თავიდან დაწყება (არეული)';
     btn.addEventListener('click', () => {
-      resetSportRoundState(0);
+      resetSportRoundState(0, buildSportsOrder());
       renderSportChallenge();
     });
     stage.appendChild(h);
@@ -2200,7 +2380,7 @@ function renderSportChallenge() {
     return;
   }
 
-  const item = SPORTS_CHALLENGES[sportsState.idx];
+  const item = getActiveSportItem();
   const lang = prefs.lang === 'en' ? 'en' : 'ka';
   const typeKeyMap = {
     split3: 'sportsTypeSplit3',
@@ -2210,7 +2390,7 @@ function renderSportChallenge() {
   };
 
   document.getElementById('sports-type-badge').textContent = t(typeKeyMap[item.type] || 'sportsTypeTrivia');
-  document.getElementById('sports-progress').textContent = `${sportsState.idx + 1} / ${SPORTS_CHALLENGES.length}`;
+  document.getElementById('sports-progress').textContent = `${sportsState.idx + 1} / ${sportPool.length}`;
   document.getElementById('sports-reward-pill').textContent = `+${item.reward} ⭐`;
 
   hintBtn.classList.toggle('hidden', sportsState.answered || sportsState.hintUsed);
@@ -2426,7 +2606,7 @@ function removeSplitSlot(pos) {
 }
 
 function checkSplit3Answer() {
-  const item = SPORTS_CHALLENGES[sportsState.idx];
+  const item = getActiveSportItem();
   if (!item || sportsState.answered) return;
   const lang = prefs.lang === 'en' ? 'en' : 'ka';
   const isRight = item.answer.every((id, i) => sportsState.splitPicks[i] === id);
@@ -2446,7 +2626,7 @@ function checkSplit3Answer() {
 }
 
 function answerSportMcq(optIdx) {
-  const item = SPORTS_CHALLENGES[sportsState.idx];
+  const item = getActiveSportItem();
   if (!item || sportsState.answered) return;
   const lang = prefs.lang === 'en' ? 'en' : 'ka';
   if (optIdx === item.answerIdx) {
@@ -2492,7 +2672,7 @@ function completeSportChallenge(item) {
 }
 
 function useSportHint() {
-  const item = SPORTS_CHALLENGES[sportsState.idx];
+  const item = getActiveSportItem();
   if (!item || sportsState.answered || sportsState.hintUsed) return;
   if ((currentUser?.points || 0) < SPORT_HINT_PRICE) {
     soundFX.playError();
@@ -2540,6 +2720,8 @@ function openDuelScreen(autoJoinCode = '', presetTopic = '') {
     topic: presetTopic || liveDuel.topic || 'mixed',
     solo: false,
     roomCode: '',
+    roundNum: 1,
+    usedRoomIds: [],
     seed: 0,
     playerId: getDuelPlayerId(currentUser.username),
     isHost: false,
@@ -2645,6 +2827,8 @@ async function createAndEnterDuelRoom() {
 
   liveDuel.solo = false;
   liveDuel.roomCode = code;
+  liveDuel.roundNum = res.room.round_num || 1;
+  liveDuel.usedRoomIds = [];
   liveDuel.seed = seed;
   liveDuel.playerId = pid;
   liveDuel.isHost = true;
@@ -2677,6 +2861,8 @@ async function joinAndEnterDuelRoom(rawCode) {
 
   liveDuel.solo = false;
   liveDuel.roomCode = code;
+  liveDuel.roundNum = res.room.round_num || 1;
+  liveDuel.usedRoomIds = [];
   liveDuel.seed = res.room.seed;
   liveDuel.topic = res.room.topic;
   liveDuel.count = res.room.question_count;
@@ -2699,6 +2885,26 @@ function startDuelPolling() {
     if (!res.ok || !res.room) return;
     liveDuel.room = res.room;
 
+    const incomingRound = res.room.round_num || 1;
+    const isRematchTriggered =
+      liveDuel.view === 'finish' &&
+      (incomingRound > (liveDuel.roundNum || 1) || (res.room.status === 'waiting' && res.room.seed !== liveDuel.seed));
+
+    if (isRematchTriggered) {
+      liveDuel.roundNum = incomingRound;
+      liveDuel.topic = res.room.topic;
+      liveDuel.count = res.room.question_count;
+      liveDuel.seed = res.room.seed;
+      liveDuel.countdownStarted = false;
+      liveDuel.rewardGranted = false;
+      showToast(t('duelOpponentRematchToast'));
+      renderDuelLobby();
+      if (res.room.status === 'countdown' && !liveDuel.countdownStarted) {
+        beginSyncedCountdown(res.room.start_at);
+      }
+      return;
+    }
+
     if (liveDuel.view === 'lobby') {
       renderDuelLobby();
       if (res.room.status === 'countdown' && !liveDuel.countdownStarted) {
@@ -2708,9 +2914,6 @@ function startDuelPolling() {
       renderDuelScoreboard();
     } else if (liveDuel.view === 'finish') {
       renderDuelFinish();
-      if (res.room.status === 'finished') {
-        clearInterval(liveDuel.pollTimerId);
-      }
     }
   }, 1200);
 }
@@ -2719,6 +2922,11 @@ function renderDuelLobby() {
   setDuelView('lobby');
   const r = liveDuel.room;
   if (!r) return;
+
+  const roundPill = document.getElementById('duel-round-badge');
+  const rNum = r.round_num || liveDuel.roundNum || 1;
+  roundPill.textContent = t('duelRoundLabel', rNum);
+  roundPill.classList.toggle('hidden', rNum <= 1);
 
   document.getElementById('duel-room-code').textContent = r.code;
   document.getElementById('duel-lobby-meta').textContent = `${getTopicLabel(r.topic)} · ${r.question_count} ❓`;
@@ -2790,14 +2998,53 @@ function beginSyncedCountdown(startAtIso) {
 function startSoloDuelSprint() {
   liveDuel.solo = true;
   liveDuel.roomCode = '';
+  liveDuel.roundNum = 1;
   liveDuel.seed = (Date.now() % 900000) + 100000;
   liveDuel.room = null;
   liveDuel.isHost = true;
   startDuelMatch();
 }
 
+function pruneExhaustedTopicSeen(topicId) {
+  const keys = getTopicKeys(topicId);
+  const seen = new Set(currentUser?.seenQuizIds || []);
+  let unseen = 0;
+  for (const k of keys) {
+    if (!seen.has(k)) unseen += 1;
+  }
+  if (unseen < 5 && keys.length > 0) {
+    const topicSet = new Set(keys);
+    currentUser = saveCurrentUser((u) => {
+      u.seenQuizIds = (u.seenQuizIds || []).filter((id) => !topicSet.has(id));
+      return u;
+    });
+  }
+}
+
 function startDuelMatch() {
-  liveDuel.deck = buildDuelDeck(liveDuel.topic, liveDuel.count, liveDuel.seed, ALL_LEVELS, SPORTS_CHALLENGES);
+  if (liveDuel.solo) {
+    pruneExhaustedTopicSeen(liveDuel.topic);
+  }
+  const excludeList = liveDuel.solo
+    ? (currentUser?.seenQuizIds || [])
+    : (liveDuel.usedRoomIds || []);
+
+  liveDuel.deck = buildDuelDeck(
+    liveDuel.topic,
+    liveDuel.count,
+    liveDuel.seed,
+    ALL_LEVELS,
+    SPORTS_CHALLENGES,
+    excludeList
+  );
+
+  const deckKeys = liveDuel.deck.map((it) => it.deckId || it.id).filter(Boolean);
+  if (liveDuel.solo && deckKeys.length > 0) {
+    currentUser = recordSeenQuizIds(deckKeys) || currentUser;
+  } else if (!liveDuel.solo && deckKeys.length > 0) {
+    liveDuel.usedRoomIds = Array.from(new Set([...(liveDuel.usedRoomIds || []), ...deckKeys])).slice(-200);
+  }
+
   liveDuel.idx = 0;
   liveDuel.score = 0;
   liveDuel.correct = 0;
@@ -3098,6 +3345,64 @@ function finishDuelMatch() {
   renderDuelFinish();
 }
 
+function populateRematchControls() {
+  const sel = document.getElementById('duel-rematch-topic');
+  const btn = document.getElementById('btn-duel-rematch');
+  if (!sel || !btn) return;
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
+  const curVal = sel.dataset.roomTopic === liveDuel.topic ? sel.value : liveDuel.topic;
+  sel.innerHTML = '';
+  for (const tp of DUEL_TOPICS) {
+    const opt = document.createElement('option');
+    opt.value = tp.id;
+    opt.textContent = `${tp.icon} ${tp[lang]}`;
+    sel.appendChild(opt);
+  }
+  sel.value = curVal || liveDuel.topic || 'mixed';
+  sel.dataset.roomTopic = liveDuel.topic;
+  btn.textContent = liveDuel.solo ? t('duelSoloAgainBtn') : t('duelRematchBtn');
+}
+
+async function requestDuelRematch() {
+  const sel = document.getElementById('duel-rematch-topic');
+  const nextTopic = sel?.value || liveDuel.topic || 'mixed';
+  const freshSeed = (Date.now() % 900000) + 100000;
+
+  if (liveDuel.solo || !liveDuel.roomCode) {
+    liveDuel.topic = nextTopic;
+    liveDuel.seed = freshSeed;
+    startDuelMatch();
+    return;
+  }
+
+  const btn = document.getElementById('btn-duel-rematch');
+  if (btn) btn.disabled = true;
+  const res = await rematchDuelRoom({
+    code: liveDuel.roomCode,
+    playerId: liveDuel.playerId,
+    topic: nextTopic,
+    questionCount: liveDuel.count,
+    seed: freshSeed,
+  });
+  if (btn) btn.disabled = false;
+
+  if (!res.ok) {
+    soundFX.playError();
+    showToast(res.missingTable ? t('duelRematchNeedSql') : (res.message || 'Error'));
+    return;
+  }
+
+  liveDuel.room = res.room;
+  liveDuel.roundNum = res.room.round_num || (liveDuel.roundNum || 1) + 1;
+  liveDuel.topic = res.room.topic;
+  liveDuel.count = res.room.question_count;
+  liveDuel.seed = res.room.seed;
+  liveDuel.countdownStarted = false;
+  liveDuel.rewardGranted = false;
+  renderDuelLobby();
+  startDuelPolling();
+}
+
 function renderDuelFinish() {
   const myAv = currentUser?.avatar || '🎭';
   const myName = currentUser?.displayName || 'შენ';
@@ -3110,6 +3415,7 @@ function renderDuelFinish() {
 
   const oppCard = document.getElementById('duel-fin-opp-card');
   const rewardBox = document.getElementById('duel-final-reward');
+  populateRematchControls();
 
   if (liveDuel.solo || !liveDuel.room) {
     oppCard.classList.add('hidden');
@@ -3220,6 +3526,7 @@ function bindAuthFormGroup({
     formReg.classList.add('hidden');
     formReset.classList.add('hidden');
     errEl.classList.add('hidden');
+    renderWelcomeSavedLoginChips();
   };
 
   tabLogin.addEventListener('click', showLoginTab);
@@ -3383,6 +3690,7 @@ function wireEvents() {
   document.getElementById('btn-duel-home').addEventListener('click', goHome);
   document.getElementById('btn-duel-go-home').addEventListener('click', goHome);
   document.getElementById('btn-duel-new-match').addEventListener('click', () => openDuelScreen());
+  document.getElementById('btn-duel-rematch').addEventListener('click', requestDuelRematch);
   document.getElementById('tab-duel-create').addEventListener('click', () => {
     document.getElementById('tab-duel-create').classList.add('active');
     document.getElementById('tab-duel-join').classList.remove('active');
@@ -3552,27 +3860,7 @@ function wireEvents() {
     showToast(t('toastCopied'));
   });
 
-  // Auth tabs & forms (Welcome Screen + Account Modal)
-  const resetModalAuthTab = bindAuthFormGroup({
-    tabLoginId: 'tab-auth-login',
-    tabRegId: 'tab-auth-register',
-    formLoginId: 'form-login',
-    formRegId: 'form-register',
-    formResetId: 'form-reset',
-    errId: 'auth-error',
-    loginUserId: 'login-username',
-    loginPassId: 'login-password',
-    regUserId: 'reg-username',
-    regDisplayId: 'reg-display',
-    regPassId: 'reg-password',
-    forgotBtnId: 'btn-forgot-pass',
-    backLoginBtnId: 'btn-back-login',
-    resetUserId: 'reset-username',
-    resetPassId: 'reset-password',
-    savedAccountsId: 'modal-saved-accounts',
-    guestBtnId: 'btn-guest-play',
-  });
-
+  // Auth forms (Unified on Welcome Screen #screen-auth)
   const resetWelcomeAuthTab = bindAuthFormGroup({
     tabLoginId: 'welcome-tab-login',
     tabRegId: 'welcome-tab-register',
@@ -3593,11 +3881,41 @@ function wireEvents() {
     guestBtnId: 'btn-welcome-guest',
   });
 
+  // Password show/hide toggles
+  document.querySelectorAll('[data-toggle-pass]').forEach((eyeBtn) => {
+    eyeBtn.addEventListener('click', () => {
+      const targetId = eyeBtn.getAttribute('data-toggle-pass');
+      const input = document.getElementById(targetId);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      eyeBtn.textContent = show ? '🙈' : '👁️';
+    });
+  });
+
+  document.getElementById('btn-auth-back').addEventListener('click', () => {
+    if (currentUser) {
+      renderHomeHub();
+      showScreen('home');
+    }
+  });
+
+  document.getElementById('btn-switch-account').addEventListener('click', () => {
+    closeModals();
+    resetWelcomeAuthTab();
+    showScreen('auth');
+  });
+
+  document.getElementById('btn-guest-open-auth').addEventListener('click', () => {
+    closeModals();
+    resetWelcomeAuthTab();
+    showScreen('auth');
+  });
+
   document.getElementById('btn-logout').addEventListener('click', () => {
     logoutUser();
     currentUser = null;
     closeModals();
-    resetModalAuthTab();
     resetWelcomeAuthTab();
     applyPrefsAndTranslations();
     showScreen('auth');
@@ -3665,7 +3983,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=13')
+        .register('./sw.js?v=14')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });

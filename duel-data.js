@@ -124,6 +124,56 @@ export const GEORGIA_CULTURE_QUESTIONS = [
     ['ავთანდილი', 'ტარიელი', 'ფრიდონი', 'როსტევანი'], ['Avtandil', 'Tariel', 'Phridon', 'Rostevan'], 1),
   q('g30', 'რამდენი ასოა თანამედროვე ქართულ მხედრულ ანბანში?', 'How many letters are in the modern Georgian Mkhedruli alphabet?',
     ['30', '33', '35', '38'], ['30', '33', '35', '38'], 1),
+  q('g31', 'რომელ საუკუნეში დაიწერა შოთა რუსთაველის პოემა „ვეფხისტყაოსანი“?', 'In which century was Shota Rustaveli’s "The Knight in the Panther’s Skin" written?',
+    ['X საუკუნე', 'XII საუკუნე', 'XIV საუკუნე', 'XVI საუკუნე'], ['10th century', '12th century', '14th century', '16th century'], 1),
+  q('g32', 'რომელი ქართული მონასტერი აშენდა VI საუკუნეში მცხეთის თავზე (მტკვრისა და არაგვის შესართავის ხედით)?', 'Which 6th-century Georgian monastery overlooks Mtskheta and the river confluence?',
+    ['გელათი', 'ჯვრის მონასტერი', 'ალავერდი', 'შიომღვიმე'], ['Gelati', 'Jvari Monastery', 'Alaverdi', 'Shiomghvime'], 1),
+  q('g33', 'რომელ ქართულ მთიან რეგიონს უკავშირდება ცეკვა „ხორუმი“ წარმოშობით?', 'Which Georgian historical region is the war dance "Khorumi" originally from?',
+    ['კახეთი', 'აჭარა / გურია', 'ქართლი', 'რაჭა'], ['Kakheti', 'Adjara / Guria', 'Kartli', 'Racha'], 1),
+  q('g34', 'რომელი ქართველი პოეტი დაიბადა ჩარგალში (ფშავში) და დაწერა „ალუდა ქეთელაური“?', 'Which Georgian poet born in Chargali wrote "Aluda Ketelauri" and "Host and Guest"?',
+    ['აკაკი წერეთელი', 'ვაჟა-ფშაველა', 'გალაკტიონ ტაბიძე', 'ნიკოლოზ ბარათაშვილი'], ['Akaki Tsereteli', 'Vazha-Pshavela', 'Galaktion Tabidze', 'Nikoloz Baratashvili'], 1),
+  q('g35', 'რომელ წელს გადავიდა დედაქალაქი მცხეთიდან თბილისში (დასრულდა დაჩის მეფობისას)?', 'Which king initiated moving Georgia’s capital from Mtskheta to Tbilisi?',
+    ['ფარნავაზ I', 'ვახტანგ გორგასალი', 'დავით აღმაშენებელი', 'გიორგი ბრწყინვალე'], ['Pharnavaz I', 'Vakhtang Gorgasali', 'David the Builder', 'George V the Brilliant'], 1),
+  q('g36', 'რომელი წითელი ყურძნის ჯიშია კახეთის მთავარი და უძველესი სავიზიტო ბარათი?', 'Which indigenous red grape variety is Kakheti’s signature dry wine grape?',
+    ['უსახელოური', 'საფერავი', 'ალექსანდროული', 'ცოლიკოური'], ['Usakhelauri', 'Saperavi', 'Aleksandrouli', 'Tsolikouri'], 1),
+  q('g37', 'ვინ დაწერა რომანი „დათა თუთაშხია“?', 'Who authored the epic Georgian novel "Data Tutashkhia"?',
+    ['ნოდარ დუმბაძე', 'ჭაბუა ამირეჯიბი', 'კონსტანტინე გამსახურდია', 'რევაზ ინანიშვილი'], ['Nodar Dumbadze', 'Chabua Amirejibi', 'Konstantine Gamsakhurdia', 'Revaz Inanishvili'], 1),
+  q('g38', 'რომელ ისტორიულ მხარეში მდებარეობს შატილი და მუცო?', 'In which highland Georgian region are the stone fortress-villages Shatili and Mutso located?',
+    ['სვანეთი', 'ხევსურეთი', 'თუშეთი', 'ხევი'], ['Svaneti', 'Khevsureti', 'Tusheti', 'Khevi'], 1),
+  q('g39', 'რა ჰქვია თბილისის ძველ აბანოთუბნის მიმდებარე კანიონში არსებულ ჩანჩქერს?', 'What is the canyon waterfall behind Tbilisi’s Abanotubani sulfur baths called?',
+    ['მარტვილის ჩანჩქერი', 'ლეღვთახევის ჩანჩქერი', 'მახუნცეთი', 'დაშბაში'], ['Martvili Falls', 'Leghvtakhevi Waterfall', 'Makhuntseti', 'Dashbashi'], 1),
+  q('g40', 'რომელმა ქართველმა მხატვარმა შექმნა თბილისის ოპერისა და ბალეტის თეატრის ცნობილი ფარდა (1977)?', 'Which Georgian artist designed famous stage works and painted nostalgic Old Tbilisi scenes?',
+    ['სერგო ქობულაძე', 'ლადო გუდიაშვილი', 'ელენე ახვლედიანი', 'ირაკლი თოიძე'], ['Sergo Kobuladze', 'Lado Gudiashvili', 'Elene Akhvlediani', 'Irakli Toidze'], 0),
+  q('g41', 'რომელი კომპოზიტორი არის საქართველოს ეროვნული ჰიმნის „თავისუფლება“ მუსიკის ავტორი (ფალიაშვილის მოტივებზე)?', 'Which composer adapted Zakaria Paliashvili’s themes for Georgia’s national anthem "Tavisupleba"?',
+    ['გია ყანჩელი', 'იოსებ კეჭაყმაძე', 'ბიძინა კვერნაძე', 'სულხან ცინცაძე'], ['Giya Kancheli', 'Ioseb Kechakmadze', 'Bidzina Kvernadze', 'Sulkhan Tsintsadze'], 1),
+  q('g42', 'რომელ ქართულ მღვიმეშია აღმოჩენილი დინოზავრის გაქვავებული ნაკვალევი?', 'In which Georgian reserve near Kutaisi are preserved dinosaur footprints found?',
+    ['პრომეთეს მღვიმე', 'სათაფლია', 'ოკაცეს კანიონი', 'ბოდორნა'], ['Prometheus Cave', 'Sataplia Nature Reserve', 'Okatse Canyon', 'Bodorna'], 1),
+  q('g43', 'რა ეწოდება კახურ „სნიკერსს“ — ყურძნის წვენის ფელამუშში ამოვლებულ ნიგვზის ასხმას იმერეთში?', 'What is walnut-threaded grape sweet Churchkhela traditionally called in Imereti and Western Georgia?',
+    ['ფელამუში', 'ჯანჯუხა', 'გოზინაყი', 'ტყლაპი'], ['Pelamushi', 'Janjukha', 'Gozinaki', 'Tklapi'], 1),
+  q('g44', 'რომელი ქართველი მეფე ატარებდა წოდებას „მეფეთ მეფე“ და გააერთიანა საქართველო XI საუკუნის დასაწყისში?', 'Who was the first king of a unified Kingdom of Georgia around 1008?',
+    ['დავით III კურაპალატი', 'ბაგრატ III', 'გიორგი I', 'ბაგრატ IV'], ['David III Kuropalates', 'Bagrat III', 'George I', 'Bagrat IV'], 1),
+  q('g45', 'რომელ ქართულ სიმღერას გაგზავნა ნასამ კოსმოსში „ვოიაჯერის“ ოქროს ფირფიტაზე (1977)?', 'Which Georgian polyphonic song was included on NASA’s Voyager Golden Record in 1977?',
+    ['სულიკო', 'ჩაკრულო', 'მრავალჟამიერი', 'შენ ხარ ვენახი'], ['Suliko', 'Chakrulo', 'Mravalzhamieri', 'Shen Khar Venakhi'], 1),
+  q('g46', 'რა ქვია ნოდარ დუმბაძის რომანს, სადაც ბებია ოლღა, ილიკო და ილარიონი მოქმედებენ?', 'What is Nodar Dumbadze’s beloved novel featuring Zurikela, Olga, Iliko, and Ilarion?',
+    ['მზიანი ღამე', 'მე, ბებია, ილიკო და ილარიონი', 'თეთრი ბაირაღები', 'კუკარაჩა'], ['Sunny Night', 'Me, Grandma, Iliko and Ilarion', 'The White Flags', 'Kukaracha'], 1),
+  q('g47', 'რომელ ქალაქში დგას XI საუკუნის ბაგრატის ტაძარი?', 'In which Georgian city does the 11th-century Bagrati Cathedral overlook the Rioni River?',
+    ['გორი', 'ქუთაისი', 'ზუგდიდი', 'ბათუმი'], ['Gori', 'Kutaisi', 'Zugdidi', 'Batumi'], 1),
+  q('g48', 'ვინ შექმნა ცნობილი ტილო „შავი ზღვა“? არა, არამედ ქართველი პოეტი, რომელმაც დაწერა „მთაწმინდის მთვარე“ და „ლურჯა ცხენები“?', 'Which Georgian poet wrote "Mtatsminda Moon" and "Blue Horses" (Lurja Tskhenebi)?',
+    ['ტიციან ტაბიძე', 'გალაკტიონ ტაბიძე', 'პაოლო იაშვილი', 'გოგლა ლეონიძე'], ['Titsian Tabidze', 'Galaktion Tabidze', 'Paolo Iashvili', 'Giorgi Leonidze'], 1),
+  q('g49', 'რომელი ისტორიული კომპლექსი მდებარეობს უფლისწულთა აზნაურთა ძველ კლდეში ნაკვეთ ქალაქად გორის მახლობლად?', 'Which ancient rock-hewn town stands near Gori along the Mtkvari River?',
+    ['ვარძია', 'უფლისციხე', 'დავით გარეჯა', 'ვანის ქვაბები'], ['Vardzia', 'Uplistsikhe', 'David Gareja', 'Vanis Kvabebi'], 1),
+  q('g50', 'რა სახელით არის ცნობილი რაჭული ლეგენდარული ნახევრადტკბილი წითელი ღვინო?', 'Which famous semi-sweet red wine originates from Georgia’s Racha region?',
+    ['ქინძმარაული', 'ხვანჭკარა', 'მუკუზანი', 'ტვიში'], ['Kindzmarauli', 'Khvanchkara', 'Mukuzani', 'Tvishi'], 1),
+  q('g51', 'ვინ იყო საქართველოს ეროვნული გმირი და 1918–1921 წლების დამფუძნებელი კრების ერთ-ერთი პირველი ქალი დეპუტატი / ქველმოქმედი?', 'Which 19th-century Georgian educator authored the legendary primer "Deda Ena" (Mother Tongue)?',
+    ['დიმიტრი უზნაძე', 'იაკობ გოგებაშვილი', 'ნიკო ნიკოლაძე', 'სერგი მესხი'], ['Dimitri Uznadze', 'Iakob Gogebashvili', 'Niko Nikoladze', 'Sergi Meskhi'], 1),
+  q('g52', 'რომელ ქართულ ფილმში გალობს ცნობილი სიმღერა „ყვავილების ქვეყანა“ და ციხის ეზოში ცხოვრობს პოეტი მექვაბე?', 'Which iconic 1966 Georgian musical comedy features "Flowers Country" and old Tbilisi street life?',
+    ['ქეთო და კოტე', 'ვერის უბნის მელოდიები', 'ცისფერი მთები', 'ნატვრის ხე'], ['Keto and Kote', 'Melodies of Vera Quarter', 'Blue Mountains', 'The Wishing Tree'], 1),
+  q('g53', 'რომელი კუთხის ტრადიციული კერძია „ელარჯი“?', 'Which western Georgian region is famous for cornmeal-and-sulguni dish "Elarji"?',
+    ['გურია', 'სამეგრელო', 'იმერეთი', 'რაჭა'], ['Guria', 'Samegrelo', 'Imereti', 'Racha'], 1),
+  q('g54', 'თბილისში მდებარე რომელი ცნობილი ნაგებობა დააპროექტა იტალიელმა არქიტექტორმა მიკელე დე ლუკიმ 2010 წელს?', 'Which modern glass landmark in Tbilisi was designed by Italian architect Michele De Lucchi?',
+    ['სპორტის სასახლე', 'მშვიდობის ხიდი', 'ფუნიკულიორი', 'თბილისის ანძა'], ['Sports Palace', 'Bridge of Peace', 'Mtatsminda Funicular', 'Tbilisi TV Tower'], 1),
+  q('g55', 'რომელ საუკუნეში ააშენა გიორგი ბრწყინვალემ და დაამშვენა საქართველო მონღოლთა ბატონობისგან განთავისუფლებით?', 'Which Georgian king is known as "the Brilliant" (Brtsqinvale) for ending Mongol rule in the 14th century?',
+    ['გიორგი III', 'გიორგი V', 'ბაგრატ V', 'ალექსანდრე I'], ['George III', 'George V', 'Bagrat V', 'Alexander I'], 1),
 ];
 
 export const GENERAL_KNOWLEDGE_QUESTIONS = [
@@ -187,6 +237,56 @@ export const GENERAL_KNOWLEDGE_QUESTIONS = [
     ['ჰიგრომეტრი', 'ბარომეტრი', 'ანემომეტრი', 'თერმომეტრი'], ['Hygrometer', 'Barometer', 'Anemometer', 'Thermometer'], 1),
   q('k30', 'რომელი ქვეყნის ავტომობილის ბრენდია Volvo?', 'Which country originally founded the car brand Volvo?',
     ['გერმანია', 'შვედეთი', 'ნორვეგია', 'ფინეთი'], ['Germany', 'Sweden', 'Norway', 'Finland'], 1),
+  q('k31', 'რომელი პლანეტა არის ზომით ყველაზე დიდი მზის სისტემაში?', 'Which planet is the largest in our solar system?',
+    ['სატურნი', 'იუპიტერი', 'ურანი', 'ნეპტუნი'], ['Saturn', 'Jupiter', 'Uranus', 'Neptune'], 1),
+  q('k32', 'ქიმიაში რა სიმბოლოთი აღინიშნება რკინა (Ferrum)?', 'What is the chemical symbol for Iron?',
+    ['Ir', 'Fe', 'Fr', 'Rn'], ['Ir', 'Fe', 'Fr', 'Rn'], 1),
+  q('k33', 'მსოფლიოში რომელი მდინარეა სიგრძით ყველაზე გრძელი (ან ნილოსთან ერთად მთავარი კონკურენტი) სამხრეთ ამერიკაში?', 'Which South American river carries the largest volume of water on Earth?',
+    ['ორინოკო', 'ამაზონი', 'პარანა', 'მადეირა'], ['Orinoco', 'Amazon River', 'Paraná', 'Madeira'], 1),
+  q('k34', 'რომელმა მეცნიერმა ჩამოაყალიბა საყოველთაო მიზიდულობის კანონი და მოძრაობის 3 კანონი?', 'Which scientist formulated the three laws of motion and universal gravitation?',
+    ['გალილეო გალილეი', 'ისააკ ნიუტონი', 'იოჰანეს კეპლერი', 'მაიკლ ფარადეი'], ['Galileo Galilei', 'Isaac Newton', 'Johannes Kepler', 'Michael Faraday'], 1),
+  q('k35', 'რომელ ქვეყანაში მდებარეობს უძველესი ქალაქი პეტრა (კლდეში ნაკვეთი „ვარდისფერი ქალაქი“)?', 'In which country is the rock-cut ancient city of Petra located?',
+    ['ეგვიპტე', 'იორდანია', 'მაროკო', 'ომანი'], ['Egypt', 'Jordan', 'Morocco', 'Oman'], 1),
+  q('k36', 'სითბოსა და ტემპერატურის რომელი ერთეული იწყება აბსოლუტურ ნულზე (-273.15°C)?', 'Which SI temperature scale starts at absolute zero (-273.15°C)?',
+    ['ფარენჰაიტი', 'კელვინი', 'რენკინი', 'ცელსიუსი'], ['Fahrenheit', 'Kelvin', 'Rankine', 'Celsius'], 1),
+  q('k37', 'ვინ შექმნა მსოფლიოში პირველი პროგრამული ალგორითმი (XIX საუკუნეში ბებიჯის ანალიტიკური მანქანისთვის)?', 'Who is widely regarded as the world’s first computer programmer for her notes on Babbage’s Analytical Engine?',
+    ['მარი კიური', 'ადა ლავლეისი', 'გრეის ჰოპერი', 'როზალინდ ფრანკლინი'], ['Marie Curie', 'Ada Lovelace', 'Grace Hopper', 'Rosalind Franklin'], 1),
+  q('k38', 'რომელი კონტინენტის გავლით არ გადის ეკვატორი?', 'Which of these continents does the Equator cross directly through?',
+    ['ევროპა', 'სამხრეთ ამერიკა', 'ანტარქტიდა', 'ავსტრალია (მატერიკი)'], ['Europe', 'South America', 'Antarctica', 'Mainland Australia'], 1),
+  q('k39', 'ჭადრაკში რამდენი უჯრაა სტანდარტულ სათამაშო დაფაზე?', 'How many total squares are on a standard chessboard?',
+    ['48', '64', '72', '81'], ['48', '64', '72', '81'], 1),
+  q('k40', 'რა ჰქვია დნმ-ის მოლეკულის ცნობილ ორმაგ სპირალურ სტრუქტურას ინგლისურად?', 'What geometric structure forms the backbone shape of DNA?',
+    ['ერთჯერადი რკალი', 'ორმაგი სპირალი (Double helix)', 'კუბური მესერი', 'ბრტყელი რგოლი'], ['Single loop', 'Double helix', 'Cubic lattice', 'Flat ring'], 1),
+  q('k41', 'რომელი ქვეყანა არის ყავის ყველაზე მსხვილი მწარმოებელი მსოფლიოში?', 'Which country is the world’s largest producer of coffee beans?',
+    ['კოლუმბია', 'ბრაზილია', 'ეთიოპია', 'ვიეტნამი'], ['Colombia', 'Brazil', 'Ethiopia', 'Vietnam'], 1),
+  q('k42', 'ვინ გამოიგონა ბერძნული სიტყვა „ევრიკა“ (ვიპოვე!) სირაკუზაში აბაზანაში წყლის გამოდევნის აღმოჩენისას?', 'Which ancient Greek mathematician exclaimed "Eureka!" upon discovering buoyancy principles?',
+    ['ევკლიდე', 'არქიმედე', 'თალესი', 'პითაგორა'], ['Euclid', 'Archimedes', 'Thales', 'Pythagoras'], 1),
+  q('k43', 'დაახლოებით რამდენი კილომეტრია მანძილი მთვარიდან დედამიწამდე?', 'Roughly how far away is the Moon from Earth on average?',
+    ['38,400 კმ', '384,400 კმ', '3,840,000 კმ', '150,000,000 კმ'], ['38,400 km', '384,400 km', '3,840,000 km', '150,000,000 km'], 1),
+  q('k44', 'რომელი ქალაქი იყო იაპონიის იმპერიის დედაქალაქი ტოკიომდე (1868 წლამდე)?', 'Which city served as the imperial capital of Japan prior to Tokyo in 1868?',
+    ['ოსაკა', 'კიოტო', 'საპორო', 'ნაგასაკი'], ['Osaka', 'Kyoto', 'Sapporo', 'Nagasaki'], 1),
+  q('k45', 'რომელი ვიტამინი გამომუშავდება ადამიანის კანში მზის ულტრაიისფერი სხივების ზემოქმედებით?', 'Which vitamin is primarily synthesized in human skin upon sunlight exposure?',
+    ['ვიტამინი C', 'ვიტამინი D', 'ვიტამინი B12', 'ვიტამინი K'], ['Vitamin C', 'Vitamin D', 'Vitamin B12', 'Vitamin K'], 1),
+  q('k46', 'რომელ კუნძულოვან ქვეყანას აქვს მსოფლიოში ერთადერთი არამართკუთხა (ორსამკუთხედიანი) სახელმწიფო დროშა?', 'Which country is the only sovereign nation with a non-rectangular national flag?',
+    ['შვეიცარია', 'ნეპალი', 'ვატიკანი', 'ბჰუტანი'], ['Switzerland', 'Nepal', 'Vatican City', 'Bhutan'], 1),
+  q('k47', 'ცნობილ ნახატში „ყვირილი“ (The Scream) ვინ არის ნორვეგიელი მხატვარი-ავტორი?', 'Who painted the famous Expressionist masterpiece "The Scream"?',
+    ['გუსტავ კლიმტი', 'ედვარდ მუნკი', 'ეგონ შილე', 'ვასილი კანდინსკი'], ['Gustav Klimt', 'Edvard Munch', 'Egon Schiele', 'Wassily Kandinsky'], 1),
+  q('k48', 'მთვარეზე პირველი დაჯდომისას (Apollo 11, 1969) ვინ იყვნენ ის ორი ასტრონავტი, ვინც მთვარის ზედაპირზე გაიარა (მაიკლ კოლინზი ორბიტაზე დარჩა)?', 'Who walked alongside Neil Armstrong on the Moon during Apollo 11 in 1969?',
+    ['ჯონ გლენი', 'ბაზ ოლდრინი', 'ალან შეპარდი', 'ჯიმ ლოველი'], ['John Glenn', 'Buzz Aldrin', 'Alan Shepard', 'Jim Lovell'], 1),
+  q('k49', 'მინერალების სიმაგრის მოოსის შკალაზე რა ნომერი (მაქსიმალური) აქვს მინიჭებული ალმასს?', 'What is the highest hardness number assigned to Diamond on the Mohs scale?',
+    ['8', '10', '12', '100'], ['8', '10', '12', '100'], 1),
+  q('k50', 'ლოგიკა: ოთახში 3 კუთხეში 1-1 კატა ზის, და თითოეული კატის წინ 2 კატაა. სულ რამდენი კატაა ოთახში?', 'Logic: In a triangular room, 1 cat sits in each corner facing two other cats. How many cats are in the room total?',
+    ['6 კატა', '3 კატა', '9 კატა', '4 კატა'], ['6 cats', '3 cats', '9 cats', '4 cats'], 1),
+  q('k51', 'რომელი ფენომენია ბგერის არეკვლა მთებიდან ან კედლიდან?', 'What acoustic phenomenon causes sound waves to bounce back off walls or cliffs?',
+    ['რეფრაქცია', 'ექო (არეკვლა)', 'დიფრაქცია', 'რეზონანსი'], ['Refraction', 'Echo (Reflection)', 'Diffraction', 'Resonance'], 1),
+  q('k52', 'რომელი ცნობილი კომპოზიტორი დაყრუვდა სიცოცხლის მეორე ნახევარში, თუმცა მაინც დაწერა მე-9 სიმფონია?', 'Which composer wrote his monumental 9th Symphony while almost completely deaf?',
+    ['ვოლფგანგ ამადეუს მოცარტი', 'ლუდვიგ ვან ბეთჰოვენი', 'იოჰან სებასტიან ბახი', 'ფრედერიკ შოპენი'], ['Wolfgang Amadeus Mozart', 'Ludwig van Beethoven', 'Johann Sebastian Bach', 'Frédéric Chopin'], 1),
+  q('k53', 'რომელი ზღვა არის დედამიწაზე ყველაზე მარილიანი დიდი ტბა / წყალსატევი ისრაელსა და იორდანიას შორის?', 'Which hypersaline lake between Israel and Jordan prevents swimmers from sinking easily?',
+    ['კასპიის ზღვა', 'მკვდარი ზღვა', 'წითელი ზღვა', 'არალის ზღვა'], ['Caspian Sea', 'Dead Sea', 'Red Sea', 'Aral Sea'], 1),
+  q('k54', 'კომპიუტერულ ტექნოლოგიებში რამდენი ბიტი (bit) შეადგენს ერთ ბაიტს (Byte)?', 'How many bits make up one standard Byte in computing?',
+    ['4 ბიტი', '8 ბიტი', '16 ბიტი', '1024 ბიტი'], ['4 bits', '8 bits', '16 bits', '1024 bits'], 1),
+  q('k55', 'რომელი საბერძნეთის მთის წვერი ითვლებოდა ძველ მითოლოგიაში ოლიმპიური ღმერთების სამყოფელად?', 'Which Greek mountain peak was revered as the mythological home of the twelve major gods?',
+    ['პარნასი', 'ოლიმპო', 'ათონი', 'პელიონი'], ['Mount Parnassus', 'Mount Olympus', 'Mount Athos', 'Mount Pelion'], 1),
 ];
 
 export const MOVIES_SERIES_QUESTIONS = [
@@ -272,6 +372,56 @@ export const MOVIES_SERIES_QUESTIONS = [
     ['პრინტერებს', 'ქაღალდს', 'საკანცელარიო ავეჯს', 'ყავას'], ['Printers', 'Paper', 'Office furniture', 'Coffee'], 1),
   q('m40', '📺 „მხედვარში“ (The Witcher) რა მასალის ხმალს იყენებს გერალტი მონსტრების წინააღმდეგ?', '📺 In "The Witcher", what type of sword does Geralt of Rivia specifically draw for monsters?',
     ['მეტეორიტის ფოლადს', 'ვერცხლის ხმალს', 'ოქროს ხმალს', 'ობსიდიანის ხანჯალს'], ['Meteorite steel', 'Silver sword', 'Gold sword', 'Obsidian blade'], 1),
+  q('m41', '🎬 „მებრძოლთა კლუბში“ (Fight Club) რა არის კლუბის პირველი და მეორე წესი?', '🎬 In "Fight Club", what are the first and second rules of Fight Club?',
+    ['არ დაარტყა თავში', 'არ ილაპარაკო მებრძოლთა კლუბზე', 'არ მოიყვანო უცხოები', 'ბრძოლა გრძელდება 5 წუთი'], ['No head hits', 'You do not talk about Fight Club', 'No outsiders allowed', 'Fights last 5 minutes'], 1),
+  q('m42', '🎬 „მატრიცაში“ (The Matrix) რომელი ფერის აბს ირჩევს ნეო სიმართლის გასაგებად?', '🎬 In "The Matrix", which pill color does Neo take from Morpheus to learn the truth?',
+    ['ლურჯი აბი', 'წითელი აბი', 'მწვანე აბი', 'თეთრი აბი'], ['Blue pill', 'Red pill', 'Green pill', 'White pill'], 1),
+  q('m43', '🎬 კვენტინ ტარანტინოს „მაკულატურაში“ (Pulp Fiction) რა დევს საიდუმლო ბრიფკეისში — უფრო სწორად რა ფერის შუქი ანათებს მისი გახსნისას?', '🎬 In Quentin Tarantino’s "Pulp Fiction", what emits from Marsellus Wallace’s mysterious briefcase?',
+    ['ლურჯი ნეონი', 'ოქროსფერი ნათება', 'მწვანე კვამლი', 'არაფერი — შიგნით ბარათია'], ['Blue neon glow', 'A golden glowing light', 'Green smoke', 'A single playing card'], 1),
+  q('m44', '🎬 „გლადიატორში“ (2000) ვინ თამაშობს რომაელი სარდლის — მაქსიმუს დეციმუს მერიდიუსის როლს?', '🎬 Who stars as Maximus Decimus Meridius in Ridley Scott’s "Gladiator" (2000)?',
+    ['ხოაკინ ფენიქსი', 'რასელ კროუ', 'მელ გიბსონი', 'კრისტიან ბეილი'], ['Joaquin Phoenix', 'Russell Crowe', 'Mel Gibson', 'Christian Bale'], 1),
+  q('m45', '🎬 „ტრუმენის შოუში“ (The Truman Show) რას აღმოაჩენს ტრუმენ ბურბანკი საკუთარ ცხოვრებაზე?', '🎬 In "The Truman Show", what shocking truth does Truman Burbank uncover about his life?',
+    ['ის მარსზე ცხოვრობს', 'მისი მთელი ცხოვრება 24-საათიანი რეალითი ტელეშოუა', 'ის დროში მოგზაურია', 'მას მეხსიერება წაუშალეს'], ['He lives on Mars', 'His entire life is a 24/7 scripted TV show', 'He is a time traveler', 'His memory was erased'], 1),
+  q('m46', '🎬 „შეპყრობილში“ (Whiplash) რა მუსიკალურ ინსტრუმენტზე უკრავს ენდრიუ ნიიმანი მკაცრ პედაგოგ ფლეთჩერთან?', '🎬 In Damien Chazelle’s "Whiplash", what instrument does Andrew Neiman obsessively play?',
+    ['საქსოფონი', 'დასარტყამი (დრამი)', 'კონტრაბასი', 'საყვირი'], ['Saxophone', 'Jazz drums', 'Double bass', 'Trumpet'], 1),
+  q('m47', '🎬 „პარაზიტში“ (Parasite, 2019) სად იმალება ყოფილი მოსამსახურის ქმარი წლების განმავლობაში?', '🎬 In Bong Joon-ho’s "Parasite", where has the former housekeeper’s husband secretly lived for years?',
+    ['სხვენში', 'ფარულ მიწისქვეშა ბუნკერში', 'სტუმრების ოთახში', 'ბაღის ფარდულში'], ['In the attic', 'In a hidden underground bunker', 'In the guest wing', 'In a garden shed'], 1),
+  q('m48', '🎬 „პრესტიჟში“ (The Prestige) რომელი ისტორიული მეცნიერი უმზადებს რობერტ ენჯიერს ელექტრულ მანქანას?', '🎬 In Christopher Nolan’s "The Prestige", which historical inventor builds Angier’s machine?',
+    ['თომას ედისონი', 'ნიკოლა ტესლა', 'ალექსანდრ ბელი', 'გულიელმო მარკონი'], ['Thomas Edison', 'Nikola Tesla', 'Alexander Graham Bell', 'Guglielmo Marconi'], 1),
+  q('m49', '🎬 „დიუნაში“ (Dune) რა ქვია უდაბნოს პლანეტა არაკისზე მოპოვებულ ძვირფას ნივთიერებას?', '🎬 In "Dune", what precious substance is exclusively harvested on the desert planet Arrakis?',
+    ['ვიბრანიუმი', 'სუნელი (Melange / Spice)', 'კრიპტონიტი', 'ადამანტიუმი'], ['Vibranium', 'Spice (Melange)', 'Kryptonite', 'Adamantium'], 1),
+  q('m50', '🎬 „ოპენჰაიმერში“ (2023) ვინ შეასრულა ჯ. რობერტ ოპენჰაიმერის როლი (და აიღო ოსკარი)?', '🎬 Who won the Best Actor Oscar playing J. Robert Oppenheimer in Christopher Nolan’s 2023 film?',
+    ['რობერტ დაუნი უმცროსი', 'კილიან მერფი', 'მეტ დეიმონი', 'რაიან გოსლინგი'], ['Robert Downey Jr.', 'Cillian Murphy', 'Matt Damon', 'Ryan Gosling'], 1),
+  q('m51', '🎬 „ტიტანიკში“ (1997) რა ქვია ჯეკ დოუსონის მიერ დახატულ ლურჯ ბრილიანტს, რომელსაც როუზი ატარებს?', '🎬 In "Titanic" (1997), what is the name of the giant blue diamond necklace worn by Rose?',
+    ['ცისფერი მთვარე', 'ოკეანის გული (Heart of the Ocean)', 'ზღვის ვარსკვლავი', 'ატლანტის ცრემლი'], ['Blue Moon', 'Heart of the Ocean', 'Star of the Sea', 'Tear of Atlantis'], 1),
+  q('m52', '🎬 „მემენტოში“ (Memento) როგორ ინახავს ამნეზიით დაავადებული ლეონარდი მთავარ მინიშნებებს?', '🎬 In "Memento", how does Leonard Shelby remember key facts despite his short-term memory loss?',
+    ['ხმოვან ჩანაწერებში', 'საკუთარ სხეულზე ტატუებით და პოლაროიდის ფოტოებით', 'გაზეთის ამონაჭრებით', 'დღიურით ტელეფონში'], ['Voice cassettes', 'Body tattoos & Polaroid photos', 'Newspaper clippings', 'Phone notes'], 1),
+  q('m53', '🎬 „მოჩვენებების მიერ გატაცებულნი“ (Spirited Away) — რომელი ლეგენდარული იაპონური სტუდიის ოსკაროსანი ანიმეა?', '🎬 Which famed Japanese animation studio created "Spirited Away"?',
+    ['Toei Animation', 'Studio Ghibli', 'Kyoto Animation', 'MAPPA'], ['Toei Animation', 'Studio Ghibli', 'Kyoto Animation', 'MAPPA'], 1),
+  q('m54', '📺 HBO-ს სერიალ „Succession“-ში რომელი მედია-იმპერიის მემკვიდრეობაზე იბრძვიან ლოგან როის შვილები?', '📺 In HBO’s "Succession", what is the name of the Roy family’s global media conglomerate?',
+    ['Wayne Enterprises', 'Waystar Royco', 'Pierce Global', 'Stark Industries'], ['Wayne Enterprises', 'Waystar Royco', 'Pierce Global', 'Stark Industries'], 1),
+  q('m55', '📺 Netflix-ის სერიალ „ლაზიერის გამბიტში“ (The Queen’s Gambit) ბეთ ჰარმონი რომელი თამაშის გენიოსია?', '📺 In "The Queen’s Gambit", Beth Harmon becomes a prodigy at which board game?',
+    ['გო (Go)', 'ჭადრაკი', 'ბრიჯი', 'შაში'], ['Go', 'Chess', 'Bridge', 'Checkers'], 1),
+  q('m56', '📺 „The Last of Us“-ში რა სახეობის სოკოვანი ინფექცია ანადგურებს ცივილიზაციას?', '📺 In HBO’s "The Last of Us", which real-world parasitic fungus triggers the pandemic?',
+    ['კანდიდა', 'კორდიცეპსი (Cordyceps)', 'ასპერგილუსი', 'პენიცილიუმი'], ['Candida', 'Cordyceps', 'Aspergillus', 'Penicillium'], 1),
+  q('m57', '📺 Netflix-ის სერიალ „Wednesday“-ში რომელ აკადემიაში აგზავნიან უენსდეი ადამსს?', '📺 In "Wednesday", what boarding school for outcasts does Wednesday Addams attend?',
+    ['ჰოგვარტსი', 'ნევერმორის აკადემია (Nevermore)', 'ბრაუნტონი', 'ბიქონ ჰილსი'], ['Hogwarts', 'Nevermore Academy', 'Braxton', 'Beacon Hills'], 1),
+  q('m58', '📺 „The Boys“-ში რა ქვია სუპერგმირების კორპორაციას, რომელსაც ჰოუმლენდერი წარმოადგენს?', '📺 In Amazon’s "The Boys", what mega-corporation manages Homelander and The Seven?',
+    ['ოსკორპი', 'Vought International', 'ლექსკორპი', 'ჰამერ ინდუსტრიზი'], ['Oscorp', 'Vought International', 'LexCorp', 'Hammer Industries'], 1),
+  q('m59', '📺 ანიმაციურ სერიალ „Arcane“-ში რომელი ორი და ცენტრალური გმირია პილტოვერსა და ზაუნს შორის?', '📺 In Netflix’s "Arcane", who are the two sisters torn apart between Piltover and Zaun?',
+    ['ჯინქსი და ლუქსი', 'ვაი (Vi) და ჯინქსი (Powder)', 'კეიტლინი და მელი', 'მორგანა და კაილი'], ['Jinx & Lux', 'Vi & Jinx (Powder)', 'Caitlyn & Mel', 'Morgana & Kayle'], 1),
+  q('m60', '📺 „მანდალორიანში“ (The Mandalorian) რა არის პატარა „ბეიბი იოდას“ ნამდვილი სახელი?', '📺 In "The Mandalorian", what is "Baby Yoda’s" real name?',
+    ['კუილი', 'გროგუ (Grogu)', 'აჰსოკა', 'ბობა'], ['Kuiil', 'Grogu', 'Ahsoka', 'Boba'], 1),
+  q('m61', '📺 „შოგუნში“ (Shōgun, 2024) რომელმა ემის რეკორდსმენმა მსახიობმა ითამაშა ლორდ იოშიი ტორანაგას როლი?', '📺 Who starred as Lord Yoshii Toranaga in the Emmy-sweeping series "Shōgun" (2024)?',
+    ['კენ ვატანაბე', 'ჰიროიუკი სანადა', 'ტაკეში კიტანო', 'კეისუკე ჰონდა'], ['Ken Watanabe', 'Hiroyuki Sanada', 'Takeshi Kitano', 'Keisuke Honda'], 1),
+  q('m62', '📺 სერიალ „ოზარკში“ (Ozark) რას აკეთებს მარტი ბირდი (ჯეისონ ბეიტმანი) ფარულად კარტელისთვის?', '📺 In Netflix’s "Ozark", what criminal service does financial planner Marty Byrde run for a cartel?',
+    ['იარაღით ვაჭრობა', 'ფულის გათეთრება', 'საბანკო ძარცვა', 'კიბერთაღლითობა'], ['Arms smuggling', 'Money laundering', 'Bank heists', 'Cyber fraud'], 1),
+  q('m63', '📺 „True Detective“-ის პირველ სეზონში (2014) ვინ თამაშობენ დეტექტივ რასტ კოულისა და მარტი ჰარტის დუეტს?', '📺 Who star as detectives Rust Cohle and Marty Hart in Season 1 of HBO’s "True Detective"?',
+    ['ბრედ პიტი და მორგან ფრიმენი', 'მეთიუ მაკკონაჰი და ვუდი ჰარელსონი', 'ჯეიკ ჯილენჰოლი და ჰიუ ჯეკმანი', 'კოლინ ფარელი და ვინს ვონი'], ['Brad Pitt & Morgan Freeman', 'Matthew McConaughey & Woody Harrelson', 'Jake Gyllenhaal & Hugh Jackman', 'Colin Farrell & Vince Vaughn'], 1),
+  q('m64', '📺 „ავატარი: ლეგენდა აანგზე“ — რომელი ოთხი სტიქიიდან რომელს ვერ ფლობს აანგი დაბადებით (ერთადერთი უკანასკნელი მფლობელია)?', '📺 In "Avatar: The Last Airbender", of which element is Aang the very last living bender at the start?',
+    ['წყლის', 'ჰაერის (Airbending)', 'მიწის', 'ცეცხლის'], ['Water', 'Air (Airbending)', 'Earth', 'Fire'], 1),
+  q('m65', '📺 Netflix-ის სერიალ „შავ სარკეში“ (Black Mirror) რა თემას იკვლევს თითოეული დამოუკიდებელი ეპიზოდი?', '📺 What central theme connects the standalone anthology episodes of "Black Mirror"?',
+    ['შუა საუკუნეების მაგია', 'თანამედროვე ტექნოლოგიებისა და ციფრული საზოგადოების ბნელი მხარე', 'სპორტული სკანდალები', 'კოსმოსური ომები'], ['Medieval magic', 'Dark consequences of modern technology & media', 'Sports scandals', 'Galactic wars'], 1),
 ];
 
 function seededRng(seed) {
@@ -297,11 +447,11 @@ function photoLevelToMcq(lvl, allLevels, rng) {
   const distSource = sameTier.length >= 6 ? sameTier : pool;
   const distractors = shuffleWithRng(distSource, rng).slice(0, 3);
   const rawOpts = [
-    { id: `w_${lvl.id}`, ka: lvl.word, en: lvl.meaningEn ? `${lvl.word} (${lvl.meaningEn})` : lvl.word, isAns: true },
+    { id: `w_${lvl.id}`, ka: lvl.word, en: (lvl.en || lvl.meaningEn) ? `${lvl.word} (${lvl.en || lvl.meaningEn})` : lvl.word, isAns: true },
     ...distractors.map((d) => ({
       id: `w_${d.id}`,
       ka: d.word,
-      en: d.meaningEn ? `${d.word} (${d.meaningEn})` : d.word,
+      en: (d.en || d.meaningEn) ? `${d.word} (${d.en || d.meaningEn})` : d.word,
       isAns: false,
     })),
   ];
@@ -321,6 +471,7 @@ function cloneSportItemForDuel(item, rng) {
   if (item.type === 'split3') {
     return {
       ...item,
+      deckId: `sport_${item.id}`,
       choices: shuffleWithRng(item.choices, rng),
     };
   }
@@ -328,6 +479,7 @@ function cloneSportItemForDuel(item, rng) {
   const shuffled = shuffleWithRng(tagged, rng);
   return {
     ...item,
+    deckId: `sport_${item.id}`,
     options: shuffled.map(({ id, ka, en }) => ({ id, ka, en })),
     answerIdx: shuffled.findIndex((o) => o.isAns),
   };
@@ -338,49 +490,72 @@ function cloneMcqForDuel(item, rng) {
   const shuffled = shuffleWithRng(tagged, rng);
   return {
     ...item,
+    deckId: item.id,
     options: shuffled.map(({ id, ka, en }) => ({ id, ka, en })),
     answerIdx: shuffled.findIndex((o) => o.isAns),
   };
 }
 
-export function buildDuelDeck(topicId, count, seed, allPhotoLevels, sportsChallenges) {
+function prioritizeUnseen(list, getKey, excludeSet, rng) {
+  if (!excludeSet || excludeSet.size === 0) return shuffleWithRng(list, rng);
+  const unseen = [];
+  const seen = [];
+  for (const item of list) {
+    if (excludeSet.has(getKey(item))) seen.push(item);
+    else unseen.push(item);
+  }
+  return [...shuffleWithRng(unseen, rng), ...shuffleWithRng(seen, rng)];
+}
+
+export function buildDuelDeck(topicId, count, seed, allPhotoLevels, sportsChallenges, excludeIds = []) {
   const rng = seededRng(Number(seed) || 123456);
+  const excludeSet = new Set(excludeIds || []);
   const deck = [];
 
   if (topicId === 'photos') {
-    const picked = shuffleWithRng(allPhotoLevels, rng).slice(0, count);
+    const picked = prioritizeUnseen(allPhotoLevels, (lvl) => `photo_${lvl.id}`, excludeSet, rng).slice(0, count);
     return picked.map((lvl) => photoLevelToMcq(lvl, allPhotoLevels, rng));
   }
 
   if (topicId === 'georgia') {
-    const picked = shuffleWithRng(GEORGIA_CULTURE_QUESTIONS, rng).slice(0, count);
+    const picked = prioritizeUnseen(GEORGIA_CULTURE_QUESTIONS, (x) => x.id, excludeSet, rng).slice(0, count);
     return picked.map((item) => cloneMcqForDuel(item, rng));
   }
 
   if (topicId === 'movies') {
-    const picked = shuffleWithRng(MOVIES_SERIES_QUESTIONS, rng).slice(0, count);
+    const picked = prioritizeUnseen(MOVIES_SERIES_QUESTIONS, (x) => x.id, excludeSet, rng).slice(0, count);
     return picked.map((item) => cloneMcqForDuel(item, rng));
   }
 
   if (topicId === 'general') {
-    const picked = shuffleWithRng(GENERAL_KNOWLEDGE_QUESTIONS, rng).slice(0, count);
+    const picked = prioritizeUnseen(GENERAL_KNOWLEDGE_QUESTIONS, (x) => x.id, excludeSet, rng).slice(0, count);
     return picked.map((item) => cloneMcqForDuel(item, rng));
   }
 
   if (topicId === 'football') {
-    const splits = shuffleWithRng(sportsChallenges.filter((c) => c.type === 'split3'), rng).slice(0, 2);
-    const others = shuffleWithRng(sportsChallenges.filter((c) => c.type !== 'split3'), rng).slice(0, count - splits.length);
+    const splits = prioritizeUnseen(
+      sportsChallenges.filter((c) => c.type === 'split3'),
+      (x) => `sport_${x.id}`,
+      excludeSet,
+      rng
+    ).slice(0, 2);
+    const others = prioritizeUnseen(
+      sportsChallenges.filter((c) => c.type !== 'split3'),
+      (x) => `sport_${x.id}`,
+      excludeSet,
+      rng
+    ).slice(0, count - splits.length);
     const merged = shuffleWithRng([...splits, ...others], rng).slice(0, count);
     return merged.map((item) => cloneSportItemForDuel(item, rng));
   }
 
   // 'mixed': Balanced variety across Football, Movies & Series, Photo Associations, Georgia Culture, General Knowledge
-  const pPool = shuffleWithRng(allPhotoLevels, rng);
-  const mPool = shuffleWithRng(MOVIES_SERIES_QUESTIONS, rng);
-  const sSplitPool = shuffleWithRng(sportsChallenges.filter((c) => c.type === 'split3'), rng);
-  const sOtherPool = shuffleWithRng(sportsChallenges.filter((c) => c.type !== 'split3'), rng);
-  const gPool = shuffleWithRng(GEORGIA_CULTURE_QUESTIONS, rng);
-  const kPool = shuffleWithRng(GENERAL_KNOWLEDGE_QUESTIONS, rng);
+  const pPool = prioritizeUnseen(allPhotoLevels, (lvl) => `photo_${lvl.id}`, excludeSet, rng);
+  const mPool = prioritizeUnseen(MOVIES_SERIES_QUESTIONS, (x) => x.id, excludeSet, rng);
+  const sSplitPool = prioritizeUnseen(sportsChallenges.filter((c) => c.type === 'split3'), (x) => `sport_${x.id}`, excludeSet, rng);
+  const sOtherPool = prioritizeUnseen(sportsChallenges.filter((c) => c.type !== 'split3'), (x) => `sport_${x.id}`, excludeSet, rng);
+  const gPool = prioritizeUnseen(GEORGIA_CULTURE_QUESTIONS, (x) => x.id, excludeSet, rng);
+  const kPool = prioritizeUnseen(GENERAL_KNOWLEDGE_QUESTIONS, (x) => x.id, excludeSet, rng);
 
   let pi = 0, mi = 0, ssi = 0, soi = 0, gi = 0, ki = 0;
   for (let slot = 0; slot < count; slot++) {

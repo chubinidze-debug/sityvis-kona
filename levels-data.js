@@ -577,7 +577,7 @@ export const LEVELS = [
     "word": "სამეფო",
     "en": "kingdom",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Saint_Edward%27s_Crown.jpg/500px-Saint_Edward%27s_Crown.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/500px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg/500px-Buckingham_Palace_London_Morning_2020_01_%28cropped%29.jpg",
     "clueKa": "მეფისა და დედოფლის მმართველობის ქვეყანა",
     "clueEn": "A realm ruled by a king or queen"
   },

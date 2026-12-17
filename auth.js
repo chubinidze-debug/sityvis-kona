@@ -1,8 +1,76 @@
 // Local user registration, salted SHA-256 login, progress & leaderboard for სიტყვის კონა
 
 const AUTH_STORAGE_KEY = 'sityvis_kona_auth_v2';
+const SUPABASE_URL = 'https://oktgfwmlzuxcbquewejf.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_BaxrOJ7w-G1nnxoLtgfHMw_Kb7Hidj5';
 
 export const AVATARS = ['🦊', '🦁', '🦉', '🐺', '🦅', '🐼', '🌟', '🔥', '🏔️', '🎭'];
+
+async function callCloudRpc(fnName, body) {
+  try {
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fnName}`, {
+      method: 'POST',
+      headers: {
+        apikey: SUPABASE_KEY,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(body),
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      return { unavailable: true };
+    }
+    const data = await res.json();
+    return data && typeof data === 'object' ? data : { unavailable: true };
+  } catch {
+    return { unavailable: true };
+  }
+}
+
+function buildCloudPayload(u) {
+  const clean = { ...u };
+  delete clean.salt;
+  delete clean.passwordHash;
+  return clean;
+}
+
+let cloudSyncTimer = null;
+export function syncAccountToCloud(user) {
+  if (!user || user.isGuest || !user.username || !user.passwordHash) return;
+  const snapshot = structuredClone(user);
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(async () => {
+    const res = await callCloudRpc('cloud_save_profile', {
+      p_username: snapshot.username,
+      p_password_hash: snapshot.passwordHash,
+      p_profile_json: buildCloudPayload(snapshot),
+    });
+    if (res?.ok && !snapshot.cloudSynced) {
+      const store = loadStore();
+      if (store.users[snapshot.username]) {
+        store.users[snapshot.username].cloudSynced = true;
+        saveStore(store);
+      }
+    } else if (res && !res.unavailable && !res.ok && snapshot.salt) {
+      // Account may only have existed locally before SQL ran; register it into cloud
+      const reg = await callCloudRpc('cloud_register_account', {
+        p_username: snapshot.username,
+        p_display_name: snapshot.displayName || snapshot.username,
+        p_avatar: snapshot.avatar || '🎭',
+        p_salt: snapshot.salt,
+        p_password_hash: snapshot.passwordHash,
+        p_profile_json: buildCloudPayload(snapshot),
+      });
+      if (reg?.ok) {
+        const store = loadStore();
+        if (store.users[snapshot.username]) {
+          store.users[snapshot.username].cloudSynced = true;
+          saveStore(store);
+        }
+      }
+    }
+  }, 500);
+}
 
 const BENCHMARK_PLAYERS = [
   { username: 'nino_k', displayName: 'ნინო', avatar: '🦉', totalEarned: 1120, solvedCount: 44, bestStreak: 14, bestBlitzScore: 9, isBenchmark: true },
@@ -82,6 +150,9 @@ function ensureProfileDefaults(u) {
     activeTheme: u.activeTheme || 'dark',
     ownedAvatars: Array.isArray(u.ownedAvatars) ? u.ownedAvatars : [],
     challengesCompleted: u.challengesCompleted || 0,
+    seenQuizIds: Array.isArray(u.seenQuizIds) ? u.seenQuizIds.slice(-400) : [],
+    seenBlitzIds: Array.isArray(u.seenBlitzIds) ? u.seenBlitzIds.slice(-200) : [],
+    cloudSynced: Boolean(u.cloudSynced),
     syncSecret: u.syncSecret || '',
   };
 }
@@ -121,6 +192,9 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     activeTheme: 'dark',
     ownedAvatars: [],
     challengesCompleted: 0,
+    seenQuizIds: [],
+    seenBlitzIds: [],
+    cloudSynced: false,
     syncSecret: isGuest ? '' : randomSalt() + randomSalt(),
     createdAt: Date.now(),
   });
@@ -146,6 +220,29 @@ export function saveCurrentUser(mutatorFn) {
   const updated = ensureProfileDefaults(mutatorFn(base) || base);
   store.users[key] = updated;
   saveStore(store);
+  return updated;
+}
+
+export function recordSeenQuizIds(ids = []) {
+  if (!Array.isArray(ids) || ids.length === 0) return null;
+  return saveCurrentUser((u) => {
+    const merged = Array.from(new Set([...(u.seenQuizIds || []), ...ids.map(String)]));
+    u.seenQuizIds = merged.slice(-400);
+    return u;
+  });
+}
+
+export function updateAccountProfile({ displayName, avatar }) {
+  const updated = saveCurrentUser((u) => {
+    if (typeof displayName === 'string' && displayName.trim()) {
+      u.displayName = displayName.trim().slice(0, 32);
+    }
+    if (avatar && AVATARS.includes(avatar)) {
+      u.avatar = avatar;
+    }
+    return u;
+  });
+  if (updated) syncAccountToCloud(updated);
   return updated;
 }
 
@@ -180,6 +277,23 @@ export async function registerUser({ username, displayName, avatar, password }) 
     isGuest: false,
   });
 
+  const cloudRes = await callCloudRpc('cloud_register_account', {
+    p_username: cleanUser,
+    p_display_name: cleanName,
+    p_avatar: profile.avatar,
+    p_salt: salt,
+    p_password_hash: passwordHash,
+    p_profile_json: buildCloudPayload(profile),
+  });
+  if (cloudRes && !cloudRes.unavailable) {
+    if (cloudRes.ok === false) {
+      return { ok: false, error: cloudRes.error || 'errUserExists' };
+    }
+    if (cloudRes.ok) {
+      profile.cloudSynced = true;
+    }
+  }
+
   store.users[cleanUser] = profile;
   store.currentUsername = cleanUser;
   saveStore(store);
@@ -189,21 +303,52 @@ export async function registerUser({ username, displayName, avatar, password }) 
 export async function loginUser({ username, password }) {
   const cleanUser = String(username || '').trim().toLowerCase();
   const pass = String(password || '');
+  if (cleanUser.length < 2 || !pass) {
+    return { ok: false, error: 'errInvalidCreds' };
+  }
 
   const store = loadStore();
-  const user = store.users[cleanUser];
-  if (!user || user.isGuest) {
-    return { ok: false, error: 'errInvalidCreds' };
+  const localUser = store.users[cleanUser];
+
+  if (localUser && !localUser.isGuest) {
+    const computed = await hashPassword(pass, localUser.salt);
+    if (computed === localUser.passwordHash) {
+      const normalized = ensureProfileDefaults(localUser);
+      store.users[cleanUser] = normalized;
+      store.currentUsername = cleanUser;
+      saveStore(store);
+      if (!normalized.cloudSynced) syncAccountToCloud(normalized);
+      return { ok: true, user: normalized };
+    }
   }
 
-  const computed = await hashPassword(pass, user.salt);
-  if (computed !== user.passwordHash) {
-    return { ok: false, error: 'errInvalidCreds' };
+  // Fallback / cross-device restore from Supabase cloud account
+  const saltRes = await callCloudRpc('cloud_get_account_salt', { p_username: cleanUser });
+  if (saltRes?.exists && saltRes.salt) {
+    const cloudHash = await hashPassword(pass, saltRes.salt);
+    const loginRes = await callCloudRpc('cloud_login_account', {
+      p_username: cleanUser,
+      p_password_hash: cloudHash,
+    });
+    if (loginRes?.ok) {
+      const merged = ensureProfileDefaults({
+        ...(loginRes.profile_json || {}),
+        username: cleanUser,
+        displayName: loginRes.display_name || loginRes.profile_json?.displayName || cleanUser,
+        avatar: loginRes.avatar || loginRes.profile_json?.avatar || '🎭',
+        salt: loginRes.salt,
+        passwordHash: cloudHash,
+        isGuest: false,
+        cloudSynced: true,
+      });
+      store.users[cleanUser] = merged;
+      store.currentUsername = cleanUser;
+      saveStore(store);
+      return { ok: true, user: merged };
+    }
   }
 
-  store.currentUsername = cleanUser;
-  saveStore(store);
-  return { ok: true, user };
+  return { ok: false, error: 'errInvalidCreds' };
 }
 
 export function getLocalAccounts() {
@@ -226,17 +371,35 @@ export async function resetLocalPassword({ username, newPassword }) {
   }
 
   const store = loadStore();
-  const user = store.users[cleanUser];
-  if (!user || user.isGuest) {
+  const localUser = store.users[cleanUser];
+  const salt = randomSalt();
+  const passwordHash = await hashPassword(pass, salt);
+
+  const cloudRes = await callCloudRpc('cloud_reset_password', {
+    p_username: cleanUser,
+    p_new_salt: salt,
+    p_new_password_hash: passwordHash,
+  });
+
+  if ((!localUser || localUser.isGuest) && !(cloudRes && cloudRes.ok)) {
     return { ok: false, error: 'errUserNotFound' };
   }
 
-  const salt = randomSalt();
-  const passwordHash = await hashPassword(pass, salt);
+  const baseProfile = localUser && !localUser.isGuest
+    ? localUser
+    : {
+        ...(cloudRes.profile_json || {}),
+        username: cleanUser,
+        displayName: cloudRes.display_name || cleanUser,
+        avatar: cloudRes.avatar || '🎭',
+        isGuest: false,
+      };
+
   const updated = ensureProfileDefaults({
-    ...user,
+    ...baseProfile,
     salt,
     passwordHash,
+    cloudSynced: Boolean(cloudRes?.ok || baseProfile.cloudSynced),
   });
 
   store.users[cleanUser] = updated;

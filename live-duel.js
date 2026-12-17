@@ -103,6 +103,16 @@ export function updateDuelProgress({ code, playerId, progress, score, correct, d
   });
 }
 
+export function rematchDuelRoom({ code, playerId, topic, questionCount, seed }) {
+  return callRpc('rematch_duel_room', {
+    p_code: code,
+    p_player_id: playerId,
+    p_topic: topic,
+    p_question_count: questionCount,
+    p_seed: seed,
+  });
+}
+
 export async function fetchDuelRoom(code) {
   try {
     const clean = encodeURIComponent(String(code || '').trim().toUpperCase());

@@ -26,9 +26,13 @@ CREATE TABLE IF NOT EXISTS public.duel_rooms (
   guest_done BOOLEAN NOT NULL DEFAULT FALSE,
   guest_time_sec INTEGER NOT NULL DEFAULT 0,
   start_at TIMESTAMPTZ,
+  round_num INTEGER NOT NULL DEFAULT 1,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE public.duel_rooms
+  ADD COLUMN IF NOT EXISTS round_num INTEGER NOT NULL DEFAULT 1;
 
 ALTER TABLE public.duel_rooms ENABLE ROW LEVEL SECURITY;
 
@@ -64,7 +68,7 @@ BEGIN
   DELETE FROM public.duel_rooms WHERE created_at < NOW() - INTERVAL '24 hours';
 
   INSERT INTO public.duel_rooms (
-    code, topic, question_count, seed, status,
+    code, topic, question_count, seed, status, round_num,
     host_id, host_name, host_avatar, host_ready
   )
   VALUES (
@@ -73,6 +77,7 @@ BEGIN
     GREATEST(5, LEAST(15, COALESCE(p_question_count, 10))),
     COALESCE(p_seed, 100001),
     'waiting',
+    1,
     p_host_id,
     LEFT(COALESCE(NULLIF(TRIM(p_host_name), ''), 'Player 1'), 24),
     LEFT(COALESCE(NULLIF(TRIM(p_host_avatar), ''), '🎭'), 8),
@@ -83,6 +88,7 @@ BEGIN
     question_count = EXCLUDED.question_count,
     seed = EXCLUDED.seed,
     status = 'waiting',
+    round_num = 1,
     host_id = EXCLUDED.host_id,
     host_name = EXCLUDED.host_name,
     host_avatar = EXCLUDED.host_avatar,
@@ -255,3 +261,59 @@ GRANT EXECUTE ON FUNCTION public.set_duel_ready(TEXT, TEXT, BOOLEAN) TO anon, au
 
 REVOKE ALL ON FUNCTION public.update_duel_progress(TEXT, TEXT, INTEGER, INTEGER, INTEGER, BOOLEAN, INTEGER) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.update_duel_progress(TEXT, TEXT, INTEGER, INTEGER, INTEGER, BOOLEAN, INTEGER) TO anon, authenticated;
+
+CREATE OR REPLACE FUNCTION public.rematch_duel_room(
+  p_code TEXT,
+  p_player_id TEXT,
+  p_topic TEXT,
+  p_question_count INTEGER,
+  p_seed INTEGER
+)
+RETURNS public.duel_rooms
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_row public.duel_rooms;
+  v_clean_code TEXT := UPPER(TRIM(COALESCE(p_code, '')));
+BEGIN
+  SELECT * INTO v_row FROM public.duel_rooms WHERE code = v_clean_code FOR UPDATE;
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Room not found';
+  END IF;
+
+  IF p_player_id IS NULL OR (v_row.host_id <> p_player_id AND COALESCE(v_row.guest_id, '') <> p_player_id) THEN
+    RAISE EXCEPTION 'Not a room participant';
+  END IF;
+
+  UPDATE public.duel_rooms
+  SET
+    topic = COALESCE(NULLIF(TRIM(p_topic), ''), v_row.topic),
+    question_count = GREATEST(5, LEAST(15, COALESCE(p_question_count, v_row.question_count))),
+    seed = COALESCE(p_seed, v_row.seed + 17),
+    round_num = COALESCE(v_row.round_num, 1) + 1,
+    status = 'waiting',
+    start_at = NULL,
+    host_ready = (v_row.host_id = p_player_id),
+    guest_ready = (COALESCE(v_row.guest_id, '') = p_player_id),
+    host_progress = 0,
+    host_score = 0,
+    host_correct = 0,
+    host_done = FALSE,
+    host_time_sec = 0,
+    guest_progress = 0,
+    guest_score = 0,
+    guest_correct = 0,
+    guest_done = FALSE,
+    guest_time_sec = 0,
+    updated_at = NOW()
+  WHERE code = v_clean_code
+  RETURNING * INTO v_row;
+
+  RETURN v_row;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.rematch_duel_room(TEXT, TEXT, TEXT, INTEGER, INTEGER) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.rematch_duel_room(TEXT, TEXT, TEXT, INTEGER, INTEGER) TO anon, authenticated;

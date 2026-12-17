@@ -28,8 +28,8 @@ export const THEMATIC_PACKS = [
         "baseReward": 18,
         "word": "ბათუმი",
         "en": "Batumi",
-        "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/USS_Oak_Hill%2C_26th_MEU_Marines_Visit_Batumi%2C_Georgia_%2840817303032%29.jpg/500px-USS_Oak_Hill%2C_26th_MEU_Marines_Visit_Batumi%2C_Georgia_%2840817303032%29.jpg",
-        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Black_Sea_Nasa_May_25_2004.jpg/500px-Black_Sea_Nasa_May_25_2004.jpg",
+        "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Black_Sea_coast_of_Georgia_%28country%29%2C_with_skyline_of_Batumi_on_the_horizon.jpg/500px-Black_Sea_coast_of_Georgia_%28country%29%2C_with_skyline_of_Batumi_on_the_horizon.jpg",
+        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Batumi%2C_Georgia_%E2%80%94_Botanical_Garden.jpg/500px-Batumi%2C_Georgia_%E2%80%94_Botanical_Garden.jpg",
         "clueKa": "შავი ზღვის მთავარი საპორტო და საკურორტო ქალაქი",
         "clueEn": "Georgia's lively Black Sea resort city"
       },
@@ -76,8 +76,8 @@ export const THEMATIC_PACKS = [
         "baseReward": 18,
         "word": "ხინკალი",
         "en": "Khinkali",
-        "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_Kwan_Yick_Building_%E5%90%8D%E6%98%9F%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6_Star_Seafood_Restaurant_food_%E5%90%9E%E9%BA%B5_Wonton_dim_sum_October_2020_SS2_01.jpg/500px-HK_SYP_%E8%A5%BF%E7%87%9F%E7%9B%A4_Sai_Ying_Pun_Kwan_Yick_Building_%E5%90%8D%E6%98%9F%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6_Star_Seafood_Restaurant_food_%E5%90%9E%E9%BA%B5_Wonton_dim_sum_October_2020_SS2_01.jpg",
-        "photo2": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg",
+        "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Chinkali_-_Georgian_dumpling.jpg/500px-Chinkali_-_Georgian_dumpling.jpg",
+        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Chinkali%2C_Georgia.jpg/500px-Chinkali%2C_Georgia.jpg",
         "clueKa": "წვნიანი ქართული ცომის კერძი ნაოჭებით",
         "clueEn": "Traditional Georgian pleated dumplings filled with broth"
       },
@@ -101,7 +101,7 @@ export const THEMATIC_PACKS = [
         "word": "ბორჯომი",
         "en": "Borjomi",
         "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Panorama_of_Borjomi_from_the_cable_car.jpg/500px-Panorama_of_Borjomi_from_the_cable_car.jpg",
-        "photo2": "https://upload.wikimedia.org/wikipedia/commons/4/42/Vata-Gurgur.jpg",
+        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Borjomi_mountains.jpg/500px-Borjomi_mountains.jpg",
         "clueKa": "საკურორტო ქალაქი, ცნობილი მინერალური წყლებითა და ტყეებით",
         "clueEn": "Resort town famous for volcanic mineral springs and forests"
       },
@@ -231,7 +231,7 @@ export const THEMATIC_PACKS = [
         "word": "რიტმი",
         "en": "rhythm",
         "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Lenke_djembe_from_Mali.jpeg/500px-Lenke_djembe_from_Mali.jpeg",
-        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Metronome.webm/500px-Metronome.webm.jpg",
+        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Miya_Daiko_drum_-_Taiko_drums.jpg/500px-Miya_Daiko_drum_-_Taiko_drums.jpg",
         "clueKa": "მუსიკის თანაბარი პულსი და დრამის ტაქტი",
         "clueEn": "The steady beat and pulse driving music forward"
       },
@@ -430,7 +430,7 @@ export const THEMATIC_PACKS = [
         "baseReward": 25,
         "word": "ვიკინგი",
         "en": "Viking",
-        "photo1": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Moragsoorm.jpg",
+        "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Osebergskipet_2016.jpg/500px-Osebergskipet_2016.jpg",
         "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Geirangerfjord_%286-2007%29.jpg/500px-Geirangerfjord_%286-2007%29.jpg",
         "clueKa": "ჩრდილოელი ზღვაოსანი მძლავრი დრაკარით",
         "clueEn": "Norse seafarer sailing fjords in longships"
@@ -515,7 +515,7 @@ export const THEMATIC_PACKS = [
         "word": "გლადიატორი",
         "en": "gladiator",
         "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Gladiators_from_the_Zliten_mosaic_3.JPG/500px-Gladiators_from_the_Zliten_mosaic_3.JPG",
-        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Madison_Square_Garden%2C_February_2013.jpg/500px-Madison_Square_Garden%2C_February_2013.jpg",
+        "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Arena-XE3F2406a.jpg/500px-Arena-XE3F2406a.jpg",
         "clueKa": "ძველი რომის არენის მებრძოლი",
         "clueEn": "Ancient Roman fighter stepping onto the arena floor"
       }
