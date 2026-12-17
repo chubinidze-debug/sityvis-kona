@@ -221,6 +221,40 @@ body {
   justify-content: center;
 }
 
+.bonus-chip-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--gold-bg);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+.bonus-chip-btn:active {
+  transform: scale(0.95);
+}
+
+.bonus-chip-btn.pulse-need {
+  animation: bonus-pulse 1.8s infinite ease-in-out;
+}
+
+.bonus-chip-btn.exhausted {
+  opacity: 0.52;
+}
+
+@keyframes bonus-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); }
+  50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0); }
+}
+
 /* Toast */
 .toast-container {
   position: fixed;
@@ -1182,6 +1216,79 @@ body {
 .switch:checked::after {
   transform: translateX(20px);
   background: #ffffff;
+}
+
+/* Bonus Mini-Quiz */
+.bonus-question {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.bonus-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bonus-opt {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.08s ease;
+}
+
+.bonus-opt:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.bonus-opt:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.bonus-opt.correct {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.bonus-opt.wrong {
+  background: rgba(244, 63, 94, 0.18);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.bonus-feedback {
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.bonus-feedback.ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent);
+}
+
+.bonus-feedback.err {
+  background: rgba(244, 63, 94, 0.14);
+  color: var(--danger);
 }
 
 @media (max-height: 700px) {

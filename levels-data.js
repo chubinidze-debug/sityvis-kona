@@ -177,7 +177,7 @@ export const LEVELS = [
     "word": "კუნძული",
     "en": "island",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Bora_Bora_ISS006.jpg/500px-Bora_Bora_ISS006.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/1859-Martinique.web.jpg/500px-1859-Martinique.web.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Maui_Landsat_Photo.jpg/500px-Maui_Landsat_Photo.jpg",
     "clueKa": "ხმელეთი, რომელსაც ყოველი მხრიდან წყალი აკრავს",
     "clueEn": "Land surrounded on every side by water"
   },
@@ -194,22 +194,22 @@ export const LEVELS = [
   {
     "id": 16,
     "tier": "intermediate",
-    "word": "წარსული",
-    "en": "the past",
-    "photo1": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Half-hour_sand_glass_MET_ES268.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/500px-Colosseo_2020.jpg",
-    "clueKa": "დრო, რომელიც უკვე გავიდა და ისტორიად იქცა",
-    "clueEn": "Time that has already gone by into history"
+    "word": "ისტორია",
+    "en": "history",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/500px-Colosseo_2020.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/The_Parthenon_in_Athens.jpg/500px-The_Parthenon_in_Athens.jpg",
+    "clueKa": "წარსული საუკუნეების, ცივილიზაციებისა და მოვლენების მეცნიერება",
+    "clueEn": "The study of past civilizations and events"
   },
   {
     "id": 17,
     "tier": "intermediate",
-    "word": "ოცნება",
-    "en": "dream",
+    "word": "ფრენა",
+    "en": "flight",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/2006_Ojiya_balloon_festival_011.jpg/500px-2006_Ojiya_balloon_festival_011.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/%D0%A1%D0%B2%D0%B5%D1%82_%D0%BE%D1%82_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_-_panoramio.jpg/500px-%D0%A1%D0%B2%D0%B5%D1%82_%D0%BE%D1%82_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B8_-_panoramio.jpg",
-    "clueKa": "სანუკვარი სურვილი, რომელზეც ხშირად ფიქრობ",
-    "clueEn": "A cherished wish you imagine coming true"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg/500px-Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg",
+    "clueKa": "ცაში, ღრუბლებს ზემოთ გადაადგილება",
+    "clueEn": "Soaring high through the open sky"
   },
   {
     "id": 18,
@@ -237,9 +237,9 @@ export const LEVELS = [
     "word": "საიდუმლო",
     "en": "secret",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Padlock_kl%C3%B3dka_ubt.JPG/500px-Padlock_kl%C3%B3dka_ubt.JPG",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg/500px-Solex_99_30_padlock_with_keys_%28DSCF2659%29.jpg",
-    "clueKa": "ის, რასაც სხვებს უმალავენ და ბოქლომით ინახავენ",
-    "clueEn": "Something kept hidden and locked away"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Venice_Carnival_-_Masked_Lovers_%282010%29.jpg/500px-Venice_Carnival_-_Masked_Lovers_%282010%29.jpg",
+    "clueKa": "ის, რასაც ნიღბით ან ბოქლომით სხვებისგან მალავენ",
+    "clueEn": "Something concealed behind a lock or mask"
   },
   {
     "id": 21,
@@ -254,22 +254,22 @@ export const LEVELS = [
   {
     "id": 22,
     "tier": "intermediate",
-    "word": "სიჩუმე",
-    "en": "silence",
+    "word": "ბიბლიოთეკა",
+    "en": "library",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/SanDiegoCityCollegeLearningResource_-_bookshelf.jpg/500px-SanDiegoCityCollegeLearningResource_-_bookshelf.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Dechen_Choekhor_Mahavihara_%2C_Sarabai%2C_Kullu_%28_Himachal_Pradesh%29.jpg/500px-Dechen_Choekhor_Mahavihara_%2C_Sarabai%2C_Kullu_%28_Himachal_Pradesh%29.jpg",
-    "clueKa": "სრული სიმყუდროვე, როცა ხმაური არ ისმის",
-    "clueEn": "Complete quiet without any noise"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg/500px-Long_Room_Interior%2C_Trinity_College_Dublin%2C_Ireland_-_Diliff.jpg",
+    "clueKa": "ადგილი, სადაც ათასობით წიგნი ინახება",
+    "clueEn": "A quiet hall filled with thousands of books"
   },
   {
     "id": 23,
     "tier": "intermediate",
-    "word": "ცოდნა",
-    "en": "knowledge",
+    "word": "მეცნიერება",
+    "en": "science",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ukrainian_microscope_%28cropped%29.jpg/500px-Ukrainian_microscope_%28cropped%29.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/100inchHooker.jpg/500px-100inchHooker.jpg",
-    "clueKa": "სწავლითა და კვლევით შეძენილი გამოცდილება",
-    "clueEn": "Understanding gained through study and research"
+    "clueKa": "სამყაროს კვლევა ექსპერიმენტებითა და დაკვირვებით",
+    "clueEn": "Exploring nature through experiments and observation"
   },
   {
     "id": 24,
@@ -294,12 +294,12 @@ export const LEVELS = [
   {
     "id": 26,
     "tier": "intermediate",
-    "word": "ჰარმონია",
-    "en": "harmony",
+    "word": "კონცერტი",
+    "en": "concert",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/National_Chamber_Orchestra_of_Armenia.jpg/500px-National_Chamber_Orchestra_of_Armenia.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Saihouji-kokedera01.jpg/500px-Saihouji-kokedera01.jpg",
-    "clueKa": "სრულყოფილი შეხამება ბგერებსა თუ ბუნებაში",
-    "clueEn": "Perfect agreement and pleasing balance"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Wien_-_Haus_des_Wiener_Musikvereins_%281%29.JPG/500px-Wien_-_Haus_des_Wiener_Musikvereins_%281%29.JPG",
+    "clueKa": "ცოცხალი მუსიკალური წარმოდგენა დარბაზში",
+    "clueEn": "A live musical performance before an audience"
   },
   {
     "id": 27,
@@ -357,7 +357,7 @@ export const LEVELS = [
     "word": "სტრატეგია",
     "en": "strategy",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/FloorGoban.JPG/500px-FloorGoban.JPG",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Schachuhr_mechanisch.jpg/500px-Schachuhr_mechanisch.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/CheckersStandard.jpg/500px-CheckersStandard.jpg",
     "clueKa": "წინასწარ გათვლილი გეგმა მიზნის მისაღწევად",
     "clueEn": "A carefully calculated plan for winning"
   },
@@ -366,7 +366,7 @@ export const LEVELS = [
     "tier": "hard",
     "word": "ჰორიზონტი",
     "en": "horizon",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg/500px-Pacific_Ocean_as_viewed_from_GOES-18_on_September_23%2C_2023.jpg",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Race_point_%28308191326%29.jpg/500px-Race_point_%28308191326%29.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg/500px-Full_cycle_of_a_Sunset_on_the_high_plains_of_the_Mojave_Desert.jpg",
     "clueKa": "შორეული ხაზი, სადაც ცა და მიწა ან ზღვა ერთმანეთს ხვდება",
     "clueEn": "The distant line where sky meets earth or sea"
@@ -387,7 +387,7 @@ export const LEVELS = [
     "word": "ნოსტალგია",
     "en": "nostalgia",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/MEK_II-371.jpg/500px-MEK_II-371.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Edison_and_phonograph_edit1.jpg/500px-Edison_and_phonograph_edit1.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Vinilos_distintos_tama%C3%B1os.jpg/500px-Vinilos_distintos_tama%C3%B1os.jpg",
     "clueKa": "ტკბილ-მწარე მონატრება ძველი დროისა და ნივთების მიმართ",
     "clueEn": "Warm longing for times and objects long past"
   },
@@ -397,7 +397,7 @@ export const LEVELS = [
     "word": "სიძლიერე",
     "en": "strength",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg/500px-020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/500px-Quercus_robur.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Kuo_Hsing-chun_at_her_final_round_in_2024_Summer_Olympics_2024-08-09.jpg/500px-Kuo_Hsing-chun_at_her_final_round_in_2024_Summer_Olympics_2024-08-09.jpg",
     "clueKa": "დიდი ფიზიკური ან სულიერი ღონე და სიმტკიცე",
     "clueEn": "Great physical or inner might and resilience"
   },
@@ -434,12 +434,12 @@ export const LEVELS = [
   {
     "id": 40,
     "tier": "hard",
-    "word": "იმედი",
-    "en": "hope",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Double-alaskan-rainbow.jpg/500px-Double-alaskan-rainbow.jpg",
+    "word": "ზაფხული",
+    "en": "summer",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg/500px-Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Sunflower_sky_backdrop.jpg/500px-Sunflower_sky_backdrop.jpg",
-    "clueKa": "უკეთესი ხვალინდელი დღის რწმენა წვიმის შემდეგაც",
-    "clueEn": "Trust that brighter days are ahead"
+    "clueKa": "წლის ყველაზე ცხელი, მზიანი და შვებულების სეზონი",
+    "clueEn": "The warmest, sunniest season of the year"
   },
   {
     "id": 41,
@@ -457,7 +457,7 @@ export const LEVELS = [
     "word": "სილამაზე",
     "en": "beauty",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Peacock_on_tree_%2852077240794%29.jpg/500px-Peacock_on_tree_%2852077240794%29.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg/500px-Aurora_borealis_over_Eielson_Air_Force_Base%2C_Alaska.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rosa_rubiginosa_1.jpg/500px-Rosa_rubiginosa_1.jpg",
     "clueKa": "მშვენიერება, რომელიც თვალს ახარებს და აღფრთოვანებას იწვევს",
     "clueEn": "Visual splendor that delights the eye"
   },
@@ -476,7 +476,7 @@ export const LEVELS = [
     "tier": "hard",
     "word": "ტრადიცია",
     "en": "tradition",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%93%D0%B5%D0%BB%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8_%28A%29.JPG/500px-%D0%9A%D0%BE%D0%BD%D1%81%D1%82%D0%B0%D0%BD%D1%82%D0%B8%D0%BD_%D0%93%D0%B5%D0%BB%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8_%28A%29.JPG",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Khinkali%2C_Restaurant_Aragvi.jpg/500px-Khinkali%2C_Restaurant_Aragvi.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Ushguli_Svaneti_Georgia.JPG/500px-Ushguli_Svaneti_Georgia.JPG",
     "clueKa": "თაობიდან თაობაზე გადმოცემული წეს-ჩვეულება",
     "clueEn": "Customs handed down across generations"
@@ -487,7 +487,7 @@ export const LEVELS = [
     "word": "სიბრძნე",
     "en": "wisdom",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Bubo_bubo_sibiricus_-_01.JPG/500px-Bubo_bubo_sibiricus_-_01.JPG",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Joshua_Roll.jpg/500px-Joshua_Roll.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Socrates_Louvre.jpg/500px-Socrates_Louvre.jpg",
     "clueKa": "ღრმა გონიერება და ცხოვრებისეული გამოცდილება",
     "clueEn": "Deep insight and sound judgment"
   },
@@ -496,7 +496,7 @@ export const LEVELS = [
     "tier": "master",
     "word": "ილუზია",
     "en": "illusion",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Farallon_Islands_at_inferior_mirage_no_mirage_and_superior_mirage.jpg/500px-Farallon_Islands_at_inferior_mirage_no_mirage_and_superior_mirage.jpg",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Reflection_in_a_soap_bubble_edit.jpg/500px-Reflection_in_a_soap_bubble_edit.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Kaleidoscope_tube_1.jpg/500px-Kaleidoscope_tube_1.jpg",
     "clueKa": "თვალის მოტყუება, როცა რეალობა სხვანაირად გვეჩვენება",
     "clueEn": "An optical trick that deceives the senses"
@@ -537,7 +537,7 @@ export const LEVELS = [
     "word": "მოთმინება",
     "en": "patience",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/A_classic_circular_form_spider%27s_web.jpg/500px-A_classic_circular_form_spider%27s_web.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Villa_of_the_Nile_Mosaic_fishermen.jpg/500px-Villa_of_the_Nile_Mosaic_fishermen.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Flyfishing.jpg/500px-Flyfishing.jpg",
     "clueKa": "მშვიდად ლოდინის უნარი სასურველი შედეგის მიღებამდე",
     "clueEn": "Calmly waiting without rushing the outcome"
   },
@@ -546,20 +546,20 @@ export const LEVELS = [
     "tier": "master",
     "word": "აღმოჩენა",
     "en": "discovery",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Khalili_Collection_Islamic_Art_sci_0430_back.jpg/500px-Khalili_Collection_Islamic_Art_sci_0430_back.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg/500px-A_Man_on_the_Moon%2C_AS11-40-5903_%28cropped%29.jpg",
+    "photo1": "https://upload.wikimedia.org/wikipedia/commons/6/64/LaPinta.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg/500px-Curiosity_Self-Portrait_at_%27Big_Sky%27_Drilling_Site.jpg",
     "clueKa": "აქამდე უცნობი მიწის, კანონის ან სამყაროს პოვნა",
     "clueEn": "Finding something previously unknown"
   },
   {
     "id": 52,
     "tier": "master",
-    "word": "შთაგონება",
-    "en": "inspiration",
+    "word": "მწერლობა",
+    "en": "literature",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Fountain_pen_writing_%28literacy%29.jpg/500px-Fountain_pen_writing_%28literacy%29.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg/500px-Orion_Nebula_-_Hubble_2006_mosaic_18000.jpg",
-    "clueKa": "შემოქმედებითი იმპულსი, რომელიც ახალი იდეებისკენ გიბიძგებს",
-    "clueEn": "A creative spark that awakens new ideas"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/%D7%A7%D7%9C%D7%A3%2C_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg/500px-%D7%A7%D7%9C%D7%A3%2C_%D7%A0%D7%95%D7%A6%D7%94_%D7%95%D7%93%D7%99%D7%95.jpg",
+    "clueKa": "წიგნების, რომანებისა და ლექსების შექმნის ხელოვნება",
+    "clueEn": "The art of crafting books, stories, and poems"
   },
   {
     "id": 53,
@@ -567,29 +567,29 @@ export const LEVELS = [
     "word": "გმირობა",
     "en": "heroism",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/FiremenFightBurningBarn.jpg/500px-FiremenFightBurningBarn.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/The_uncivilized_races_of_men_in_all_countries_of_the_world%3B_being_a_comprehensive_account_of_their_manners_and_customs%2C_and_of_their_physical%2C_social%2C_mental%2C_moral_and_religious_characteristics._By_%2814762645001%29.jpg/500px-thumbnail.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Canada_Search_and_Rescue.jpg/500px-Canada_Search_and_Rescue.jpg",
     "clueKa": "უშიშარი და თავგანწირული საქციელი სხვების გადასარჩენად",
     "clueEn": "Fearless courage shown to protect others"
   },
   {
     "id": 54,
     "tier": "master",
-    "word": "სიმბოლო",
-    "en": "symbol",
+    "word": "სამეფო",
+    "en": "kingdom",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Saint_Edward%27s_Crown.jpg/500px-Saint_Edward%27s_Crown.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Kotwica_SS_Pozna%C5%84.JPG/500px-Kotwica_SS_Pozna%C5%84.JPG",
-    "clueKa": "ნიშანი ან საგანი, რომელიც უფრო დიდ აზრს გამოხატავს",
-    "clueEn": "An emblem representing a deeper meaning"
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg/500px-Versailles_Palace_%28FRA%29_%E2%80%93_Equestrian_Olympic_Venue.jpg",
+    "clueKa": "მეფისა და დედოფლის მმართველობის ქვეყანა",
+    "clueEn": "A realm ruled by a king or queen"
   },
   {
     "id": 55,
     "tier": "master",
-    "word": "მიზიდულობა",
-    "en": "gravity",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Magnetite_sample_with_neodymium_magnet.jpg/500px-Magnetite_sample_with_neodymium_magnet.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/FullMoon2010.jpg/500px-FullMoon2010.jpg",
-    "clueKa": "უხილავი ძალა, რომელიც საგნებსა და პლანეტებს ერთმანეთისკენ იზიდავს",
-    "clueEn": "An invisible pull drawing objects together"
+    "word": "ასტრონომია",
+    "en": "astronomy",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Hubble_2009_close-up_2.jpg/500px-Hubble_2009_close-up_2.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Paranal_and_the_Pacific_at_sunset_%28dsc4088%2C_retouched%2C_cropped%29.jpg/500px-Paranal_and_the_Pacific_at_sunset_%28dsc4088%2C_retouched%2C_cropped%29.jpg",
+    "clueKa": "ვარსკვლავებისა და პლანეტების შემსწავლელი მეცნიერება",
+    "clueEn": "The science of observing stars and planets"
   },
   {
     "id": 56,
@@ -624,21 +624,21 @@ export const LEVELS = [
   {
     "id": 59,
     "tier": "master",
-    "word": "უკვდავება",
-    "en": "immortality",
-    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Grizzly_Giant_Mariposa_Grove.jpg/500px-Grizzly_Giant_Mariposa_Grove.jpg",
-    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Amber2.jpg/500px-Amber2.jpg",
-    "clueKa": "მარადიული სიცოცხლე, რომელსაც დრო ვერ ერევა",
-    "clueEn": "Enduring through ages untouched by time"
+    "word": "არქეოლოგია",
+    "en": "archaeology",
+    "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/500px-51714-Terracota-Army.jpg",
+    "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
+    "clueKa": "გათხრებით უძველესი ნივთებისა და ქალაქების შესწავლა",
+    "clueEn": "Uncovering ancient relics and buried cities"
   },
   {
     "id": 60,
     "tier": "master",
-    "word": "უსასრულობა",
-    "en": "infinity",
+    "word": "გალაქტიკა",
+    "en": "galaxy",
     "photo1": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/M31-Andromede-16-09-2023-Hamois.jpg/500px-M31-Andromede-16-09-2023-Hamois.jpg",
     "photo2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Carina_Nebula_by_Harel_Boren_%28151851961%2C_modified%29.jpg/500px-Carina_Nebula_by_Harel_Boren_%28151851961%2C_modified%29.jpg",
-    "clueKa": "ის, რასაც არც დასასრული აქვს და არც საზღვარი",
-    "clueEn": "That which has no boundary and no end"
+    "clueKa": "მილიარდობით ვარსკვლავის უზარმაზარი კოსმოსური სისტემა",
+    "clueEn": "A vast cosmic system of billions of stars"
   }
 ];

@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=5" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -90,6 +90,7 @@
         <span class="streak-pill" id="hud-streak">🔥 0</span>
       </div>
       <div class="sub-actions">
+        <button class="bonus-chip-btn" id="btn-bonus-quiz" type="button">⚡ <span id="lbl-bonus-btn">+15 ⭐</span></button>
         <button class="mini-icon-btn" id="btn-help" type="button" aria-label="How to Play">?</button>
         <button class="mini-icon-btn accent-icon" id="btn-install" type="button" aria-label="Install App">📲</button>
       </div>
@@ -360,6 +361,29 @@
       </div>
     </section>
 
+    <!-- Bonus Mini-Quiz Modal -->
+    <section class="modal-card hidden" id="modal-bonus">
+      <div class="modal-header">
+        <h2 id="bonus-title">ქულების გამომუშავება</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="bonus-subtitle"></p>
+
+        <div id="bonus-limit-view" class="info-box success-box hidden">
+          <h3 id="bonus-limit-title">დღევანდელი ლიმიტი ამოიწურა!</h3>
+          <p id="bonus-limit-desc"></p>
+        </div>
+
+        <div id="bonus-quiz-view">
+          <div class="bonus-question" id="bonus-question"></div>
+          <div class="bonus-options" id="bonus-options"></div>
+          <div class="bonus-feedback hidden" id="bonus-feedback"></div>
+          <button class="primary-btn full-width hidden" id="btn-bonus-next" type="button">შემდეგი კითხვა →</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Install App Modal -->
     <section class="modal-card hidden" id="modal-install">
       <div class="modal-header">
@@ -387,6 +411,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=5"></script>
+  <script type="module" src="./app.js?v=6"></script>
 </body>
 </html>

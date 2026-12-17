@@ -80,6 +80,7 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     hintsUsed: 0,
     noHintWins: 0,
     levelHints: {},
+    bonusQuiz: { date: '', earnedToday: 0, seenIds: [] },
     createdAt: Date.now(),
   };
 }

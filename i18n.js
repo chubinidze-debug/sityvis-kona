@@ -32,6 +32,14 @@ export const TRANSLATIONS = {
     boughtRemoveWrong: (count) => `${count} ზედმეტი ასო წაიშალა!`,
     boughtTextClue: 'ტექსტური მინიშნება გაიხსნა!',
     hintAlreadyUsed: 'ეს დახმარება უკვე გამოყენებულია ამ ლეველზე',
+    btnBonusQuiz: '+15 ⭐',
+    bonusTitle: 'ქულების გამომუშავება',
+    bonusSubtitle: (rem, max) => `უპასუხე მინი-კითხვას და მიიღე +15 ⭐ · დღეს დარჩენილია: ${rem}/${max}`,
+    bonusCorrect: 'სწორია! +15 ⭐ დაგემატა!',
+    bonusWrong: (ans) => `არასწორია — სწორი პასუხი: ${ans}`,
+    bonusNextBtn: 'შემდეგი კითხვა →',
+    bonusLimitTitle: 'დღევანდელი ლიმიტი ამოიწურა!',
+    bonusLimitDesc: 'დღეს უკვე აიღე 3/3 ბონუსი (+45 ⭐). ხვალ ისევ გაიხსნება ახალი კითხვები!',
 
     // Auth Modal
     authTitle: 'ანგარიში',
@@ -139,6 +147,14 @@ export const TRANSLATIONS = {
     boughtRemoveWrong: (count) => `Removed ${count} wrong letters!`,
     boughtTextClue: 'Text clue unlocked!',
     hintAlreadyUsed: 'This hint is already unlocked on this level',
+    btnBonusQuiz: '+15 ⭐',
+    bonusTitle: 'Earn Bonus Points',
+    bonusSubtitle: (rem, max) => `Answer a mini-question for +15 ⭐ · Remaining today: ${rem}/${max}`,
+    bonusCorrect: 'Correct! +15 ⭐ earned!',
+    bonusWrong: (ans) => `Incorrect — right answer: ${ans}`,
+    bonusNextBtn: 'Next Question →',
+    bonusLimitTitle: 'Daily Limit Reached!',
+    bonusLimitDesc: 'You already earned 3/3 bonuses today (+45 ⭐). Come back tomorrow for more!',
 
     // Auth Modal
     authTitle: 'Account',

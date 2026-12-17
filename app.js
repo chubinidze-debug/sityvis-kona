@@ -1,6 +1,7 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=5';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=5';
-import { soundFX } from './sound.js?v=5';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=6';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=6';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=6';
+import { soundFX } from './sound.js?v=6';
 import {
   AVATARS,
   getCurrentUser,
@@ -10,7 +11,7 @@ import {
   loginAsGuest,
   logoutUser,
   getLeaderboard,
-} from './auth.js?v=5';
+} from './auth.js?v=6';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 
@@ -40,6 +41,28 @@ let trayTiles = [];
 let isLevelLockedAnim = false;
 let selectedAvatar = AVATARS[0];
 let deferredInstallPrompt = null;
+let activeBonusQuestion = null;
+let bonusAnswered = false;
+
+function getLocalDateStr(date = new Date()) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function getBonusQuizState() {
+  const today = getLocalDateStr();
+  const bq = currentUser?.bonusQuiz;
+  if (!bq || bq.date !== today) {
+    return { date: today, earnedToday: 0, seenIds: bq?.seenIds || [] };
+  }
+  return {
+    date: today,
+    earnedToday: bq.earnedToday || 0,
+    seenIds: bq.seenIds || [],
+  };
+}
 
 function savePrefs() {
   try {
@@ -314,6 +337,12 @@ function renderHud() {
   btnClue.disabled = Boolean(hints.textClue);
   costClue.textContent = hints.textClue ? t('hintUsedBadge') : `${HINT_PRICES.textClue} ⭐`;
 
+  const bq = getBonusQuizState();
+  const remainingBonus = Math.max(0, MAX_DAILY_BONUSES - bq.earnedToday);
+  const bonusBtn = document.getElementById('btn-bonus-quiz');
+  bonusBtn.classList.toggle('pulse-need', (currentUser?.points ?? 0) < 20 && remainingBonus > 0);
+  bonusBtn.classList.toggle('exhausted', remainingBonus === 0);
+
   renderClueBanner(level, hints);
 }
 
@@ -400,6 +429,12 @@ function applyPrefsAndTranslations() {
   document.getElementById('lbl-victory-meaning').textContent = t('victoryMeaningLabel');
   document.getElementById('lbl-share-win').textContent = t('btnShareWin');
   document.getElementById('btn-next-level').textContent = t('btnNextLevel');
+
+  document.getElementById('lbl-bonus-btn').textContent = t('btnBonusQuiz');
+  document.getElementById('bonus-title').textContent = t('bonusTitle');
+  document.getElementById('bonus-limit-title').textContent = t('bonusLimitTitle');
+  document.getElementById('bonus-limit-desc').textContent = t('bonusLimitDesc');
+  document.getElementById('btn-bonus-next').textContent = t('bonusNextBtn');
 }
 
 function renderAll() {
@@ -704,15 +739,134 @@ function buyTextClueHint() {
 const backdropEl = document.getElementById('modal-backdrop');
 
 function openModal(name) {
-  const names = ['auth', 'victory', 'records', 'levels', 'zoom', 'help', 'settings', 'install'];
+  const names = ['auth', 'victory', 'records', 'levels', 'zoom', 'help', 'settings', 'bonus', 'install'];
   for (const m of names) {
     document.getElementById(`modal-${m}`).classList.toggle('hidden', m !== name);
   }
   if (name === 'auth') renderAuthModal();
   if (name === 'records') renderRecordsModal();
   if (name === 'levels') renderLevelsModal();
+  if (name === 'bonus') renderBonusModal();
   if (name === 'install') updateInstallModal();
   backdropEl.classList.remove('hidden');
+}
+
+function renderBonusModal() {
+  const bq = getBonusQuizState();
+  const remaining = Math.max(0, MAX_DAILY_BONUSES - bq.earnedToday);
+  document.getElementById('bonus-subtitle').textContent = t('bonusSubtitle', remaining, MAX_DAILY_BONUSES);
+
+  const limitView = document.getElementById('bonus-limit-view');
+  const quizView = document.getElementById('bonus-quiz-view');
+
+  if (remaining <= 0) {
+    limitView.classList.remove('hidden');
+    quizView.classList.add('hidden');
+    return;
+  }
+
+  limitView.classList.add('hidden');
+  quizView.classList.remove('hidden');
+  loadNextBonusQuestion();
+}
+
+function loadNextBonusQuestion() {
+  const bq = getBonusQuizState();
+  const seen = new Set(bq.seenIds || []);
+  let pool = BONUS_QUESTIONS.filter((q) => !seen.has(q.id));
+  if (pool.length === 0) {
+    // Reset seen pool if user answered all 36 questions
+    pool = BONUS_QUESTIONS;
+    currentUser = saveCurrentUser((u) => {
+      u.bonusQuiz = { ...getBonusQuizState(), seenIds: [] };
+      return u;
+    });
+  }
+  activeBonusQuestion = pool[Math.floor(Math.random() * pool.length)];
+  bonusAnswered = false;
+
+  document.getElementById('bonus-question').textContent =
+    prefs.lang === 'en' ? activeBonusQuestion.qEn : activeBonusQuestion.qKa;
+
+  const optsEl = document.getElementById('bonus-options');
+  optsEl.innerHTML = '';
+  const opts = prefs.lang === 'en' ? activeBonusQuestion.optionsEn : activeBonusQuestion.optionsKa;
+
+  opts.forEach((label, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'bonus-opt';
+    btn.textContent = label;
+    btn.addEventListener('click', () => handleBonusAnswer(idx));
+    optsEl.appendChild(btn);
+  });
+
+  const fb = document.getElementById('bonus-feedback');
+  fb.className = 'bonus-feedback hidden';
+  fb.textContent = '';
+  document.getElementById('btn-bonus-next').classList.add('hidden');
+}
+
+function handleBonusAnswer(chosenIdx) {
+  if (bonusAnswered || !activeBonusQuestion) return;
+  bonusAnswered = true;
+
+  const isCorrect = chosenIdx === activeBonusQuestion.correctIdx;
+  const optsEl = document.getElementById('bonus-options');
+  Array.from(optsEl.children).forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === activeBonusQuestion.correctIdx) btn.classList.add('correct');
+    else if (idx === chosenIdx && !isCorrect) btn.classList.add('wrong');
+  });
+
+  const bq = getBonusQuizState();
+  const nextSeen = Array.from(new Set([...(bq.seenIds || []), activeBonusQuestion.id]));
+
+  const fb = document.getElementById('bonus-feedback');
+  if (isCorrect) {
+    currentUser = saveCurrentUser((u) => {
+      u.points = (u.points || 0) + BONUS_REWARD;
+      u.totalEarned = (u.totalEarned || 0) + BONUS_REWARD;
+      u.bonusQuiz = {
+        date: bq.date,
+        earnedToday: Math.min(MAX_DAILY_BONUSES, bq.earnedToday + 1),
+        seenIds: nextSeen,
+      };
+      return u;
+    });
+    soundFX.playHintBuy();
+    fb.textContent = t('bonusCorrect');
+    fb.className = 'bonus-feedback ok';
+    showToast(t('bonusCorrect'));
+    renderHud();
+  } else {
+    currentUser = saveCurrentUser((u) => {
+      u.bonusQuiz = {
+        date: bq.date,
+        earnedToday: bq.earnedToday,
+        seenIds: nextSeen,
+      };
+      return u;
+    });
+    soundFX.playError();
+    const opts = prefs.lang === 'en' ? activeBonusQuestion.optionsEn : activeBonusQuestion.optionsKa;
+    fb.textContent = t('bonusWrong', opts[activeBonusQuestion.correctIdx]);
+    fb.className = 'bonus-feedback err';
+  }
+
+  const updatedRemaining = Math.max(0, MAX_DAILY_BONUSES - getBonusQuizState().earnedToday);
+  document.getElementById('bonus-subtitle').textContent = t(
+    'bonusSubtitle',
+    updatedRemaining,
+    MAX_DAILY_BONUSES
+  );
+
+  const nextBtn = document.getElementById('btn-bonus-next');
+  if (updatedRemaining > 0) {
+    nextBtn.classList.remove('hidden');
+  } else {
+    nextBtn.classList.add('hidden');
+  }
 }
 
 function closeModals() {
@@ -944,6 +1098,8 @@ function wireEvents() {
   document.getElementById('btn-open-levels').addEventListener('click', () => openModal('levels'));
   document.getElementById('btn-settings').addEventListener('click', () => openModal('settings'));
   document.getElementById('btn-help').addEventListener('click', () => openModal('help'));
+  document.getElementById('btn-bonus-quiz').addEventListener('click', () => openModal('bonus'));
+  document.getElementById('btn-bonus-next').addEventListener('click', () => renderBonusModal());
   document.getElementById('btn-install').addEventListener('click', () => openModal('install'));
 
   const toggleLanguage = () => {
@@ -1145,7 +1301,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=5')
+        .register('./sw.js?v=6')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
