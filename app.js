@@ -1,6 +1,16 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=11';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=11';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=11';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=12';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=12';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=12';
+import { DUEL_TOPICS, DUEL_COUNTS, buildDuelDeck } from './duel-data.js?v=12';
+import {
+  createDuelRoom,
+  joinDuelRoom,
+  fetchDuelRoom,
+  setDuelReady,
+  updateDuelProgress,
+  generateRoomCode,
+  getDuelPlayerId,
+} from './live-duel.js?v=12';
 import {
   getUserRank,
   getNextRank,
@@ -9,11 +19,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=11';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=11';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=11';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=11';
-import { soundFX } from './sound.js?v=11';
+} from './progression.js?v=12';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=12';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=12';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=12';
+import { soundFX } from './sound.js?v=12';
 import {
   AVATARS,
   getCurrentUser,
@@ -26,7 +36,7 @@ import {
   getLocalAccounts,
   resetLocalPassword,
   totalSolvedCount,
-} from './auth.js?v=11';
+} from './auth.js?v=12';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -53,7 +63,7 @@ let prefs = loadPrefs();
 let currentUser = getCurrentUser();
 
 // Screen & Game Mode State
-let activeScreen = 'auth'; // 'auth' | 'home' | 'game' | 'sports'
+let activeScreen = 'auth'; // 'auth' | 'home' | 'game' | 'sports' | 'duel'
 let gameMode = 'campaign'; // 'campaign' | 'pack' | 'daily' | 'blitz' | 'challenge'
 let activeLevel = LEVELS[0];
 let activeLevelIdx = 0;
@@ -66,6 +76,35 @@ let sportsState = {
   hintUsed: false,
   answered: false,
   wrongOptIds: new Set(),
+};
+let sportsSession = { ok: 0, wrong: 0 };
+let sportsAutoNextTimer = null;
+
+let pendingDuelRoomCode = '';
+let liveDuel = {
+  topic: 'mixed',
+  count: 10,
+  solo: false,
+  roomCode: '',
+  seed: 0,
+  playerId: '',
+  isHost: false,
+  room: null,
+  view: 'setup', // 'setup' | 'lobby' | 'play' | 'finish'
+  deck: [],
+  idx: 0,
+  score: 0,
+  correct: 0,
+  splitPicks: [null, null, null],
+  answered: false,
+  wrongOptIds: new Set(),
+  qTimeLeft: 20,
+  matchStartMs: 0,
+  qTimerId: null,
+  pollTimerId: null,
+  autoTimerId: null,
+  countdownStarted: false,
+  rewardGranted: false,
 };
 
 let currentSlots = [];
@@ -750,6 +789,29 @@ function applyPrefsAndTranslations() {
   // Sports Arena static strings
   document.getElementById('sports-screen-title').textContent = t('sportsTitle');
   document.getElementById('btn-sports-next').textContent = t('sportsNextBtn');
+
+  // Live 1v1 Duel strings
+  document.getElementById('btn-duel-home').textContent = t('homeBackBtn');
+  document.getElementById('duel-screen-title').textContent = t('duelScreenTitle');
+  document.getElementById('tab-duel-create').textContent = t('duelTabCreate');
+  document.getElementById('tab-duel-join').textContent = t('duelTabJoin');
+  document.getElementById('lbl-duel-topic').textContent = t('duelTopicLabel');
+  document.getElementById('lbl-duel-count').textContent = t('duelCountLabel');
+  document.getElementById('btn-duel-create-room').textContent = t('duelCreateRoomBtn');
+  document.getElementById('btn-duel-solo').textContent = t('duelSoloBtn');
+  document.getElementById('lbl-duel-join-hint').textContent = t('duelJoinHint');
+  document.getElementById('lbl-duel-join-code').textContent = t('duelJoinCodeLbl');
+  document.getElementById('btn-duel-join-room').textContent = t('duelJoinRoomBtn');
+  document.getElementById('lbl-duel-room-code').textContent = t('duelRoomCodeLbl');
+  document.getElementById('btn-duel-share-room').textContent = t('duelShareRoomBtn');
+  document.getElementById('btn-duel-go-home').textContent = t('homeBackBtn');
+  document.getElementById('btn-duel-new-match').textContent = t('duelNewMatchBtn');
+  if (activeScreen === 'duel') {
+    if (liveDuel.view === 'setup') renderDuelSetup();
+    else if (liveDuel.view === 'lobby') renderDuelLobby();
+    else if (liveDuel.view === 'play') renderDuelQuestion();
+    else if (liveDuel.view === 'finish') renderDuelFinish();
+  }
 
   document.getElementById('tag-photo-1').textContent = t('photo1Label');
   document.getElementById('tag-photo-2').textContent = t('photo2Label');
@@ -1999,8 +2061,15 @@ function launchConfetti() {
 }
 
 function showScreen(name) {
+  if (activeScreen === 'sports' && name !== 'sports') {
+    clearTimeout(sportsAutoNextTimer);
+    sportsAutoNextTimer = null;
+  }
+  if (activeScreen === 'duel' && name !== 'duel') {
+    stopLiveDuelTimers();
+  }
   activeScreen = name;
-  for (const s of ['auth', 'home', 'game', 'sports']) {
+  for (const s of ['auth', 'home', 'game', 'sports', 'duel']) {
     const el = document.getElementById(`screen-${s}`);
     if (!el) continue;
     el.classList.toggle('hidden', s !== name);
@@ -2051,13 +2120,21 @@ function enterHomeAfterAuth(user) {
   closeModals();
   showToast(t('welcomeUser', currentUser.displayName));
   applyPrefsAndTranslations();
-  renderHomeHub();
-  showScreen('home');
+  if (pendingDuelRoomCode) {
+    const code = pendingDuelRoomCode;
+    pendingDuelRoomCode = '';
+    openDuelScreen(code);
+  } else {
+    renderHomeHub();
+    showScreen('home');
+  }
   triggerOnlineSync();
 }
 
 // ---------- Sports Arena ----------
 function resetSportRoundState(idx) {
+  clearTimeout(sportsAutoNextTimer);
+  sportsAutoNextTimer = null;
   sportsState = {
     idx,
     splitPicks: [null, null, null],
@@ -2070,6 +2147,7 @@ function resetSportRoundState(idx) {
 function startSportsArena() {
   stopActiveTimers();
   if (!currentUser) currentUser = loginAsGuest(prefs.lang);
+  sportsSession = { ok: 0, wrong: 0 };
   const solvedSet = new Set(currentUser.solvedSportIds || []);
   const firstUnsolved = SPORTS_CHALLENGES.findIndex((c) => !solvedSet.has(c.id));
   resetSportRoundState(firstUnsolved >= 0 ? firstUnsolved : 0);
@@ -2085,6 +2163,7 @@ function renderSportChallenge() {
   const nextBtn = document.getElementById('btn-sports-next');
 
   document.getElementById('sports-points').textContent = String(currentUser?.points ?? 0);
+  document.getElementById('sports-session-pill').textContent = `✅ ${sportsSession.ok} · ❌ ${sportsSession.wrong}`;
 
   if (sportsState.idx >= SPORTS_CHALLENGES.length) {
     document.getElementById('sports-type-badge').textContent = t('sportsTitle');
@@ -2345,24 +2424,40 @@ function removeSplitSlot(pos) {
 function checkSplit3Answer() {
   const item = SPORTS_CHALLENGES[sportsState.idx];
   if (!item || sportsState.answered) return;
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
   const isRight = item.answer.every((id, i) => sportsState.splitPicks[i] === id);
   if (isRight) {
+    sportsSession.ok += 1;
     completeSportChallenge(item);
   } else {
+    sportsSession.wrong += 1;
+    sportsState.answered = true;
     soundFX.playError();
-    showToast(t('splitWrongToast'));
+    showToast(t('sportsWrongNextToast', item.slices.map((s) => s[lang]).join(' · ')));
+    renderSportChallenge();
+    sportsAutoNextTimer = setTimeout(() => {
+      nextSportChallenge();
+    }, 1500);
   }
 }
 
 function answerSportMcq(optIdx) {
   const item = SPORTS_CHALLENGES[sportsState.idx];
   if (!item || sportsState.answered) return;
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
   if (optIdx === item.answerIdx) {
+    sportsSession.ok += 1;
     completeSportChallenge(item);
   } else {
+    sportsSession.wrong += 1;
     sportsState.wrongOptIds.add(optIdx);
+    sportsState.answered = true;
     soundFX.playError();
+    showToast(t('sportsWrongNextToast', item.options[item.answerIdx][lang]));
     renderSportChallenge();
+    sportsAutoNextTimer = setTimeout(() => {
+      nextSportChallenge();
+    }, 1150);
   }
 }
 
@@ -2412,6 +2507,676 @@ function useSportHint() {
 function nextSportChallenge() {
   resetSportRoundState(sportsState.idx + 1);
   renderSportChallenge();
+}
+
+// ---------- Synchronized Live 1v1 Duel Arena ----------
+function stopLiveDuelTimers() {
+  clearInterval(liveDuel.qTimerId);
+  clearInterval(liveDuel.pollTimerId);
+  clearTimeout(liveDuel.autoTimerId);
+  liveDuel.qTimerId = null;
+  liveDuel.pollTimerId = null;
+  liveDuel.autoTimerId = null;
+}
+
+function setDuelView(view) {
+  liveDuel.view = view;
+  document.getElementById('duel-setup-view').classList.toggle('hidden', view !== 'setup');
+  document.getElementById('duel-lobby-view').classList.toggle('hidden', view !== 'lobby');
+  document.getElementById('duel-play-view').classList.toggle('hidden', view !== 'play');
+  document.getElementById('duel-finish-view').classList.toggle('hidden', view !== 'finish');
+}
+
+function openDuelScreen(autoJoinCode = '') {
+  stopActiveTimers();
+  stopLiveDuelTimers();
+  if (!currentUser) currentUser = loginAsGuest(prefs.lang);
+  liveDuel = {
+    ...liveDuel,
+    solo: false,
+    roomCode: '',
+    seed: 0,
+    playerId: getDuelPlayerId(currentUser.username),
+    isHost: false,
+    room: null,
+    view: 'setup',
+    deck: [],
+    idx: 0,
+    score: 0,
+    correct: 0,
+    splitPicks: [null, null, null],
+    answered: false,
+    wrongOptIds: new Set(),
+    qTimeLeft: 20,
+    countdownStarted: false,
+    rewardGranted: false,
+  };
+  document.getElementById('duel-points').textContent = String(currentUser.points ?? 0);
+  showScreen('duel');
+  renderDuelSetup();
+  if (autoJoinCode) {
+    document.getElementById('tab-duel-join').click();
+    document.getElementById('duel-join-code').value = autoJoinCode.toUpperCase();
+    joinAndEnterDuelRoom(autoJoinCode);
+  }
+}
+
+function renderDuelSetup() {
+  setDuelView('setup');
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
+
+  const topicGrid = document.getElementById('duel-topic-grid');
+  topicGrid.innerHTML = '';
+  for (const tp of DUEL_TOPICS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `duel-topic-card${liveDuel.topic === tp.id ? ' selected' : ''}`;
+
+    const ic = document.createElement('span');
+    ic.className = 'duel-topic-icon';
+    ic.textContent = tp.icon;
+
+    const info = document.createElement('div');
+    const title = document.createElement('div');
+    title.className = 'duel-topic-title';
+    title.textContent = tp[lang];
+    const desc = document.createElement('div');
+    desc.className = 'duel-topic-desc';
+    desc.textContent = lang === 'en' ? tp.descEn : tp.descKa;
+    info.appendChild(title);
+    info.appendChild(desc);
+
+    btn.appendChild(ic);
+    btn.appendChild(info);
+    btn.addEventListener('click', () => {
+      liveDuel.topic = tp.id;
+      renderDuelSetup();
+    });
+    topicGrid.appendChild(btn);
+  }
+
+  const countRow = document.getElementById('duel-count-row');
+  countRow.innerHTML = '';
+  for (const cnt of DUEL_COUNTS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `duel-count-pill${liveDuel.count === cnt ? ' selected' : ''}`;
+    btn.textContent = `${cnt} ❓`;
+    btn.addEventListener('click', () => {
+      liveDuel.count = cnt;
+      renderDuelSetup();
+    });
+    countRow.appendChild(btn);
+  }
+}
+
+function getTopicLabel(topicId) {
+  const tp = DUEL_TOPICS.find((x) => x.id === topicId) || DUEL_TOPICS[0];
+  return `${tp.icon} ${prefs.lang === 'en' ? tp.en : tp.ka}`;
+}
+
+async function createAndEnterDuelRoom() {
+  const code = generateRoomCode();
+  const seed = (Date.now() % 900000) + 100000;
+  const pid = getDuelPlayerId(currentUser?.username);
+
+  const res = await createDuelRoom({
+    code,
+    topic: liveDuel.topic,
+    questionCount: liveDuel.count,
+    seed,
+    hostId: pid,
+    hostName: currentUser?.displayName || 'Player 1',
+    hostAvatar: currentUser?.avatar || '🎭',
+  });
+
+  if (!res.ok) {
+    soundFX.playError();
+    showToast(res.missingTable ? t('duelNeedSqlError') : (res.message || 'Error'));
+    return;
+  }
+
+  liveDuel.solo = false;
+  liveDuel.roomCode = code;
+  liveDuel.seed = seed;
+  liveDuel.playerId = pid;
+  liveDuel.isHost = true;
+  liveDuel.room = res.room;
+  liveDuel.countdownStarted = false;
+  renderDuelLobby();
+  startDuelPolling();
+}
+
+async function joinAndEnterDuelRoom(rawCode) {
+  const code = String(rawCode || '').trim().toUpperCase();
+  const errEl = document.getElementById('duel-join-error');
+  errEl.classList.add('hidden');
+  if (code.length < 4) return;
+
+  const pid = getDuelPlayerId(currentUser?.username);
+  const res = await joinDuelRoom({
+    code,
+    guestId: pid,
+    guestName: currentUser?.displayName || 'Player 2',
+    guestAvatar: currentUser?.avatar || '🦊',
+  });
+
+  if (!res.ok) {
+    soundFX.playError();
+    errEl.textContent = res.missingTable ? t('duelNeedSqlError') : t('duelRoomNotFound');
+    errEl.classList.remove('hidden');
+    return;
+  }
+
+  liveDuel.solo = false;
+  liveDuel.roomCode = code;
+  liveDuel.seed = res.room.seed;
+  liveDuel.topic = res.room.topic;
+  liveDuel.count = res.room.question_count;
+  liveDuel.playerId = pid;
+  liveDuel.isHost = res.room.host_id === pid;
+  liveDuel.room = res.room;
+  liveDuel.countdownStarted = false;
+  renderDuelLobby();
+  startDuelPolling();
+}
+
+function startDuelPolling() {
+  clearInterval(liveDuel.pollTimerId);
+  liveDuel.pollTimerId = setInterval(async () => {
+    if (activeScreen !== 'duel' || liveDuel.solo || !liveDuel.roomCode) {
+      clearInterval(liveDuel.pollTimerId);
+      return;
+    }
+    const res = await fetchDuelRoom(liveDuel.roomCode);
+    if (!res.ok || !res.room) return;
+    liveDuel.room = res.room;
+
+    if (liveDuel.view === 'lobby') {
+      renderDuelLobby();
+      if (res.room.status === 'countdown' && !liveDuel.countdownStarted) {
+        beginSyncedCountdown(res.room.start_at);
+      }
+    } else if (liveDuel.view === 'play') {
+      renderDuelScoreboard();
+    } else if (liveDuel.view === 'finish') {
+      renderDuelFinish();
+      if (res.room.status === 'finished') {
+        clearInterval(liveDuel.pollTimerId);
+      }
+    }
+  }, 1200);
+}
+
+function renderDuelLobby() {
+  setDuelView('lobby');
+  const r = liveDuel.room;
+  if (!r) return;
+
+  document.getElementById('duel-room-code').textContent = r.code;
+  document.getElementById('duel-lobby-meta').textContent = `${getTopicLabel(r.topic)} · ${r.question_count} ❓`;
+  document.getElementById('duel-lobby-hint').textContent = t('duelWaitFriendHint');
+
+  const hCard = document.getElementById('duel-host-card');
+  hCard.classList.toggle('ready', Boolean(r.host_ready));
+  document.getElementById('duel-host-avatar').textContent = r.host_avatar || '🎭';
+  document.getElementById('duel-host-name').textContent = r.host_name || 'Host';
+  document.getElementById('duel-host-status').textContent = r.host_ready ? t('duelStateReady') : t('duelStateWaiting');
+
+  const gCard = document.getElementById('duel-guest-card');
+  if (r.guest_id) {
+    gCard.classList.toggle('ready', Boolean(r.guest_ready));
+    document.getElementById('duel-guest-avatar').textContent = r.guest_avatar || '🦊';
+    document.getElementById('duel-guest-name').textContent = r.guest_name || 'Player 2';
+    document.getElementById('duel-guest-status').textContent = r.guest_ready ? t('duelStateReady') : t('duelStateWaiting');
+  } else {
+    gCard.classList.remove('ready');
+    document.getElementById('duel-guest-avatar').textContent = '⏳';
+    document.getElementById('duel-guest-name').textContent = t('duelWaitJoinName');
+    document.getElementById('duel-guest-status').textContent = '—';
+  }
+
+  const myReady = liveDuel.isHost ? Boolean(r.host_ready) : Boolean(r.guest_ready);
+  const readyBtn = document.getElementById('btn-duel-ready');
+  readyBtn.textContent = myReady ? t('duelCancelReadyBtn') : t('duelReadyBtn');
+  readyBtn.classList.toggle('hidden', r.status === 'countdown');
+}
+
+async function toggleDuelReady() {
+  const r = liveDuel.room;
+  if (!r || r.status === 'countdown') return;
+  const curReady = liveDuel.isHost ? Boolean(r.host_ready) : Boolean(r.guest_ready);
+  const res = await setDuelReady({ code: r.code, playerId: liveDuel.playerId, ready: !curReady });
+  if (!res.ok) {
+    showToast(res.message || 'Error');
+    return;
+  }
+  liveDuel.room = res.room;
+  soundFX.playKey();
+  renderDuelLobby();
+  if (res.room.status === 'countdown' && !liveDuel.countdownStarted) {
+    beginSyncedCountdown(res.room.start_at);
+  }
+}
+
+function beginSyncedCountdown(startAtIso) {
+  liveDuel.countdownStarted = true;
+  const box = document.getElementById('duel-countdown-box');
+  box.classList.remove('hidden');
+  document.getElementById('btn-duel-ready').classList.add('hidden');
+
+  const targetMs = startAtIso ? Date.parse(startAtIso) : Date.now() + 3000;
+  const tick = () => {
+    const remSec = Math.ceil((targetMs - Date.now()) / 1000);
+    if (remSec <= 0) {
+      box.classList.add('hidden');
+      startDuelMatch();
+      return;
+    }
+    box.textContent = `${t('duelCountdownPrefix')} ${remSec}`;
+    soundFX.playKey();
+    setTimeout(tick, 350);
+  };
+  tick();
+}
+
+function startSoloDuelSprint() {
+  liveDuel.solo = true;
+  liveDuel.roomCode = '';
+  liveDuel.seed = (Date.now() % 900000) + 100000;
+  liveDuel.room = null;
+  liveDuel.isHost = true;
+  startDuelMatch();
+}
+
+function startDuelMatch() {
+  liveDuel.deck = buildDuelDeck(liveDuel.topic, liveDuel.count, liveDuel.seed, ALL_LEVELS, SPORTS_CHALLENGES);
+  liveDuel.idx = 0;
+  liveDuel.score = 0;
+  liveDuel.correct = 0;
+  liveDuel.rewardGranted = false;
+  liveDuel.matchStartMs = Date.now();
+  setDuelView('play');
+  loadDuelQuestion(0);
+}
+
+function loadDuelQuestion(idx) {
+  clearInterval(liveDuel.qTimerId);
+  clearTimeout(liveDuel.autoTimerId);
+  if (idx >= liveDuel.deck.length) {
+    finishDuelMatch();
+    return;
+  }
+  liveDuel.idx = idx;
+  liveDuel.splitPicks = [null, null, null];
+  liveDuel.answered = false;
+  liveDuel.wrongOptIds = new Set();
+  liveDuel.qTimeLeft = 20;
+
+  renderDuelScoreboard();
+  renderDuelQuestion();
+
+  liveDuel.qTimerId = setInterval(() => {
+    if (activeScreen !== 'duel' || liveDuel.view !== 'play' || liveDuel.answered) {
+      clearInterval(liveDuel.qTimerId);
+      return;
+    }
+    liveDuel.qTimeLeft -= 1;
+    const timerEl = document.getElementById('duel-q-timer');
+    timerEl.textContent = `⏱️ ${Math.max(0, liveDuel.qTimeLeft)}წმ`;
+    timerEl.classList.toggle('urgent', liveDuel.qTimeLeft <= 5);
+    if (liveDuel.qTimeLeft <= 0) {
+      clearInterval(liveDuel.qTimerId);
+      liveDuel.answered = true;
+      soundFX.playError();
+      showToast(t('duelTimeoutToast'));
+      renderDuelQuestion();
+      pushDuelProgress(false);
+      liveDuel.autoTimerId = setTimeout(() => loadDuelQuestion(liveDuel.idx + 1), 1000);
+    }
+  }, 1000);
+}
+
+function renderDuelScoreboard() {
+  const total = Math.max(1, liveDuel.deck.length);
+  document.getElementById('duel-me-label').textContent = `${currentUser?.avatar || '🎭'} ${currentUser?.displayName || 'შენ'}`;
+  document.getElementById('duel-me-score').textContent = String(liveDuel.score);
+  document.getElementById('duel-me-fill').style.width = `${Math.min(100, Math.round((liveDuel.idx / total) * 100))}%`;
+
+  const oppWrap = document.getElementById('duel-opp-wrap');
+  if (liveDuel.solo || !liveDuel.room) {
+    oppWrap.classList.add('hidden');
+  } else {
+    oppWrap.classList.remove('hidden');
+    const r = liveDuel.room;
+    const oppName = liveDuel.isHost ? (r.guest_name || 'Opponent') : (r.host_name || 'Opponent');
+    const oppAv = liveDuel.isHost ? (r.guest_avatar || '🦊') : (r.host_avatar || '🎭');
+    const oppScore = liveDuel.isHost ? (r.guest_score || 0) : (r.host_score || 0);
+    const oppProg = liveDuel.isHost ? (r.guest_progress || 0) : (r.host_progress || 0);
+    document.getElementById('duel-opp-label').textContent = `${oppAv} ${oppName}`;
+    document.getElementById('duel-opp-score').textContent = String(oppScore);
+    document.getElementById('duel-opp-fill').style.width = `${Math.min(100, Math.round((oppProg / total) * 100))}%`;
+  }
+}
+
+function pushDuelProgress(done = false) {
+  if (liveDuel.solo || !liveDuel.roomCode) return;
+  const elapsedSec = Math.max(1, Math.round((Date.now() - liveDuel.matchStartMs) / 1000));
+  updateDuelProgress({
+    code: liveDuel.roomCode,
+    playerId: liveDuel.playerId,
+    progress: done ? liveDuel.deck.length : liveDuel.idx + 1,
+    score: liveDuel.score,
+    correct: liveDuel.correct,
+    done,
+    timeSec: elapsedSec,
+  }).then((res) => {
+    if (res.ok && res.room) liveDuel.room = res.room;
+  });
+}
+
+function renderDuelQuestion() {
+  const item = liveDuel.deck[liveDuel.idx];
+  if (!item) return;
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
+
+  document.getElementById('duel-q-num').textContent = `${liveDuel.idx + 1} / ${liveDuel.deck.length}`;
+  const timerEl = document.getElementById('duel-q-timer');
+  timerEl.textContent = `⏱️ ${Math.max(0, liveDuel.qTimeLeft)}წმ`;
+  timerEl.classList.toggle('urgent', liveDuel.qTimeLeft <= 5);
+
+  const stage = document.getElementById('duel-stage');
+  stage.innerHTML = '';
+
+  const promptEl = document.createElement('h3');
+  promptEl.className = 'sports-prompt';
+  promptEl.textContent = item.prompt[lang];
+  stage.appendChild(promptEl);
+
+  if (item.type === 'photo4') {
+    const pair = document.createElement('div');
+    pair.className = 'duel-photo-pair';
+    [item.photo1, item.photo2].forEach((src, i) => {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Clue ${i + 1}`;
+      pair.appendChild(img);
+    });
+    stage.appendChild(pair);
+  } else if (item.type === 'career') {
+    const track = document.createElement('div');
+    track.className = 'career-track';
+    item.clubs[lang].forEach((club, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'career-club-chip';
+      chip.textContent = club;
+      track.appendChild(chip);
+      if (idx < item.clubs[lang].length - 1) {
+        const arr = document.createElement('span');
+        arr.className = 'career-arrow';
+        arr.textContent = '→';
+        track.appendChild(arr);
+      }
+    });
+    stage.appendChild(track);
+  } else if (item.type === 'stat') {
+    const grid = document.createElement('div');
+    grid.className = 'stat-grid';
+    item.stats[lang].forEach((st) => {
+      const card = document.createElement('div');
+      card.className = 'stat-badge-card';
+      card.textContent = st;
+      grid.appendChild(card);
+    });
+    stage.appendChild(grid);
+  } else if (item.type === 'split3') {
+    const layout = document.createElement('div');
+    layout.className = 'split3-layout';
+
+    const frame = document.createElement('div');
+    frame.className = 'split3-frame';
+    item.slices.forEach((sl, pos) => {
+      const sliceEl = document.createElement('div');
+      sliceEl.className = 'split3-slice';
+      sliceEl.dataset.pos = String(pos);
+      const img = document.createElement('img');
+      img.className = 'slice-img';
+      img.src = sl.img;
+      img.alt = `${pos + 1}`;
+      const tag = document.createElement('span');
+      tag.className = 'split3-slice-tag';
+      tag.textContent = String(pos + 1);
+      sliceEl.appendChild(img);
+      sliceEl.appendChild(tag);
+      frame.appendChild(sliceEl);
+    });
+    layout.appendChild(frame);
+
+    const slotLabels = [t('splitSlice1'), t('splitSlice2'), t('splitSlice3')];
+    const slotsCol = document.createElement('div');
+    slotsCol.className = 'split3-slots-col';
+    liveDuel.splitPicks.forEach((pickedId, pos) => {
+      const slotBtn = document.createElement('button');
+      slotBtn.type = 'button';
+      slotBtn.className = 'split3-slot';
+      const leftSpan = document.createElement('span');
+      leftSpan.textContent = slotLabels[pos];
+      const rightSpan = document.createElement('strong');
+      if (pickedId) {
+        const ch = item.choices.find((c) => c.id === pickedId);
+        rightSpan.textContent = ch ? `${ch[lang]}${liveDuel.answered ? '' : ' ✕'}` : '';
+        slotBtn.classList.add('filled');
+        if (liveDuel.answered) {
+          slotBtn.classList.add(pickedId === item.answer[pos] ? 'correct' : 'wrong');
+        }
+      } else {
+        rightSpan.textContent = '—';
+      }
+      slotBtn.appendChild(leftSpan);
+      slotBtn.appendChild(rightSpan);
+      if (!liveDuel.answered && pickedId) {
+        slotBtn.addEventListener('click', () => {
+          liveDuel.splitPicks[pos] = null;
+          soundFX.playDelete();
+          renderDuelQuestion();
+        });
+      }
+      slotsCol.appendChild(slotBtn);
+    });
+    layout.appendChild(slotsCol);
+
+    if (!liveDuel.answered) {
+      const choicesGrid = document.createElement('div');
+      choicesGrid.className = 'split3-choices';
+      const usedSet = new Set(liveDuel.splitPicks.filter(Boolean));
+      for (const ch of item.choices) {
+        const cBtn = document.createElement('button');
+        cBtn.type = 'button';
+        cBtn.className = `split3-choice${usedSet.has(ch.id) ? ' used' : ''}`;
+        cBtn.textContent = ch[lang];
+        cBtn.disabled = usedSet.has(ch.id);
+        cBtn.addEventListener('click', () => {
+          const empty = liveDuel.splitPicks.findIndex((p) => p === null);
+          if (empty === -1) return;
+          soundFX.playKey();
+          liveDuel.splitPicks[empty] = ch.id;
+          renderDuelQuestion();
+        });
+        choicesGrid.appendChild(cBtn);
+      }
+      layout.appendChild(choicesGrid);
+
+      if (liveDuel.splitPicks.every(Boolean)) {
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'primary-btn full-width';
+        checkBtn.textContent = t('splitCheckBtn');
+        checkBtn.addEventListener('click', checkDuelSplit3);
+        layout.appendChild(checkBtn);
+      }
+    }
+    stage.appendChild(layout);
+    return;
+  }
+
+  const optsGrid = document.createElement('div');
+  optsGrid.className = 'sports-options-grid';
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sports-opt';
+    btn.textContent = opt[lang];
+    if (liveDuel.wrongOptIds.has(idx)) {
+      btn.classList.add('wrong');
+      btn.disabled = true;
+    }
+    if (liveDuel.answered && idx === item.answerIdx) {
+      btn.classList.add('correct');
+    }
+    if (liveDuel.answered) {
+      btn.disabled = true;
+    } else {
+      btn.addEventListener('click', () => answerDuelMcq(idx));
+    }
+    optsGrid.appendChild(btn);
+  });
+  stage.appendChild(optsGrid);
+}
+
+function checkDuelSplit3() {
+  const item = liveDuel.deck[liveDuel.idx];
+  if (!item || liveDuel.answered) return;
+  clearInterval(liveDuel.qTimerId);
+  liveDuel.answered = true;
+  const isRight = item.answer.every((id, i) => liveDuel.splitPicks[i] === id);
+  if (isRight) {
+    liveDuel.correct += 1;
+    liveDuel.score += 35 + Math.max(0, Math.round(liveDuel.qTimeLeft * 0.5));
+    soundFX.playWin();
+  } else {
+    soundFX.playError();
+  }
+  renderDuelScoreboard();
+  renderDuelQuestion();
+  pushDuelProgress(false);
+  liveDuel.autoTimerId = setTimeout(() => loadDuelQuestion(liveDuel.idx + 1), 1200);
+}
+
+function answerDuelMcq(optIdx) {
+  const item = liveDuel.deck[liveDuel.idx];
+  if (!item || liveDuel.answered) return;
+  clearInterval(liveDuel.qTimerId);
+  liveDuel.answered = true;
+  if (optIdx === item.answerIdx) {
+    liveDuel.correct += 1;
+    liveDuel.score += 20 + Math.max(0, Math.round(liveDuel.qTimeLeft * 0.5));
+    soundFX.playWin();
+  } else {
+    liveDuel.wrongOptIds.add(optIdx);
+    soundFX.playError();
+  }
+  renderDuelScoreboard();
+  renderDuelQuestion();
+  pushDuelProgress(false);
+  liveDuel.autoTimerId = setTimeout(() => loadDuelQuestion(liveDuel.idx + 1), 850);
+}
+
+function finishDuelMatch() {
+  clearInterval(liveDuel.qTimerId);
+  clearTimeout(liveDuel.autoTimerId);
+  setDuelView('finish');
+  if (!liveDuel.solo && liveDuel.roomCode) {
+    pushDuelProgress(true);
+  }
+  renderDuelFinish();
+}
+
+function renderDuelFinish() {
+  const myAv = currentUser?.avatar || '🎭';
+  const myName = currentUser?.displayName || 'შენ';
+  const elapsedSec = Math.max(1, Math.round((Date.now() - liveDuel.matchStartMs) / 1000));
+
+  document.getElementById('duel-fin-me-av').textContent = myAv;
+  document.getElementById('duel-fin-me-name').textContent = myName;
+  document.getElementById('duel-fin-me-score').textContent = String(liveDuel.score);
+  document.getElementById('duel-fin-me-meta').textContent = `${liveDuel.correct}/${liveDuel.deck.length} · ${elapsedSec}წმ`;
+
+  const oppCard = document.getElementById('duel-fin-opp-card');
+  const rewardBox = document.getElementById('duel-final-reward');
+
+  if (liveDuel.solo || !liveDuel.room) {
+    oppCard.classList.add('hidden');
+    document.getElementById('duel-final-headline').textContent = t('duelFinalSolo');
+    document.getElementById('duel-final-sub').textContent = getTopicLabel(liveDuel.topic);
+    const pts = Math.max(10, Math.round(liveDuel.correct * 2.5));
+    if (!liveDuel.rewardGranted) {
+      liveDuel.rewardGranted = true;
+      currentUser = saveCurrentUser((u) => {
+        u.points = (u.points || 0) + pts;
+        u.totalEarned = (u.totalEarned || 0) + pts;
+        return u;
+      });
+      document.getElementById('duel-points').textContent = String(currentUser.points);
+      soundFX.playWin();
+      triggerOnlineSync();
+    }
+    rewardBox.textContent = `+${pts} ⭐`;
+    return;
+  }
+
+  oppCard.classList.remove('hidden');
+  const r = liveDuel.room;
+  const oppName = liveDuel.isHost ? (r.guest_name || 'Opponent') : (r.host_name || 'Opponent');
+  const oppAv = liveDuel.isHost ? (r.guest_avatar || '🦊') : (r.host_avatar || '🎭');
+  const oppScore = liveDuel.isHost ? (r.guest_score || 0) : (r.host_score || 0);
+  const oppCorrect = liveDuel.isHost ? (r.guest_correct || 0) : (r.host_correct || 0);
+  const oppDone = liveDuel.isHost ? Boolean(r.guest_done) : Boolean(r.host_done);
+  const oppTime = liveDuel.isHost ? (r.guest_time_sec || 0) : (r.host_time_sec || 0);
+
+  document.getElementById('duel-fin-opp-av').textContent = oppAv;
+  document.getElementById('duel-fin-opp-name').textContent = oppName;
+  document.getElementById('duel-fin-opp-score').textContent = oppDone ? String(oppScore) : '...';
+  document.getElementById('duel-fin-opp-meta').textContent = oppDone
+    ? `${oppCorrect}/${r.question_count} · ${oppTime}წმ`
+    : t('duelStateWaiting');
+
+  document.getElementById('duel-final-sub').textContent = getTopicLabel(r.topic);
+
+  if (!oppDone) {
+    document.getElementById('duel-final-headline').textContent = t('duelWaitOpponentFin');
+    rewardBox.textContent = '⏳ ...';
+    return;
+  }
+
+  let pts = 15;
+  if (liveDuel.score > oppScore) {
+    document.getElementById('duel-final-headline').textContent = t('duelFinalWin');
+    pts = 40;
+  } else if (liveDuel.score < oppScore) {
+    document.getElementById('duel-final-headline').textContent = t('duelFinalLose');
+    pts = 15;
+  } else {
+    document.getElementById('duel-final-headline').textContent = t('duelFinalTie');
+    pts = 25;
+  }
+
+  if (!liveDuel.rewardGranted) {
+    liveDuel.rewardGranted = true;
+    currentUser = saveCurrentUser((u) => {
+      u.points = (u.points || 0) + pts;
+      u.totalEarned = (u.totalEarned || 0) + pts;
+      u.challengesCompleted = (u.challengesCompleted || 0) + 1;
+      return u;
+    });
+    document.getElementById('duel-points').textContent = String(currentUser.points);
+    if (liveDuel.score >= oppScore) {
+      soundFX.playWin();
+      launchConfetti();
+    }
+    checkAndAwardAchievements();
+    triggerOnlineSync();
+  }
+  rewardBox.textContent = `+${pts} ⭐`;
 }
 
 function bindAuthFormGroup({
@@ -2597,7 +3362,7 @@ function wireEvents() {
   document.getElementById('card-home-daily').addEventListener('click', () => openModal('daily'));
   document.getElementById('card-home-blitz').addEventListener('click', startBlitzMode);
   document.getElementById('card-home-packs').addEventListener('click', () => openModal('packs'));
-  document.getElementById('card-home-duel').addEventListener('click', () => openDuelModal(null));
+  document.getElementById('card-home-duel').addEventListener('click', () => openDuelScreen());
   document.getElementById('btn-home-shop').addEventListener('click', () => openModal('shop'));
   document.getElementById('btn-home-records').addEventListener('click', () => openModal('records'));
   document.getElementById('btn-home-install').addEventListener('click', () => openModal('install'));
@@ -2605,6 +3370,50 @@ function wireEvents() {
   // Sports Arena actions
   document.getElementById('btn-sports-hint').addEventListener('click', useSportHint);
   document.getElementById('btn-sports-next').addEventListener('click', nextSportChallenge);
+
+  // Live 1v1 Duel actions
+  document.getElementById('btn-duel-home').addEventListener('click', goHome);
+  document.getElementById('btn-duel-go-home').addEventListener('click', goHome);
+  document.getElementById('btn-duel-new-match').addEventListener('click', () => openDuelScreen());
+  document.getElementById('tab-duel-create').addEventListener('click', () => {
+    document.getElementById('tab-duel-create').classList.add('active');
+    document.getElementById('tab-duel-join').classList.remove('active');
+    document.getElementById('duel-create-pane').classList.remove('hidden');
+    document.getElementById('duel-join-pane').classList.add('hidden');
+  });
+  document.getElementById('tab-duel-join').addEventListener('click', () => {
+    document.getElementById('tab-duel-join').classList.add('active');
+    document.getElementById('tab-duel-create').classList.remove('active');
+    document.getElementById('duel-join-pane').classList.remove('hidden');
+    document.getElementById('duel-create-pane').classList.add('hidden');
+    document.getElementById('duel-join-error').classList.add('hidden');
+  });
+  document.getElementById('btn-duel-create-room').addEventListener('click', createAndEnterDuelRoom);
+  document.getElementById('btn-duel-solo').addEventListener('click', startSoloDuelSprint);
+  document.getElementById('duel-join-pane').addEventListener('submit', (e) => {
+    e.preventDefault();
+    joinAndEnterDuelRoom(document.getElementById('duel-join-code').value);
+  });
+  document.getElementById('btn-duel-ready').addEventListener('click', toggleDuelReady);
+  document.getElementById('btn-duel-share-room').addEventListener('click', async () => {
+    if (!liveDuel.roomCode) return;
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const url = `${base}?room=${encodeURIComponent(liveDuel.roomCode)}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ url, text: `${t('duelScreenTitle')} · ${liveDuel.roomCode}` });
+        return;
+      } catch {
+        // Fallback
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      // Ignore
+    }
+    showToast(t('duelRoomLinkCopied'));
+  });
 
   document.getElementById('btn-play-daily').addEventListener('click', () => {
     closeModals();
@@ -2622,7 +3431,7 @@ function wireEvents() {
   });
 
   // 1v1 Duel
-  document.getElementById('btn-duel').addEventListener('click', () => openDuelModal(null));
+  document.getElementById('btn-duel').addEventListener('click', () => openDuelScreen());
   document.getElementById('btn-duel-start').addEventListener('click', () => {
     closeModals();
     startFriendDuel(duelState.incoming?.seed || null);
@@ -2848,23 +3657,27 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=11')
+        .register('./sw.js?v=12')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
   }
 }
 
-// Initialize app & check incoming 1v1 challenge link
+// Initialize app & check incoming 1v1 challenge link or ?room=CODE
 wireEvents();
 registerServiceWorker();
 applyPrefsAndTranslations();
 
 const urlParams = new URLSearchParams(window.location.search);
 const incomingSeed = Number(urlParams.get('c'));
+const incomingRoom = (urlParams.get('room') || '').trim().toUpperCase();
 
 if (!currentUser) {
-  if (incomingSeed) {
+  if (incomingRoom) {
+    pendingDuelRoomCode = incomingRoom;
+    showScreen('auth');
+  } else if (incomingSeed) {
     currentUser = loginAsGuest(prefs.lang);
     startCampaignLevel(currentUser.currentLevelIdx || 0);
     openDuelModal({
@@ -2878,7 +3691,9 @@ if (!currentUser) {
   }
 } else {
   triggerOnlineSync();
-  if (incomingSeed) {
+  if (incomingRoom) {
+    openDuelScreen(incomingRoom);
+  } else if (incomingSeed) {
     startCampaignLevel(currentUser.currentLevelIdx || 0);
     openDuelModal({
       seed: incomingSeed,

@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=11" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -359,8 +359,9 @@
 
       <div class="sports-meta-row">
         <span class="sports-type-badge" id="sports-type-badge">🧩 3-ნაწილიანი ფოტო</span>
-        <span class="level-badge" id="sports-progress">1 / 34</span>
-        <span class="streak-pill" id="sports-reward-pill">+30 ⭐</span>
+        <span class="sports-session-pill" id="sports-session-pill">✅ 0 · ❌ 0</span>
+        <span class="level-badge" id="sports-progress">1 / 48</span>
+        <span class="streak-pill" id="sports-reward-pill">+35 ⭐</span>
       </div>
 
       <!-- Dynamic Challenge Card -->
@@ -373,6 +374,138 @@
       <div class="sports-actions-row">
         <button class="secondary-btn" id="btn-sports-hint" type="button">💡 მინიშნება (15 ⭐)</button>
         <button class="primary-btn hidden" id="btn-sports-next" type="button">შემდეგი გამოწვევა →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 5: LIVE 1v1 DUEL ARENA (#screen-duel)
+       ========================================================= -->
+  <section class="screen scrollable hidden" id="screen-duel" aria-label="1v1 Duel Arena">
+    <div class="screen-inner duel-wrap">
+      <header class="app-header">
+        <button class="back-home-btn" id="btn-duel-home" type="button">← მთავარი</button>
+        <div class="sports-header-title" id="duel-screen-title">⚔️ 1v1 დუელი</div>
+        <div class="points-pill">
+          <span class="coin-star">⭐</span>
+          <span id="duel-points">50</span>
+        </div>
+      </header>
+
+      <!-- View 1: Topic Selection, Create Room or Join by Code -->
+      <div id="duel-setup-view" class="duel-section">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-duel-create" type="button">ოთახის შექმნა</button>
+          <button class="auth-tab" id="tab-duel-join" type="button">კოდით შესვლა</button>
+        </div>
+
+        <div id="duel-create-pane">
+          <div class="duel-label" id="lbl-duel-topic">აირჩიე შეჯიბრის თემა:</div>
+          <div class="duel-topic-grid" id="duel-topic-grid"></div>
+
+          <div class="duel-label" id="lbl-duel-count">კითხვების რაოდენობა:</div>
+          <div class="duel-count-row" id="duel-count-row"></div>
+
+          <button class="primary-btn full-width" id="btn-duel-create-room" type="button">🚀 ოთახის შექმნა (მეგობართან 1v1)</button>
+          <button class="secondary-btn full-width" id="btn-duel-solo" type="button">🎯 სოლო სპრინტი ამ თემაზე</button>
+        </div>
+
+        <form id="duel-join-pane" class="auth-form hidden">
+          <p class="muted-text compact-hint" id="lbl-duel-join-hint">ჩაწერე მეგობრის ოთახის 6-ნიშნა კოდი და ერთად დაელოდეთ სტარტს:</p>
+          <label class="form-field">
+            <span id="lbl-duel-join-code">ოთახის კოდი</span>
+            <input type="text" id="duel-join-code" maxlength="10" placeholder="ABC123" autocomplete="off" required />
+          </label>
+          <div class="form-error hidden" id="duel-join-error"></div>
+          <button class="primary-btn full-width" id="btn-duel-join-room" type="submit">შემოსვლა ოთახში ⚔️</button>
+        </form>
+      </div>
+
+      <!-- View 2: Synchronized Waiting Lobby & 3-2-1 Countdown -->
+      <div id="duel-lobby-view" class="duel-section hidden">
+        <div class="duel-code-card">
+          <div class="duel-code-lbl" id="lbl-duel-room-code">ოთახის კოდი:</div>
+          <div class="duel-code-val" id="duel-room-code">------</div>
+          <div class="duel-lobby-meta" id="duel-lobby-meta"></div>
+          <button class="secondary-btn full-width" id="btn-duel-share-room" type="button">🔗 მეგობრის მოწვევა (ბმული / კოდი)</button>
+        </div>
+
+        <div class="duel-vs-row">
+          <div class="duel-player-card" id="duel-host-card">
+            <div class="duel-p-avatar" id="duel-host-avatar">🎭</div>
+            <div class="duel-p-name" id="duel-host-name">Player 1</div>
+            <div class="duel-p-badge" id="duel-host-status">⏳ იცდის</div>
+          </div>
+          <div class="duel-vs-badge">VS</div>
+          <div class="duel-player-card" id="duel-guest-card">
+            <div class="duel-p-avatar" id="duel-guest-avatar">⏳</div>
+            <div class="duel-p-name" id="duel-guest-name">მეგობრის მოლოდინში...</div>
+            <div class="duel-p-badge" id="duel-guest-status">—</div>
+          </div>
+        </div>
+
+        <div class="duel-countdown-box hidden" id="duel-countdown-box">3</div>
+
+        <button class="primary-btn full-width" id="btn-duel-ready" type="button">✅ მზად ვარ! (დაწყება)</button>
+        <p class="muted-text compact-hint" id="duel-lobby-hint" style="text-align: center;"></p>
+      </div>
+
+      <!-- View 3: Live Synchronized Gameplay -->
+      <div id="duel-play-view" class="duel-section hidden">
+        <div class="duel-live-bars">
+          <div class="duel-live-player me">
+            <div class="duel-lp-top">
+              <span id="duel-me-label">შენ</span>
+              <strong id="duel-me-score">0</strong>
+            </div>
+            <div class="duel-lp-track"><div class="duel-lp-fill" id="duel-me-fill"></div></div>
+          </div>
+          <div class="duel-live-player opp" id="duel-opp-wrap">
+            <div class="duel-lp-top">
+              <span id="duel-opp-label">მეტოქე</span>
+              <strong id="duel-opp-score">0</strong>
+            </div>
+            <div class="duel-lp-track"><div class="duel-lp-fill opp-fill" id="duel-opp-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="duel-q-bar">
+          <span class="level-badge" id="duel-q-num">1 / 10</span>
+          <span class="timer-pill" id="duel-q-timer">⏱️ 20წმ</span>
+        </div>
+
+        <div class="sports-stage" id="duel-stage"></div>
+      </div>
+
+      <!-- View 4: Results / Waiting for Opponent -->
+      <div id="duel-finish-view" class="duel-section hidden">
+        <div class="victory-word-box">
+          <div class="victory-word" id="duel-final-headline">🏆 გილოცავ!</div>
+          <div class="victory-meaning" id="duel-final-sub"></div>
+        </div>
+
+        <div class="duel-vs-row" id="duel-final-cards">
+          <div class="duel-player-card">
+            <div class="duel-p-avatar" id="duel-fin-me-av">🎭</div>
+            <div class="duel-p-name" id="duel-fin-me-name">შენ</div>
+            <div class="duel-fin-score" id="duel-fin-me-score">0</div>
+            <div class="duel-p-badge" id="duel-fin-me-meta"></div>
+          </div>
+          <div class="duel-vs-badge">VS</div>
+          <div class="duel-player-card" id="duel-fin-opp-card">
+            <div class="duel-p-avatar" id="duel-fin-opp-av">🦊</div>
+            <div class="duel-p-name" id="duel-fin-opp-name">მეტოქე</div>
+            <div class="duel-fin-score" id="duel-fin-opp-score">0</div>
+            <div class="duel-p-badge" id="duel-fin-opp-meta"></div>
+          </div>
+        </div>
+
+        <div class="info-box success-box" id="duel-final-reward"></div>
+
+        <div class="victory-actions">
+          <button class="secondary-btn" id="btn-duel-go-home" type="button">← მთავარი</button>
+          <button class="primary-btn" id="btn-duel-new-match" type="button">ახალი დუელი ⚔️</button>
+        </div>
       </div>
     </div>
   </section>
@@ -783,6 +916,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=11"></script>
+  <script type="module" src="./app.js?v=12"></script>
 </body>
 </html>

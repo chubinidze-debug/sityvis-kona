@@ -2390,3 +2390,249 @@ body {
 .saved-account-chip:active {
   transform: scale(0.96);
 }
+
+/* =========================================================
+   V12: SPORTS SESSION PILL & LIVE 1v1 DUEL ARENA
+   ========================================================= */
+.sports-session-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.duel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.duel-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.duel-topic-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.duel-topic-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.duel-topic-card.selected {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.14);
+}
+
+.duel-topic-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.duel-topic-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.duel-topic-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.duel-count-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.duel-count-pill {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.duel-count-pill.selected {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent);
+}
+
+.duel-code-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.duel-code-lbl {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.duel-code-val {
+  font-size: 1.9rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.duel-lobby-meta {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.duel-vs-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.duel-player-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.duel-player-card.ready {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.duel-p-avatar {
+  font-size: 1.8rem;
+}
+
+.duel-p-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  word-break: break-word;
+}
+
+.duel-p-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.duel-vs-badge {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.duel-countdown-box {
+  background: rgba(16, 185, 129, 0.18);
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.duel-live-bars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.duel-live-player {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.duel-lp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.duel-lp-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.duel-lp-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.duel-lp-fill.opp-fill {
+  background: #38bdf8;
+}
+
+.duel-q-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.duel-photo-pair {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.duel-photo-pair img {
+  width: 100%;
+  height: 132px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.duel-fin-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+}
