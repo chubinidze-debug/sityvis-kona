@@ -1,11 +1,12 @@
-const CACHE_NAME = 'sityvis-kona-v1';
+const CACHE_NAME = 'sityvis-kona-v2';
 
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './words-ka.js',
+  './levels-data.js',
+  './auth.js',
   './i18n.js',
   './sound.js',
   './manifest.webmanifest',
@@ -42,47 +43,41 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
 
-  // Google Fonts: network-first with cache fallback so offline mode stays clean
+  // Runtime cache for Wikimedia photographs and Google Fonts
   if (
+    url.origin === 'https://upload.wikimedia.org' ||
+    url.origin === 'https://thumb.wikimedia.org' ||
     url.origin === 'https://fonts.googleapis.com' ||
     url.origin === 'https://fonts.gstatic.com'
   ) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+        return fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copy = response.clone();
+              caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            }
+            return response;
+          })
+          .catch(() => cached);
+      })
     );
     return;
   }
 
-  // Same-origin assets: cache-first with network fallback and background refresh
+  // Same-origin HTML/JS/CSS: network-first with cache fallback so updates apply immediately
   if (url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(request).then((cached) => {
-        if (cached) {
-          fetch(request)
-            .then((response) => {
-              if (response && response.ok) {
-                caches.open(CACHE_NAME).then((cache) => cache.put(request, response));
-              }
-            })
-            .catch(() => {});
-          return cached;
-        }
-        return fetch(request).then((response) => {
+      fetch(request)
+        .then((response) => {
           if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
           }
           return response;
-        });
-      })
+        })
+        .catch(() => caches.match(request))
     );
   }
 });

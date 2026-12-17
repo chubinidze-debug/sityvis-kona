@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chubinidze-debug.github.io/sityvis-kona/sitemap.xml

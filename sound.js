@@ -46,38 +46,35 @@ class SoundFX {
   }
 
   playKey() {
-    this._tone(420, 0.045, 'triangle', 0.04);
+    this._tone(440, 0.045, 'triangle', 0.04);
   }
 
   playDelete() {
-    this._tone(260, 0.05, 'triangle', 0.035);
+    this._tone(270, 0.05, 'triangle', 0.035);
   }
 
   playError() {
-    this._tone(160, 0.12, 'sawtooth', 0.04, 0);
-    this._tone(135, 0.14, 'sawtooth', 0.04, 0.09);
+    this._tone(175, 0.11, 'sawtooth', 0.04, 0);
+    this._tone(140, 0.14, 'sawtooth', 0.04, 0.09);
   }
 
-  playFlip(state) {
-    if (state === 'correct') {
-      this._tone(660, 0.08, 'sine', 0.05);
-    } else if (state === 'present') {
-      this._tone(520, 0.07, 'sine', 0.045);
-    } else {
-      this._tone(310, 0.06, 'sine', 0.03);
-    }
+  playHintBuy() {
+    this._tone(880, 0.08, 'sine', 0.05, 0);
+    this._tone(1318.5, 0.16, 'sine', 0.055, 0.07);
   }
 
   playWin() {
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((n, idx) => {
-      this._tone(n, 0.22, 'triangle', 0.065, idx * 0.09);
+      this._tone(n, 0.22, 'triangle', 0.065, idx * 0.085);
     });
   }
 
-  playLose() {
-    this._tone(330, 0.18, 'triangle', 0.05, 0);
-    this._tone(262, 0.25, 'triangle', 0.05, 0.14);
+  playMilestone() {
+    const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+    notes.forEach((n, idx) => {
+      this._tone(n, 0.28, 'triangle', 0.07, idx * 0.08);
+    });
   }
 }
 

@@ -1,457 +1,352 @@
-import {
-  SOLUTION_WORDS,
-  EXTRA_VALID_WORDS,
-  GEORGIAN_VOWELS,
-  GEORGIAN_ALPHABET_REGEX,
-} from './words-ka.js';
-import { TRANSLATIONS, LATIN_HINTS, KEY_TO_GEORGIAN } from './i18n.js';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js';
 import { soundFX } from './sound.js';
+import {
+  AVATARS,
+  getCurrentUser,
+  saveCurrentUser,
+  registerUser,
+  loginUser,
+  loginAsGuest,
+  logoutUser,
+  getLeaderboard,
+} from './auth.js';
 
-const STORAGE_KEY = 'sityvis_kona_state_v1';
-const MAX_ROWS = 6;
-const WORD_LENGTH = 5;
+const PREFS_KEY = 'sityvis_kona_prefs_v2';
 
-const KEYBOARD_ROWS = [
-  ['ქ', 'წ', 'ე', 'რ', 'ტ', 'ყ', 'უ', 'ი', 'ო', 'პ'],
-  ['ა', 'ს', 'დ', 'ფ', 'გ', 'ჰ', 'ჯ', 'კ', 'ლ'],
-  ['ზ', 'ხ', 'ც', 'ვ', 'ბ', 'ნ', 'მ'],
-  ['ENTER', 'ჭ', 'ღ', 'თ', 'შ', 'ჟ', 'ძ', 'ჩ', 'BACK'],
-];
-
-const VALID_WORD_SET = new Set([
-  ...SOLUTION_WORDS.map((item) => item.word),
-  ...EXTRA_VALID_WORDS,
-]);
-
-const STATUS_PRIORITY = {
-  unused: 0,
-  absent: 1,
-  present: 2,
-  correct: 3,
-};
-
-// Deterministic shuffled order for daily puzzles so words aren't grouped by topic
-function buildDailyOrder(length) {
-  const arr = Array.from({ length }, (_, i) => i);
-  let seed = 20260101;
-  for (let i = arr.length - 1; i > 0; i--) {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    const j = seed % (i + 1);
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-const DAILY_ORDER = buildDailyOrder(SOLUTION_WORDS.length);
-
-function getLocalDateStr(date = new Date()) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-
-function getDailyIndex(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const utcDay = Date.UTC(y, m - 1, d);
-  const epochDay = Date.UTC(2026, 0, 1);
-  const diffDays = Math.floor((utcDay - epochDay) / 86400000);
-  const puzzleNumber = Math.max(1, diffDays + 1);
-  const idx = DAILY_ORDER[((diffDays % DAILY_ORDER.length) + DAILY_ORDER.length) % DAILY_ORDER.length];
-  return { puzzleNumber, entry: SOLUTION_WORDS[idx] };
-}
-
-function getYesterdayStr(dateStr) {
-  const [y, m, d] = dateStr.split('-').map(Number);
-  const dt = new Date(y, m - 1, d - 1);
-  return getLocalDateStr(dt);
-}
-
-function defaultStats() {
-  return {
-    played: 0,
-    won: 0,
-    curStreak: 0,
-    maxStreak: 0,
-    dist: [0, 0, 0, 0, 0, 0],
-    lastWinDate: null,
-  };
-}
-
-function pickRandomEndlessIndex(excludeIndices = []) {
-  const excluded = new Set(excludeIndices);
-  const candidates = [];
-  for (let i = 0; i < SOLUTION_WORDS.length; i++) {
-    if (!excluded.has(i)) candidates.push(i);
-  }
-  const pool = candidates.length > 0 ? candidates : Array.from({ length: SOLUTION_WORDS.length }, (_, i) => i);
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function loadState() {
-  const today = getLocalDateStr();
-  let saved = null;
+function loadPrefs() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) saved = JSON.parse(raw);
+    const raw = localStorage.getItem(PREFS_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      return {
+        lang: p.lang === 'en' ? 'en' : 'ka',
+        theme: p.theme === 'light' ? 'light' : 'dark',
+        sound: p.sound !== false,
+      };
+    }
   } catch {
-    saved = null;
+    // Ignore storage issues
   }
-
-  const settings = {
-    lang: saved?.settings?.lang === 'en' ? 'en' : 'ka',
-    theme: saved?.settings?.theme === 'light' ? 'light' : 'dark',
-    contrast: saved?.settings?.contrast === 'high' ? 'high' : 'normal',
-    sound: saved?.settings?.sound !== false,
-    hardMode: Boolean(saved?.settings?.hardMode),
-    showHints: saved?.settings?.showHints !== false,
-    strictDict: Boolean(saved?.settings?.strictDict),
-  };
-
-  const dailyStats = { ...defaultStats(), ...(saved?.dailyStats || {}) };
-  const endlessStats = { ...defaultStats(), ...(saved?.endlessStats || {}) };
-
-  let daily = saved?.daily;
-  if (!daily || daily.date !== today) {
-    daily = {
-      date: today,
-      guesses: [],
-      evaluations: [],
-      status: 'playing', // 'playing' | 'won' | 'lost'
-    };
-  }
-
-  let endless = saved?.endless;
-  if (!endless || typeof endless.wordIdx !== 'number' || !SOLUTION_WORDS[endless.wordIdx]) {
-    endless = {
-      wordIdx: pickRandomEndlessIndex(),
-      recentIndices: [],
-      guesses: [],
-      evaluations: [],
-      status: 'playing',
-      hintUsed: false,
-      hintPos: null,
-    };
-  }
-
-  return {
-    mode: saved?.mode === 'endless' ? 'endless' : 'daily',
-    hasSeenHelp: Boolean(saved?.hasSeenHelp),
-    settings,
-    dailyStats,
-    endlessStats,
-    daily,
-    endless,
-  };
+  return { lang: 'ka', theme: 'dark', sound: true };
 }
 
-let state = loadState();
-let currentGuess = '';
-let isAnimating = false;
+let prefs = loadPrefs();
+let currentUser = getCurrentUser();
+let activeLevelIdx = 0;
+let currentSlots = [];
+let lockedPositions = new Set();
+let trayTiles = [];
+let isLevelLockedAnim = false;
+let selectedAvatar = AVATARS[0];
 let deferredInstallPrompt = null;
-let countdownTimerId = null;
 
-function saveState() {
+function savePrefs() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   } catch {
-    // Ignore storage quota errors
+    // Ignore quota errors
   }
 }
 
 function t(key, ...args) {
-  const dict = TRANSLATIONS[state.settings.lang] || TRANSLATIONS.ka;
+  const dict = TRANSLATIONS[prefs.lang] || TRANSLATIONS.ka;
   const val = dict[key];
   return typeof val === 'function' ? val(...args) : val;
 }
 
-function getActiveRound() {
-  if (state.mode === 'daily') {
-    const today = getLocalDateStr();
-    if (state.daily.date !== today) {
-      state.daily = {
-        date: today,
-        guesses: [],
-        evaluations: [],
-        status: 'playing',
-      };
-      currentGuess = '';
-      saveState();
-    }
-    const { puzzleNumber, entry } = getDailyIndex(state.daily.date);
-    return {
-      round: state.daily,
-      stats: state.dailyStats,
-      targetEntry: entry,
-      puzzleNumber,
-    };
-  }
-  return {
-    round: state.endless,
-    stats: state.endlessStats,
-    targetEntry: SOLUTION_WORDS[state.endless.wordIdx],
-    puzzleNumber: null,
-  };
-}
-
-// Two-pass exact Wordle evaluation
-function evaluateGuess(guess, target) {
-  const result = Array(WORD_LENGTH).fill('absent');
-  const remaining = {};
-
-  for (let i = 0; i < WORD_LENGTH; i++) {
-    if (guess[i] === target[i]) {
-      result[i] = 'correct';
-    } else {
-      remaining[target[i]] = (remaining[target[i]] || 0) + 1;
-    }
-  }
-
-  for (let i = 0; i < WORD_LENGTH; i++) {
-    if (result[i] === 'correct') continue;
-    const ch = guess[i];
-    if (remaining[ch] > 0) {
-      result[i] = 'present';
-      remaining[ch] -= 1;
-    }
-  }
-
-  return result;
-}
-
-function computeKeyStates(round) {
-  const map = {};
-  for (let r = 0; r < round.guesses.length; r++) {
-    const g = round.guesses[r];
-    const ev = round.evaluations[r];
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      const ch = g[c];
-      const st = ev[c];
-      const cur = map[ch] || 'unused';
-      if (STATUS_PRIORITY[st] > STATUS_PRIORITY[cur]) {
-        map[ch] = st;
-      }
-    }
-  }
-  return map;
-}
-
-// DOM Elements
-const boardEl = document.getElementById('board');
-const keyboardEl = document.getElementById('keyboard');
-const toastContainer = document.getElementById('toast-container');
-const modalBackdrop = document.getElementById('modal-backdrop');
-
-function showToast(message, duration = 2100) {
-  const toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.textContent = message;
-  toastContainer.appendChild(toast);
-
+function showToast(msg, duration = 2200) {
+  const container = document.getElementById('toast-container');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  container.appendChild(el);
   setTimeout(() => {
-    toast.classList.add('fade-out');
-    setTimeout(() => toast.remove(), 220);
+    el.classList.add('fade-out');
+    setTimeout(() => el.remove(), 220);
   }, duration);
 }
 
-function buildBoardDOM() {
-  boardEl.innerHTML = '';
-  for (let r = 0; r < MAX_ROWS; r++) {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'board-row';
-    rowEl.dataset.row = String(r);
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      const tileEl = document.createElement('div');
-      tileEl.className = 'tile';
-      tileEl.dataset.row = String(r);
-      tileEl.dataset.col = String(c);
-      rowEl.appendChild(tileEl);
+// Seeded deterministic PRNG so each level's letter tray is consistent
+function seededRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+function shuffleWithRng(arr, rng) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildTrayForLevel(level) {
+  const targetChars = [...level.word];
+  const trayTotal = targetChars.length <= 6 ? 12 : 14;
+  const rng = seededRng(level.id * 7919 + 1337);
+
+  const letters = [...targetChars];
+  const distractorsPool = [...GEORGIAN_LETTERS];
+  while (letters.length < trayTotal) {
+    const ch = distractorsPool[Math.floor(rng() * distractorsPool.length)];
+    letters.push(ch);
+  }
+
+  return shuffleWithRng(letters, rng).map((char, idx) => ({
+    id: idx,
+    char,
+    used: false,
+  }));
+}
+
+function getLevelHints(levelId) {
+  if (!currentUser || !currentUser.levelHints) {
+    return { firstLetter: false, secondPhoto: false };
+  }
+  return currentUser.levelHints[levelId] || { firstLetter: false, secondPhoto: false };
+}
+
+function startLevel(idx, { animatePhoto = false } = {}) {
+  if (!currentUser) {
+    currentUser = loginAsGuest(prefs.lang);
+  }
+  activeLevelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
+  const level = LEVELS[activeLevelIdx];
+  const hints = getLevelHints(level.id);
+
+  isLevelLockedAnim = false;
+  trayTiles = buildTrayForLevel(level);
+  currentSlots = Array(level.word.length).fill(null);
+  lockedPositions = new Set();
+
+  if (hints.firstLetter) {
+    const firstChar = level.word[0];
+    const match = trayTiles.find((tile) => !tile.used && tile.char === firstChar);
+    if (match) {
+      match.used = true;
+      currentSlots[0] = { char: firstChar, trayId: match.id };
+      lockedPositions.add(0);
     }
-    boardEl.appendChild(rowEl);
+  }
+
+  renderPhotos(level, hints, animatePhoto);
+  preloadNextLevelPhoto(activeLevelIdx + 1);
+  renderAll();
+}
+
+function preloadNextLevelPhoto(nextIdx) {
+  if (nextIdx >= 0 && nextIdx < LEVELS.length) {
+    const img = new Image();
+    img.src = LEVELS[nextIdx].photo1;
   }
 }
 
-function buildKeyboardDOM() {
-  keyboardEl.innerHTML = '';
-  for (const row of KEYBOARD_ROWS) {
-    const rowEl = document.createElement('div');
-    rowEl.className = 'kb-row';
-    for (const key of row) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'kb-key';
-      btn.dataset.key = key;
-
-      if (key === 'ENTER') {
-        btn.classList.add('wide', 'enter-key');
-        btn.textContent = '↵';
-        btn.setAttribute('aria-label', 'Enter');
-      } else if (key === 'BACK') {
-        btn.classList.add('wide');
-        btn.textContent = '⌫';
-        btn.setAttribute('aria-label', 'Backspace');
-      } else {
-        const letterSpan = document.createElement('span');
-        letterSpan.textContent = key;
-        btn.appendChild(letterSpan);
-
-        const hintSpan = document.createElement('span');
-        hintSpan.className = 'kb-hint';
-        hintSpan.textContent = LATIN_HINTS[key] || '';
-        btn.appendChild(hintSpan);
-      }
-
-      btn.addEventListener('click', () => handleInput(key));
-      rowEl.appendChild(btn);
-    }
-    keyboardEl.appendChild(rowEl);
+function renderPhotos(level, hints, animateSecond = false) {
+  const img1 = document.getElementById('img-photo-1');
+  const shimmer1 = document.getElementById('shimmer-1');
+  shimmer1.classList.remove('hidden');
+  img1.onload = () => shimmer1.classList.add('hidden');
+  img1.onerror = () => shimmer1.classList.add('hidden');
+  img1.src = level.photo1;
+  if (img1.complete && img1.naturalWidth > 0) {
+    shimmer1.classList.add('hidden');
   }
-}
 
-function renderBoard() {
-  const { round, targetEntry } = getActiveRound();
-  const activeRowIdx = round.guesses.length;
+  const card2 = document.getElementById('photo-card-2');
+  const lockOverlay = document.getElementById('photo-2-lock');
+  const shimmer2 = document.getElementById('shimmer-2');
+  const img2 = document.getElementById('img-photo-2');
+  const tag2 = document.getElementById('tag-photo-2');
+  const zoom2 = document.getElementById('zoom-badge-2');
 
-  for (let r = 0; r < MAX_ROWS; r++) {
-    const rowEl = boardEl.children[r];
-    rowEl.classList.remove('shake');
-
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      const tile = rowEl.children[c];
-      tile.className = 'tile';
-      tile.removeAttribute('data-hint');
-
-      if (r < round.guesses.length) {
-        tile.textContent = round.guesses[r][c];
-        tile.classList.add('filled', round.evaluations[r][c]);
-      } else if (r === activeRowIdx && round.status === 'playing') {
-        const ch = currentGuess[c] || '';
-        tile.textContent = ch;
-        if (ch) {
-          tile.classList.add('filled');
-        } else if (
-          state.mode === 'endless' &&
-          round.hintUsed &&
-          round.hintPos === c
-        ) {
-          tile.classList.add('hint-ghost');
-          tile.setAttribute('data-hint', targetEntry.word[c]);
-        }
-      } else {
-        tile.textContent = '';
-      }
+  card2.classList.remove('unlocked-flip');
+  if (hints.secondPhoto) {
+    card2.classList.remove('locked');
+    lockOverlay.classList.add('hidden');
+    img2.classList.remove('hidden');
+    tag2.classList.remove('hidden');
+    zoom2.classList.remove('hidden');
+    shimmer2.classList.remove('hidden');
+    img2.onload = () => shimmer2.classList.add('hidden');
+    img2.onerror = () => shimmer2.classList.add('hidden');
+    img2.src = level.photo2;
+    if (img2.complete && img2.naturalWidth > 0) {
+      shimmer2.classList.add('hidden');
     }
-  }
-}
-
-function renderKeyboard() {
-  const { round } = getActiveRound();
-  const keyStates = computeKeyStates(round);
-
-  const buttons = keyboardEl.querySelectorAll('.kb-key');
-  for (const btn of buttons) {
-    const key = btn.dataset.key;
-    if (key === 'ENTER' || key === 'BACK') continue;
-    btn.classList.remove('correct', 'present', 'absent');
-    const st = keyStates[key];
-    if (st && st !== 'unused') {
-      btn.classList.add(st);
+    if (animateSecond) {
+      void card2.offsetWidth;
+      card2.classList.add('unlocked-flip');
     }
-  }
-}
-
-function renderModeBar() {
-  const { puzzleNumber } = getDailyIndex(getLocalDateStr());
-  document.getElementById('daily-number-badge').textContent = `#${puzzleNumber}`;
-  document.getElementById('endless-streak-badge').textContent = `🔥 ${state.endlessStats.curStreak}`;
-
-  const tabDaily = document.getElementById('tab-daily');
-  const tabEndless = document.getElementById('tab-endless');
-  tabDaily.classList.toggle('active', state.mode === 'daily');
-  tabDaily.setAttribute('aria-selected', String(state.mode === 'daily'));
-  tabEndless.classList.toggle('active', state.mode === 'endless');
-  tabEndless.setAttribute('aria-selected', String(state.mode === 'endless'));
-
-  const hintBtn = document.getElementById('btn-hint');
-  if (state.mode === 'endless' && state.endless.status === 'playing') {
-    hintBtn.classList.remove('hidden');
-    hintBtn.disabled = Boolean(state.endless.hintUsed);
   } else {
-    hintBtn.classList.add('hidden');
+    card2.classList.add('locked');
+    lockOverlay.classList.remove('hidden');
+    shimmer2.classList.add('hidden');
+    img2.classList.add('hidden');
+    img2.removeAttribute('src');
+    tag2.classList.add('hidden');
+    zoom2.classList.add('hidden');
   }
 }
 
-function applyThemeAndPrefs() {
-  const root = document.documentElement;
-  root.setAttribute('data-theme', state.settings.theme);
-  root.setAttribute('data-contrast', state.settings.contrast);
-  root.setAttribute('lang', state.settings.lang);
+function renderSlots() {
+  const level = LEVELS[activeLevelIdx];
+  const container = document.getElementById('answer-slots');
+  const len = level.word.length;
 
-  const metaTheme = document.getElementById('meta-theme-color');
-  if (metaTheme) {
-    metaTheme.setAttribute('content', state.settings.theme === 'light' ? '#f6f8fa' : '#0d1117');
+  // Responsive slot sizing so 4-10 letters always fit inside 355px mobile width
+  const maxW = Math.min(window.innerWidth - 28, 480);
+  const gap = len >= 9 ? 4 : 6;
+  const computedSize = Math.floor((maxW - gap * (len - 1)) / len);
+  const slotSize = Math.max(30, Math.min(48, computedSize));
+  container.style.setProperty('--slot-size', `${slotSize}px`);
+  container.style.setProperty('--slot-gap', `${gap}px`);
+
+  container.innerHTML = '';
+  container.classList.remove('shake');
+
+  for (let i = 0; i < len; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ans-slot';
+    const slot = currentSlots[i];
+    if (slot) {
+      btn.textContent = slot.char;
+      btn.classList.add('filled');
+      if (lockedPositions.has(i)) {
+        btn.classList.add('locked-hint');
+        btn.disabled = true;
+      }
+    }
+    btn.addEventListener('click', () => removeSlotLetter(i));
+    container.appendChild(btn);
   }
-
-  document.body.classList.toggle('hide-hints', !state.settings.showHints);
-  soundFX.setEnabled(state.settings.sound);
-
-  document.getElementById('toggle-theme').checked = state.settings.theme === 'light';
-  document.getElementById('toggle-contrast').checked = state.settings.contrast === 'high';
-  document.getElementById('toggle-sound').checked = state.settings.sound;
-  document.getElementById('toggle-hard').checked = state.settings.hardMode;
-  document.getElementById('toggle-hints').checked = state.settings.showHints;
-  document.getElementById('toggle-strict').checked = state.settings.strictDict;
 }
 
-function applyTranslations() {
-  document.getElementById('app-title').textContent = t('appTitle');
-  document.getElementById('app-subtitle').textContent = t('appSubtitle');
-  document.getElementById('btn-lang').textContent = state.settings.lang.toUpperCase();
-  document.getElementById('label-daily').textContent = t('dailyTab');
-  document.getElementById('label-endless').textContent = t('endlessTab');
-  document.getElementById('label-hint').textContent = t('hintBtn');
+function renderTray() {
+  const trayEl = document.getElementById('letter-tray');
+  const cols = trayTiles.length <= 12 ? 6 : 7;
+  trayEl.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+  trayEl.innerHTML = '';
 
-  // Help Modal
+  for (const tile of trayTiles) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tray-tile';
+    btn.textContent = tile.char;
+    if (tile.used) {
+      btn.classList.add('used');
+      btn.disabled = true;
+    }
+    btn.addEventListener('click', () => pickTrayTile(tile.id));
+    trayEl.appendChild(btn);
+  }
+}
+
+function renderHud() {
+  const level = LEVELS[activeLevelIdx];
+  const tier = DIFFICULTY_TIERS[level.tier];
+  const hints = getLevelHints(level.id);
+
+  document.getElementById('hud-avatar').textContent = currentUser?.avatar || '🎭';
+  document.getElementById('hud-username').textContent = currentUser?.displayName || 'სტუმარი';
+  document.getElementById('hud-points').textContent = String(currentUser?.points ?? 0);
+  document.getElementById('hud-level').textContent = t('levelProgress', level.id, LEVELS.length);
+
+  const tierEl = document.getElementById('hud-tier');
+  tierEl.textContent = prefs.lang === 'en' ? tier.en : tier.ka;
+  tierEl.style.color = tier.color;
+  tierEl.style.background = `${tier.color}26`;
+
+  document.getElementById('hud-streak').textContent = `🔥 ${currentUser?.streak ?? 0}`;
+
+  // Hint buttons
+  const btnLetter = document.getElementById('btn-hint-letter');
+  const costLetter = document.getElementById('badge-cost-letter');
+  btnLetter.classList.toggle('used', Boolean(hints.firstLetter));
+  btnLetter.disabled = Boolean(hints.firstLetter);
+  costLetter.textContent = hints.firstLetter ? t('hintUsedBadge') : `${HINT_PRICES.firstLetter} ⭐`;
+
+  const btnPhoto = document.getElementById('btn-hint-photo');
+  const costPhoto = document.getElementById('badge-cost-photo');
+  btnPhoto.classList.toggle('used', Boolean(hints.secondPhoto));
+  btnPhoto.disabled = Boolean(hints.secondPhoto);
+  costPhoto.textContent = hints.secondPhoto ? t('hintUsedBadge') : `${HINT_PRICES.secondPhoto} ⭐`;
+}
+
+function applyPrefsAndTranslations() {
+  document.documentElement.setAttribute('data-theme', prefs.theme);
+  document.documentElement.setAttribute('lang', prefs.lang);
+  document.getElementById('meta-theme-color').setAttribute(
+    'content',
+    prefs.theme === 'light' ? '#f1f5f9' : '#0b101b'
+  );
+  soundFX.setEnabled(prefs.sound);
+
+  document.getElementById('toggle-theme').checked = prefs.theme === 'light';
+  document.getElementById('toggle-sound').checked = prefs.sound;
+  document.getElementById('btn-lang').textContent = prefs.lang.toUpperCase();
+
+  document.getElementById('tag-photo-1').textContent = t('photo1Label');
+  document.getElementById('tag-photo-2').textContent = t('photo2Label');
+  document.getElementById('lbl-locked-title').textContent = t('lockedPhotoTitle');
+  document.getElementById('lbl-locked-cta').textContent = t('lockedPhotoCta', HINT_PRICES.secondPhoto);
+  document.getElementById('lbl-hint-letter').textContent = t('hintFirstLetter');
+  document.getElementById('lbl-hint-photo').textContent = t('hintSecondPhoto');
+  document.getElementById('lbl-clear').textContent = t('btnClear');
+  document.getElementById('lbl-shuffle').textContent = t('btnShuffle');
+  document.getElementById('lbl-skip').textContent = t('btnSkipLevel');
+
+  // Auth modal strings
+  document.getElementById('auth-title').textContent = t('authTitle');
+  document.getElementById('auth-subtitle').textContent = t('authSubtitle');
+  document.getElementById('tab-auth-login').textContent = t('tabLogin');
+  document.getElementById('tab-auth-register').textContent = t('tabRegister');
+  document.getElementById('lbl-login-user').textContent = t('lblUsername');
+  document.getElementById('lbl-login-pass').textContent = t('lblPassword');
+  document.getElementById('btn-login-submit').textContent = t('btnLoginSubmit');
+  document.getElementById('lbl-reg-user').textContent = t('lblUsername');
+  document.getElementById('reg-username').placeholder = t('phUsername');
+  document.getElementById('lbl-reg-display').textContent = t('lblDisplayName');
+  document.getElementById('reg-display').placeholder = t('phDisplayName');
+  document.getElementById('lbl-reg-pass').textContent = t('lblPassword');
+  document.getElementById('lbl-reg-avatar').textContent = t('lblAvatar');
+  document.getElementById('btn-register-submit').textContent = t('btnRegisterSubmit');
+  document.getElementById('btn-guest-play').textContent = t('btnGuestPlay');
+  document.getElementById('btn-logout').textContent = t('accountLogout');
+  document.getElementById('lbl-acc-bal').textContent = t('statBalance');
+  document.getElementById('lbl-acc-solved').textContent = t('statSolved');
+  document.getElementById('lbl-acc-streak').textContent = t('statBestStreak');
+
+  // Records, Levels, Help, Settings, Install
+  document.getElementById('records-title').textContent = t('recordsTitle');
+  document.getElementById('lbl-rec-earned').textContent = t('statTotalEarned');
+  document.getElementById('lbl-rec-solved').textContent = t('statSolved');
+  document.getElementById('lbl-rec-streak').textContent = t('statBestStreak');
+  document.getElementById('lbl-rec-nohint').textContent = t('statNoHint');
+  document.getElementById('leaderboard-heading').textContent = t('leaderboardHeading');
+
+  document.getElementById('levels-title').textContent = t('levelsTitle');
+  document.getElementById('levels-subtitle').textContent = t('levelsSubtitle');
+
   document.getElementById('help-title').textContent = t('helpTitle');
   document.getElementById('help-intro').textContent = t('helpIntro');
-  document.getElementById('help-rule1').textContent = t('helpRule1');
-  document.getElementById('help-green-desc').textContent = t('helpGreenDesc');
-  document.getElementById('help-yellow-desc').textContent = t('helpYellowDesc');
-  document.getElementById('help-gray-desc').textContent = t('helpGrayDesc');
-  document.getElementById('help-modes-title').textContent = t('helpModesTitle');
-  document.getElementById('help-modes-desc').textContent = t('helpModesDesc');
+  document.getElementById('help-item-1').textContent = t('helpItem1');
+  document.getElementById('help-item-2').textContent = t('helpItem2');
+  document.getElementById('help-item-3').textContent = t('helpItem3');
 
-  // Stats Modal
-  document.getElementById('stats-title').textContent = t('statsTitle');
-  document.getElementById('reveal-label').textContent = t('targetWordLabel');
-  document.getElementById('reveal-meaning-label').textContent = t('meaningLabel');
-  document.getElementById('lbl-played').textContent = t('played');
-  document.getElementById('lbl-winpct').textContent = t('winPct');
-  document.getElementById('lbl-curstreak').textContent = t('curStreak');
-  document.getElementById('lbl-maxstreak').textContent = t('maxStreak');
-  document.getElementById('dist-title').textContent = t('distTitle');
-  document.getElementById('lbl-next-word').textContent = t('nextWordIn');
-  document.getElementById('btn-new-endless').textContent = t('newEndlessBtn');
-  document.getElementById('lbl-share').textContent = t('shareBtn');
-
-  // Settings Modal
   document.getElementById('settings-title').textContent = t('settingsTitle');
   document.getElementById('set-lang-lbl').textContent = t('langLabel');
   document.getElementById('set-lang-desc').textContent = t('langDesc');
   document.getElementById('set-theme-lbl').textContent = t('themeLabel');
   document.getElementById('set-theme-desc').textContent = t('themeDesc');
-  document.getElementById('set-contrast-lbl').textContent = t('contrastLabel');
-  document.getElementById('set-contrast-desc').textContent = t('contrastDesc');
   document.getElementById('set-sound-lbl').textContent = t('soundLabel');
   document.getElementById('set-sound-desc').textContent = t('soundDesc');
-  document.getElementById('set-hard-lbl').textContent = t('hardModeLabel');
-  document.getElementById('set-hard-desc').textContent = t('hardModeDesc');
-  document.getElementById('set-hints-lbl').textContent = t('hintsLabel');
-  document.getElementById('set-hints-desc').textContent = t('hintsDesc');
-  document.getElementById('set-strict-lbl').textContent = t('strictDictLabel');
-  document.getElementById('set-strict-desc').textContent = t('strictDictDesc');
 
-  // Install Modal
   document.getElementById('install-title').textContent = t('installTitle');
   document.getElementById('install-subtitle').textContent = t('installSubtitle');
   document.getElementById('lbl-install-native').textContent = t('installNativeBtn');
@@ -463,363 +358,460 @@ function applyTranslations() {
   document.getElementById('install-android-1').textContent = t('installAndroidStep1');
   document.getElementById('install-android-2').textContent = t('installAndroidStep2');
   document.getElementById('install-standalone-msg').textContent = t('installAlreadyStandalone');
+
+  document.getElementById('lbl-victory-meaning').textContent = t('victoryMeaningLabel');
+  document.getElementById('lbl-share-win').textContent = t('btnShareWin');
+  document.getElementById('btn-next-level').textContent = t('btnNextLevel');
 }
 
 function renderAll() {
-  applyThemeAndPrefs();
-  applyTranslations();
-  renderModeBar();
-  renderBoard();
-  renderKeyboard();
+  applyPrefsAndTranslations();
+  renderHud();
+  renderSlots();
+  renderTray();
 }
 
-function shakeCurrentRow() {
-  const { round } = getActiveRound();
-  const rowEl = boardEl.children[round.guesses.length];
-  if (!rowEl) return;
-  rowEl.classList.remove('shake');
-  void rowEl.offsetWidth;
-  rowEl.classList.add('shake');
-}
+function pickTrayTile(trayId) {
+  if (isLevelLockedAnim) return;
+  const tile = trayTiles.find((item) => item.id === trayId);
+  if (!tile || tile.used) return;
 
-function validateGuess(guess, round) {
-  if (guess.length < WORD_LENGTH) {
-    return t('toastNotEnough');
-  }
-  if (!GEORGIAN_ALPHABET_REGEX.test(guess)) {
-    return t('toastNotGeorgian');
-  }
-  const hasVowel = [...guess].some((ch) => GEORGIAN_VOWELS.has(ch));
-  const hasQuadRepeat = /(.)\1\1\1/.test(guess);
-  if (!hasVowel || hasQuadRepeat) {
-    return t('toastNoVowel');
-  }
-  if (state.settings.strictDict && !VALID_WORD_SET.has(guess)) {
-    return t('toastNotInDict');
-  }
-  if (state.settings.hardMode && round.guesses.length > 0) {
-    const prevIdx = round.guesses.length - 1;
-    const prevGuess = round.guesses[prevIdx];
-    const prevEval = round.evaluations[prevIdx];
+  const emptyIdx = currentSlots.findIndex((s) => s === null);
+  if (emptyIdx === -1) return;
 
-    for (let i = 0; i < WORD_LENGTH; i++) {
-      if (prevEval[i] === 'correct' && guess[i] !== prevGuess[i]) {
-        return t('toastHardGreen', i + 1, prevGuess[i]);
-      }
-    }
-
-    // Also check all previously revealed present/correct letters
-    const requiredPresent = new Set();
-    for (let r = 0; r < round.guesses.length; r++) {
-      for (let c = 0; c < WORD_LENGTH; c++) {
-        if (round.evaluations[r][c] === 'present') {
-          requiredPresent.add(round.guesses[r][c]);
-        }
-      }
-    }
-    for (const ch of requiredPresent) {
-      if (!guess.includes(ch)) {
-        return t('toastHardYellow', ch);
-      }
-    }
-  }
-  return null;
-}
-
-function handleInput(key) {
-  if (isAnimating) return;
-  if (!modalBackdrop.classList.contains('hidden')) return;
-
-  const { round, stats, targetEntry } = getActiveRound();
-  if (round.status !== 'playing') return;
-
-  if (key === 'BACK') {
-    if (currentGuess.length > 0) {
-      currentGuess = currentGuess.slice(0, -1);
-      soundFX.playDelete();
-      renderBoard();
-    }
-    return;
-  }
-
-  if (key === 'ENTER') {
-    const errorMsg = validateGuess(currentGuess, round);
-    if (errorMsg) {
-      soundFX.playError();
-      shakeCurrentRow();
-      showToast(errorMsg);
-      return;
-    }
-    submitGuess(currentGuess, round, stats, targetEntry);
-    return;
-  }
-
-  if (/^[ა-ჰ]$/.test(key) && currentGuess.length < WORD_LENGTH) {
-    currentGuess += key;
-    soundFX.playKey();
-    renderBoard();
-  }
-}
-
-function submitGuess(guess, round, stats, targetEntry) {
-  isAnimating = true;
-  const rowIdx = round.guesses.length;
-  const evaluation = evaluateGuess(guess, targetEntry.word);
-  round.guesses.push(guess);
-  round.evaluations.push(evaluation);
-  currentGuess = '';
-
-  const rowEl = boardEl.children[rowIdx];
-  const stepDelay = 190;
-
-  for (let c = 0; c < WORD_LENGTH; c++) {
-    const tile = rowEl.children[c];
-    setTimeout(() => {
-      tile.classList.add('flip');
-      setTimeout(() => {
-        tile.classList.remove('hint-ghost');
-        tile.removeAttribute('data-hint');
-        tile.classList.add(evaluation[c]);
-        soundFX.playFlip(evaluation[c]);
-      }, 240);
-    }, c * stepDelay);
-  }
-
-  const totalRevealMs = WORD_LENGTH * stepDelay + 340;
-  setTimeout(() => {
-    const isWin = evaluation.every((s) => s === 'correct');
-    const isLoss = !isWin && round.guesses.length >= MAX_ROWS;
-
-    if (isWin) {
-      round.status = 'won';
-      recordOutcome(stats, true, round.guesses.length, round.date);
-      soundFX.playWin();
-      bounceRow(rowEl);
-      launchConfetti();
-      const praise = t('toastWin');
-      showToast(praise[round.guesses.length - 1] || praise[0], 2400);
-    } else if (isLoss) {
-      round.status = 'lost';
-      recordOutcome(stats, false, MAX_ROWS, round.date);
-      soundFX.playLose();
-      showToast(t('toastLose', targetEntry.word), 2800);
-    }
-
-    saveState();
-    renderModeBar();
-    renderKeyboard();
-    isAnimating = false;
-
-    if (isWin || isLoss) {
-      setTimeout(() => openModal('stats'), isWin ? 1400 : 1000);
-    }
-  }, totalRevealMs);
-}
-
-function recordOutcome(stats, won, attempts, roundDate) {
-  stats.played += 1;
-  if (won) {
-    stats.won += 1;
-    stats.dist[attempts - 1] = (stats.dist[attempts - 1] || 0) + 1;
-
-    if (state.mode === 'daily') {
-      const yesterday = getYesterdayStr(roundDate);
-      if (stats.lastWinDate === yesterday) {
-        stats.curStreak += 1;
-      } else if (stats.lastWinDate !== roundDate) {
-        stats.curStreak = 1;
-      }
-      stats.lastWinDate = roundDate;
-    } else {
-      stats.curStreak += 1;
-    }
-    stats.maxStreak = Math.max(stats.maxStreak, stats.curStreak);
-  } else {
-    stats.curStreak = 0;
-  }
-}
-
-function bounceRow(rowEl) {
-  for (let c = 0; c < WORD_LENGTH; c++) {
-    setTimeout(() => {
-      rowEl.children[c].classList.add('bounce');
-    }, c * 75);
-  }
-}
-
-function useEndlessHint() {
-  if (state.mode !== 'endless' || isAnimating) return;
-  const round = state.endless;
-  if (round.status !== 'playing') return;
-  if (round.hintUsed) {
-    showToast(t('toastHintUsed'));
-    return;
-  }
-
-  const target = SOLUTION_WORDS[round.wordIdx].word;
-  const solvedPositions = new Set();
-  for (let r = 0; r < round.evaluations.length; r++) {
-    for (let c = 0; c < WORD_LENGTH; c++) {
-      if (round.evaluations[r][c] === 'correct') {
-        solvedPositions.add(c);
-      }
-    }
-  }
-
-  const unsolved = [];
-  for (let c = 0; c < WORD_LENGTH; c++) {
-    if (!solvedPositions.has(c)) unsolved.push(c);
-  }
-  const pool = unsolved.length > 0 ? unsolved : [0, 1, 2, 3, 4];
-  const chosenPos = pool[Math.floor(Math.random() * pool.length)];
-
-  round.hintUsed = true;
-  round.hintPos = chosenPos;
-  saveState();
+  tile.used = true;
+  currentSlots[emptyIdx] = { char: tile.char, trayId: tile.id };
   soundFX.playKey();
-  renderModeBar();
-  renderBoard();
-  showToast(t('toastHintReveal', chosenPos + 1, target[chosenPos]), 2800);
+  renderSlots();
+  renderTray();
+
+  if (currentSlots.every((s) => s !== null)) {
+    checkAnswer();
+  }
 }
 
-function startNewEndlessRound() {
-  const prevIdx = state.endless.wordIdx;
-  const recent = [...(state.endless.recentIndices || []), prevIdx].slice(-25);
-  state.endless = {
-    wordIdx: pickRandomEndlessIndex(recent),
-    recentIndices: recent,
-    guesses: [],
-    evaluations: [],
-    status: 'playing',
-    hintUsed: false,
-    hintPos: null,
-  };
-  currentGuess = '';
-  saveState();
-  closeModals();
-  renderAll();
+function removeSlotLetter(slotIdx) {
+  if (isLevelLockedAnim) return;
+  if (lockedPositions.has(slotIdx)) return;
+  const slot = currentSlots[slotIdx];
+  if (!slot) return;
+
+  const tile = trayTiles.find((item) => item.id === slot.trayId);
+  if (tile) tile.used = false;
+  currentSlots[slotIdx] = null;
+  soundFX.playDelete();
+  renderSlots();
+  renderTray();
 }
 
-function updateStatsModal() {
-  const { round, stats, targetEntry } = getActiveRound();
+function clearUnlockedSlots() {
+  if (isLevelLockedAnim) return;
+  let removed = false;
+  for (let i = 0; i < currentSlots.length; i++) {
+    if (currentSlots[i] && !lockedPositions.has(i)) {
+      const tile = trayTiles.find((item) => item.id === currentSlots[i].trayId);
+      if (tile) tile.used = false;
+      currentSlots[i] = null;
+      removed = true;
+    }
+  }
+  if (removed) {
+    soundFX.playDelete();
+    renderSlots();
+    renderTray();
+  }
+}
 
-  const revealBox = document.getElementById('word-reveal-box');
-  if (round.status !== 'playing') {
-    revealBox.classList.remove('hidden');
-    document.getElementById('reveal-word').textContent = targetEntry.word;
-    document.getElementById('reveal-meaning-text').textContent = targetEntry.en;
-  } else {
-    revealBox.classList.add('hidden');
+function shuffleUnusedTray() {
+  if (isLevelLockedAnim) return;
+  const used = trayTiles.filter((tItem) => tItem.used);
+  const unused = trayTiles.filter((tItem) => !tItem.used);
+  for (let i = unused.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [unused[i], unused[j]] = [unused[j], unused[i]];
+  }
+  // Re-mix positions while keeping used/unused mapping intact
+  const unusedChars = unused.map((u) => ({ ...u }));
+  let uPtr = 0;
+  trayTiles = trayTiles.map((item) => (item.used ? item : unusedChars[uPtr++]));
+  soundFX.playKey();
+  renderTray();
+}
+
+function checkAnswer() {
+  const level = LEVELS[activeLevelIdx];
+  const guess = currentSlots.map((s) => s?.char || '').join('');
+  if (guess === level.word) {
+    handleLevelWin(level);
+    return;
   }
 
-  const winPct = stats.played > 0 ? Math.round((stats.won / stats.played) * 100) : 0;
-  document.getElementById('stat-played').textContent = String(stats.played);
-  document.getElementById('stat-winpct').textContent = String(winPct);
-  document.getElementById('stat-curstreak').textContent = String(stats.curStreak);
-  document.getElementById('stat-maxstreak').textContent = String(stats.maxStreak);
-
-  const chartEl = document.getElementById('dist-chart');
-  chartEl.innerHTML = '';
-  const maxVal = Math.max(1, ...stats.dist);
-  const winningTry = round.status === 'won' ? round.guesses.length : -1;
-
-  for (let i = 0; i < MAX_ROWS; i++) {
-    const count = stats.dist[i] || 0;
-    const pct = Math.max(8, Math.round((count / maxVal) * 100));
-
-    const row = document.createElement('div');
-    row.className = 'dist-row';
-
-    const lbl = document.createElement('span');
-    lbl.className = 'dist-label';
-    lbl.textContent = String(i + 1);
-
-    const wrap = document.createElement('div');
-    wrap.className = 'dist-bar-wrap';
-
-    const bar = document.createElement('div');
-    bar.className = 'dist-bar';
-    if (i + 1 === winningTry) bar.classList.add('highlight');
-    bar.style.width = `${pct}%`;
-    bar.textContent = String(count);
-
-    wrap.appendChild(bar);
-    row.appendChild(lbl);
-    row.appendChild(wrap);
-    chartEl.appendChild(row);
+  // Wrong answer feedback
+  soundFX.playError();
+  const slotsEl = document.getElementById('answer-slots');
+  slotsEl.classList.remove('shake');
+  void slotsEl.offsetWidth;
+  slotsEl.classList.add('shake');
+  for (const child of slotsEl.children) {
+    if (!child.classList.contains('locked-hint')) {
+      child.classList.add('wrong-flash');
+    }
   }
+  showToast(t('wrongWordToast'), 1500);
+}
 
-  const footer = document.getElementById('stats-footer');
-  const countdownBox = document.getElementById('daily-countdown-box');
-  const newEndlessBtn = document.getElementById('btn-new-endless');
+function handleLevelWin(level) {
+  isLevelLockedAnim = true;
+  const tier = DIFFICULTY_TIERS[level.tier];
+  const hints = getLevelHints(level.id);
+  const alreadySolved = (currentUser.solvedIds || []).includes(level.id);
+  const usedAnyHint = Boolean(hints.firstLetter || hints.secondPhoto);
 
-  if (round.status !== 'playing') {
-    footer.classList.remove('hidden');
-    if (state.mode === 'daily') {
-      countdownBox.classList.remove('hidden');
-      newEndlessBtn.classList.add('hidden');
-      startDailyCountdown();
+  let breakdown = [];
+  let totalAdded = 0;
+
+  if (!alreadySolved) {
+    const baseReward = tier.baseReward;
+    const noHintBonus = usedAnyHint ? 0 : 10;
+    const streakBonus = Math.min(30, (currentUser.streak || 0) * 5);
+    const nextSolvedCount = (currentUser.solvedIds?.length || 0) + 1;
+    const milestoneBonus = nextSolvedCount % 5 === 0 ? 50 : 0;
+
+    totalAdded = baseReward + noHintBonus + streakBonus + milestoneBonus;
+    breakdown.push({ label: t('rewardBase'), value: `+${baseReward} ⭐` });
+    if (noHintBonus > 0) breakdown.push({ label: t('rewardNoHint'), value: `+${noHintBonus} ⭐` });
+    if (streakBonus > 0) breakdown.push({ label: t('rewardStreak'), value: `+${streakBonus} ⭐` });
+    if (milestoneBonus > 0) breakdown.push({ label: t('rewardMilestone'), value: `+${milestoneBonus} ⭐` });
+    breakdown.push({ label: t('rewardTotal'), value: `+${totalAdded} ⭐`, isTotal: true });
+
+    currentUser = saveCurrentUser((u) => {
+      u.points = (u.points || 0) + totalAdded;
+      u.totalEarned = (u.totalEarned || 0) + totalAdded;
+      u.solvedIds = Array.from(new Set([...(u.solvedIds || []), level.id]));
+      u.streak = (u.streak || 0) + 1;
+      u.bestStreak = Math.max(u.bestStreak || 0, u.streak);
+      if (!usedAnyHint) u.noHintWins = (u.noHintWins || 0) + 1;
+      if (activeLevelIdx >= (u.currentLevelIdx || 0) && activeLevelIdx + 1 < LEVELS.length) {
+        u.currentLevelIdx = activeLevelIdx + 1;
+      }
+      return u;
+    });
+
+    if (milestoneBonus > 0) {
+      soundFX.playMilestone();
     } else {
-      countdownBox.classList.add('hidden');
-      newEndlessBtn.classList.remove('hidden');
+      soundFX.playWin();
     }
   } else {
-    footer.classList.add('hidden');
+    breakdown.push({ label: t('rewardAlreadySolved'), value: '0 ⭐', isTotal: true });
+    soundFX.playWin();
   }
+
+  const slotsEl = document.getElementById('answer-slots');
+  Array.from(slotsEl.children).forEach((el, idx) => {
+    setTimeout(() => el.classList.add('win-bounce'), idx * 55);
+  });
+
+  launchConfetti();
+  renderHud();
+
+  setTimeout(() => {
+    showVictoryModal(level, alreadySolved, breakdown);
+  }, 650);
 }
 
-function startDailyCountdown() {
-  if (countdownTimerId) clearInterval(countdownTimerId);
-  const update = () => {
-    const now = new Date();
-    const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-    const diff = Math.max(0, Math.floor((tomorrow - now) / 1000));
-    const h = String(Math.floor(diff / 3600)).padStart(2, '0');
-    const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
-    const s = String(diff % 60).padStart(2, '0');
-    document.getElementById('daily-countdown').textContent = `${h}:${m}:${s}`;
-  };
-  update();
-  countdownTimerId = setInterval(update, 1000);
+function showVictoryModal(level, alreadySolved, breakdown) {
+  const isFinalLevel = activeLevelIdx === LEVELS.length - 1;
+  document.getElementById('victory-title').textContent = isFinalLevel
+    ? t('allLevelsDoneTitle')
+    : alreadySolved
+      ? t('victoryReplayTitle')
+      : t('victoryTitle');
+
+  document.getElementById('victory-word').textContent = level.word;
+  document.getElementById('victory-en').textContent = level.en;
+
+  const listEl = document.getElementById('reward-breakdown');
+  listEl.innerHTML = '';
+  for (const row of breakdown) {
+    const div = document.createElement('div');
+    div.className = `reward-row${row.isTotal ? ' total' : ''}`;
+    const l = document.createElement('span');
+    l.textContent = row.label;
+    const v = document.createElement('strong');
+    v.textContent = row.value;
+    div.appendChild(l);
+    div.appendChild(v);
+    listEl.appendChild(div);
+  }
+
+  const nextBtn = document.getElementById('btn-next-level');
+  nextBtn.classList.toggle('hidden', isFinalLevel);
+  openModal('victory');
 }
 
-async function shareResult() {
-  const { round, puzzleNumber } = getActiveRound();
-  if (round.status === 'playing') return;
+function buyFirstLetterHint() {
+  if (isLevelLockedAnim) return;
+  const level = LEVELS[activeLevelIdx];
+  const hints = getLevelHints(level.id);
+  if (hints.firstLetter) {
+    showToast(t('hintAlreadyUsed'));
+    return;
+  }
+  const price = HINT_PRICES.firstLetter;
+  if ((currentUser?.points || 0) < price) {
+    soundFX.playError();
+    showToast(t('notEnoughPoints', price));
+    return;
+  }
 
-  const tries = round.status === 'won' ? String(round.guesses.length) : 'X';
-  const header =
-    state.mode === 'daily'
-      ? t('shareHeaderDaily', puzzleNumber, tries)
-      : t('shareHeaderEndless', tries);
+  currentUser = saveCurrentUser((u) => {
+    u.points -= price;
+    u.hintsUsed = (u.hintsUsed || 0) + 1;
+    u.levelHints = u.levelHints || {};
+    u.levelHints[level.id] = { ...(u.levelHints[level.id] || {}), firstLetter: true };
+    return u;
+  });
 
-  const isHighContrast = state.settings.contrast === 'high';
-  const emojiMap = {
-    correct: isHighContrast ? '🟧' : '🟩',
-    present: isHighContrast ? '🟦' : '🟨',
-    absent: '⬛',
-  };
+  // Free slot 0 if it holds a user-placed tile
+  if (currentSlots[0]) {
+    const prevTile = trayTiles.find((item) => item.id === currentSlots[0].trayId);
+    if (prevTile) prevTile.used = false;
+    currentSlots[0] = null;
+  }
 
-  const grid = round.evaluations
-    .map((row) => row.map((st) => emojiMap[st]).join(''))
-    .join('\n');
-
-  const text = `${header}\n\n${grid}`;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({ text });
-      return;
-    } catch {
-      // User cancelled or unsupported; fallback to clipboard
+  const firstChar = level.word[0];
+  let match = trayTiles.find((item) => !item.used && item.char === firstChar);
+  if (!match) {
+    // If all matching tiles were placed in wrong later slots, reclaim one
+    const laterIdx = currentSlots.findIndex((s, i) => i > 0 && s && s.char === firstChar);
+    if (laterIdx !== -1) {
+      match = trayTiles.find((item) => item.id === currentSlots[laterIdx].trayId);
+      currentSlots[laterIdx] = null;
+      if (match) match.used = false;
     }
   }
+  if (match) {
+    match.used = true;
+    currentSlots[0] = { char: firstChar, trayId: match.id };
+    lockedPositions.add(0);
+  }
 
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast(t('toastCopied'));
-  } catch {
-    showToast(t('toastCopied'));
+  soundFX.playHintBuy();
+  showToast(t('boughtFirstLetter', firstChar));
+  renderAll();
+
+  if (currentSlots.every((s) => s !== null)) {
+    checkAnswer();
+  }
+}
+
+function buySecondPhotoHint() {
+  if (isLevelLockedAnim) return;
+  const level = LEVELS[activeLevelIdx];
+  const hints = getLevelHints(level.id);
+  if (hints.secondPhoto) {
+    openZoomModal(level.photo2, t('photo2Label'));
+    return;
+  }
+  const price = HINT_PRICES.secondPhoto;
+  if ((currentUser?.points || 0) < price) {
+    soundFX.playError();
+    showToast(t('notEnoughPoints', price));
+    return;
+  }
+
+  currentUser = saveCurrentUser((u) => {
+    u.points -= price;
+    u.hintsUsed = (u.hintsUsed || 0) + 1;
+    u.levelHints = u.levelHints || {};
+    u.levelHints[level.id] = { ...(u.levelHints[level.id] || {}), secondPhoto: true };
+    return u;
+  });
+
+  soundFX.playHintBuy();
+  showToast(t('boughtSecondPhoto'));
+  renderPhotos(level, getLevelHints(level.id), true);
+  renderHud();
+}
+
+// Modals
+const backdropEl = document.getElementById('modal-backdrop');
+
+function openModal(name) {
+  const names = ['auth', 'victory', 'records', 'levels', 'zoom', 'help', 'settings', 'install'];
+  for (const m of names) {
+    document.getElementById(`modal-${m}`).classList.toggle('hidden', m !== name);
+  }
+  if (name === 'auth') renderAuthModal();
+  if (name === 'records') renderRecordsModal();
+  if (name === 'levels') renderLevelsModal();
+  if (name === 'install') updateInstallModal();
+  backdropEl.classList.remove('hidden');
+}
+
+function closeModals() {
+  backdropEl.classList.add('hidden');
+}
+
+function openZoomModal(src, title) {
+  if (!src) return;
+  document.getElementById('zoom-title').textContent = title;
+  document.getElementById('zoom-img').src = src;
+  openModal('zoom');
+}
+
+function renderAuthModal() {
+  const errEl = document.getElementById('auth-error');
+  errEl.classList.add('hidden');
+
+  const profileView = document.getElementById('auth-profile-view');
+  const formsView = document.getElementById('auth-forms-view');
+
+  if (currentUser && !currentUser.isGuest) {
+    profileView.classList.remove('hidden');
+    formsView.classList.add('hidden');
+    document.getElementById('acc-avatar').textContent = currentUser.avatar;
+    document.getElementById('acc-display').textContent = currentUser.displayName;
+    document.getElementById('acc-username').textContent = `@${currentUser.username}`;
+    document.getElementById('acc-points').textContent = String(currentUser.points || 0);
+    document.getElementById('acc-solved').textContent = String((currentUser.solvedIds || []).length);
+    document.getElementById('acc-streak').textContent = String(currentUser.bestStreak || 0);
+  } else {
+    profileView.classList.add('hidden');
+    formsView.classList.remove('hidden');
+    renderAvatarPicker();
+  }
+}
+
+function renderAvatarPicker() {
+  const el = document.getElementById('avatar-picker');
+  el.innerHTML = '';
+  for (const av of AVATARS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `avatar-opt${av === selectedAvatar ? ' selected' : ''}`;
+    btn.textContent = av;
+    btn.addEventListener('click', () => {
+      selectedAvatar = av;
+      renderAvatarPicker();
+    });
+    el.appendChild(btn);
+  }
+}
+
+function renderRecordsModal() {
+  document.getElementById('rec-total-earned').textContent = String(currentUser?.totalEarned || 0);
+  document.getElementById('rec-solved').textContent = `${(currentUser?.solvedIds || []).length}/${LEVELS.length}`;
+  document.getElementById('rec-streak').textContent = String(currentUser?.bestStreak || 0);
+  document.getElementById('rec-nohint').textContent = String(currentUser?.noHintWins || 0);
+
+  const listEl = document.getElementById('leaderboard-list');
+  listEl.innerHTML = '';
+  const rows = getLeaderboard();
+
+  rows.forEach((p, idx) => {
+    const row = document.createElement('div');
+    row.className = `lb-row${p.isCurrent ? ' me' : ''}`;
+
+    const left = document.createElement('div');
+    left.className = 'lb-left';
+
+    const rank = document.createElement('span');
+    rank.className = 'lb-rank';
+    rank.textContent = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : String(idx + 1);
+
+    const av = document.createElement('span');
+    av.textContent = p.avatar;
+
+    const name = document.createElement('span');
+    name.className = 'lb-name';
+    name.textContent = p.displayName;
+
+    left.appendChild(rank);
+    left.appendChild(av);
+    left.appendChild(name);
+
+    if (p.isCurrent) {
+      const badge = document.createElement('span');
+      badge.className = 'lb-you';
+      badge.textContent = t('youBadge');
+      left.appendChild(badge);
+    }
+
+    const right = document.createElement('div');
+    right.className = 'lb-right';
+
+    const lvl = document.createElement('span');
+    lvl.className = 'lb-lvl';
+    lvl.textContent = `${p.solvedCount}/${LEVELS.length}`;
+
+    const pts = document.createElement('span');
+    pts.textContent = `${p.totalEarned} ⭐`;
+
+    right.appendChild(lvl);
+    right.appendChild(pts);
+
+    row.appendChild(left);
+    row.appendChild(right);
+    listEl.appendChild(row);
+  });
+}
+
+function renderLevelsModal() {
+  const mapEl = document.getElementById('levels-map');
+  mapEl.innerHTML = '';
+  const solvedSet = new Set(currentUser?.solvedIds || []);
+  const frontierIdx = currentUser?.currentLevelIdx || 0;
+
+  for (const tierKey of ['beginner', 'intermediate', 'hard', 'master']) {
+    const tier = DIFFICULTY_TIERS[tierKey];
+    const tierLevels = LEVELS.filter((l) => l.tier === tierKey);
+
+    const sec = document.createElement('div');
+    const hdr = document.createElement('div');
+    hdr.className = 'tier-section-title';
+    hdr.style.color = tier.color;
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = `${prefs.lang === 'en' ? tier.en : tier.ka} (+${tier.baseReward} ⭐)`;
+    const countSpan = document.createElement('span');
+    const solvedInTier = tierLevels.filter((l) => solvedSet.has(l.id)).length;
+    countSpan.textContent = `${solvedInTier}/${tierLevels.length}`;
+    hdr.appendChild(titleSpan);
+    hdr.appendChild(countSpan);
+    sec.appendChild(hdr);
+
+    const grid = document.createElement('div');
+    grid.className = 'tier-grid';
+
+    for (const lvl of tierLevels) {
+      const idx = lvl.id - 1;
+      const isSolved = solvedSet.has(lvl.id);
+      const isUnlocked = isSolved || idx <= frontierIdx;
+      const isCurrent = idx === activeLevelIdx;
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lvl-node';
+      if (isCurrent) btn.classList.add('current');
+      else if (isSolved) btn.classList.add('solved');
+      else if (!isUnlocked) btn.classList.add('locked');
+
+      btn.textContent = isUnlocked ? (isSolved ? `${lvl.id}✓` : String(lvl.id)) : `🔒${lvl.id}`;
+      btn.addEventListener('click', () => {
+        if (!isUnlocked) {
+          soundFX.playError();
+          showToast(t('levelLockedToast'));
+          return;
+        }
+        closeModals();
+        startLevel(idx);
+      });
+      grid.appendChild(btn);
+    }
+
+    sec.appendChild(grid);
+    mapEl.appendChild(sec);
   }
 }
 
@@ -827,33 +819,11 @@ function updateInstallModal() {
   const isStandalone =
     window.matchMedia('(display-mode: standalone)').matches ||
     window.navigator.standalone === true;
-
-  const standaloneMsg = document.getElementById('install-standalone-msg');
-  const nativeBtn = document.getElementById('btn-install-native');
-
-  standaloneMsg.classList.toggle('hidden', !isStandalone);
-  nativeBtn.classList.toggle('hidden', !deferredInstallPrompt || isStandalone);
+  document.getElementById('install-standalone-msg').classList.toggle('hidden', !isStandalone);
+  document.getElementById('btn-install-native').classList.toggle('hidden', !deferredInstallPrompt || isStandalone);
 }
 
-function openModal(name) {
-  const modals = ['help', 'stats', 'settings', 'install'];
-  for (const m of modals) {
-    document.getElementById(`modal-${m}`).classList.toggle('hidden', m !== name);
-  }
-  if (name === 'stats') updateStatsModal();
-  if (name === 'install') updateInstallModal();
-  modalBackdrop.classList.remove('hidden');
-}
-
-function closeModals() {
-  modalBackdrop.classList.add('hidden');
-  if (countdownTimerId) {
-    clearInterval(countdownTimerId);
-    countdownTimerId = null;
-  }
-}
-
-// Lightweight Canvas Confetti
+// Confetti
 function launchConfetti() {
   const canvas = document.getElementById('confetti-canvas');
   const ctx = canvas.getContext('2d');
@@ -861,15 +831,10 @@ function launchConfetti() {
 
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
-
-  const colors =
-    state.settings.contrast === 'high'
-      ? ['#f97316', '#38bdf8', '#fbbf24', '#ffffff']
-      : ['#10b981', '#eab308', '#34d399', '#f0f6fc'];
-
-  const particles = Array.from({ length: 75 }, () => ({
+  const colors = ['#10b981', '#fbbf24', '#38bdf8', '#f43f5e', '#ffffff'];
+  const particles = Array.from({ length: 70 }, () => ({
     x: canvas.width / 2 + (Math.random() - 0.5) * 140,
-    y: canvas.height * 0.42,
+    y: canvas.height * 0.45,
     vx: (Math.random() - 0.5) * 11,
     vy: -Math.random() * 11 - 3,
     size: Math.random() * 6 + 4,
@@ -884,16 +849,14 @@ function launchConfetti() {
     frame += 1;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     let alive = false;
-
     for (const p of particles) {
       p.x += p.vx;
       p.y += p.vy;
       p.vy += 0.36;
       p.rot += p.vrot;
-      p.alpha = Math.max(0, 1 - frame / 95);
+      p.alpha = Math.max(0, 1 - frame / 90);
       if (p.alpha <= 0) continue;
       alive = true;
-
       ctx.save();
       ctx.globalAlpha = p.alpha;
       ctx.translate(p.x, p.y);
@@ -902,126 +865,207 @@ function launchConfetti() {
       ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
       ctx.restore();
     }
-
-    if (alive && frame < 100) {
-      requestAnimationFrame(tick);
-    } else {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
+    if (alive && frame < 95) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   requestAnimationFrame(tick);
 }
 
 function wireEvents() {
-  // Header buttons
-  document.getElementById('btn-help').addEventListener('click', () => openModal('help'));
-  document.getElementById('btn-stats').addEventListener('click', () => openModal('stats'));
+  document.getElementById('btn-profile').addEventListener('click', () => openModal('auth'));
+  document.getElementById('btn-points-info').addEventListener('click', () => openModal('records'));
+  document.getElementById('btn-records').addEventListener('click', () => openModal('records'));
+  document.getElementById('btn-levels').addEventListener('click', () => openModal('levels'));
+  document.getElementById('btn-open-levels').addEventListener('click', () => openModal('levels'));
   document.getElementById('btn-settings').addEventListener('click', () => openModal('settings'));
+  document.getElementById('btn-help').addEventListener('click', () => openModal('help'));
   document.getElementById('btn-install').addEventListener('click', () => openModal('install'));
 
   const toggleLanguage = () => {
-    state.settings.lang = state.settings.lang === 'ka' ? 'en' : 'ka';
-    saveState();
+    prefs.lang = prefs.lang === 'ka' ? 'en' : 'ka';
+    savePrefs();
     renderAll();
   };
   document.getElementById('btn-lang').addEventListener('click', toggleLanguage);
   document.getElementById('btn-settings-lang').addEventListener('click', toggleLanguage);
 
-  // Mode tabs
-  document.getElementById('tab-daily').addEventListener('click', () => {
-    if (isAnimating || state.mode === 'daily') return;
-    state.mode = 'daily';
-    currentGuess = '';
-    saveState();
-    renderAll();
-  });
-
-  document.getElementById('tab-endless').addEventListener('click', () => {
-    if (isAnimating || state.mode === 'endless') return;
-    state.mode = 'endless';
-    currentGuess = '';
-    saveState();
-    renderAll();
-  });
-
-  document.getElementById('btn-hint').addEventListener('click', useEndlessHint);
-  document.getElementById('btn-new-endless').addEventListener('click', startNewEndlessRound);
-  document.getElementById('btn-share').addEventListener('click', shareResult);
-
-  // Settings toggles
   document.getElementById('toggle-theme').addEventListener('change', (e) => {
-    state.settings.theme = e.target.checked ? 'light' : 'dark';
-    saveState();
-    applyThemeAndPrefs();
-  });
-
-  document.getElementById('toggle-contrast').addEventListener('change', (e) => {
-    state.settings.contrast = e.target.checked ? 'high' : 'normal';
-    saveState();
-    applyThemeAndPrefs();
+    prefs.theme = e.target.checked ? 'light' : 'dark';
+    savePrefs();
+    applyPrefsAndTranslations();
   });
 
   document.getElementById('toggle-sound').addEventListener('change', (e) => {
-    state.settings.sound = e.target.checked;
-    saveState();
-    applyThemeAndPrefs();
+    prefs.sound = e.target.checked;
+    savePrefs();
+    applyPrefsAndTranslations();
   });
 
-  document.getElementById('toggle-hard').addEventListener('change', (e) => {
-    const { round } = getActiveRound();
-    if (round.guesses.length > 0 && round.status === 'playing' && e.target.checked) {
-      e.target.checked = false;
-      showToast(t('toastHardLocked'));
+  // Photos
+  document.getElementById('photo-card-1').addEventListener('click', () => {
+    openZoomModal(LEVELS[activeLevelIdx].photo1, t('photo1Label'));
+  });
+  document.getElementById('photo-card-2').addEventListener('click', () => {
+    const level = LEVELS[activeLevelIdx];
+    const hints = getLevelHints(level.id);
+    if (hints.secondPhoto) {
+      openZoomModal(level.photo2, t('photo2Label'));
+    } else {
+      buySecondPhotoHint();
+    }
+  });
+
+  // Hints & Tray Controls
+  document.getElementById('btn-hint-letter').addEventListener('click', buyFirstLetterHint);
+  document.getElementById('btn-hint-photo').addEventListener('click', buySecondPhotoHint);
+  document.getElementById('btn-clear').addEventListener('click', clearUnlockedSlots);
+  document.getElementById('btn-shuffle').addEventListener('click', shuffleUnusedTray);
+
+  // Victory buttons
+  document.getElementById('btn-next-level').addEventListener('click', () => {
+    closeModals();
+    startLevel(Math.min(LEVELS.length - 1, activeLevelIdx + 1));
+  });
+
+  document.getElementById('btn-share-win').addEventListener('click', async () => {
+    const level = LEVELS[activeLevelIdx];
+    const text = t('shareWinText', level.id, level.word, currentUser?.totalEarned || 0);
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch {
+        // Fallback to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Ignore
+    }
+    showToast(t('toastCopied'));
+  });
+
+  // Auth tabs & forms
+  const tabLogin = document.getElementById('tab-auth-login');
+  const tabReg = document.getElementById('tab-auth-register');
+  const formLogin = document.getElementById('form-login');
+  const formReg = document.getElementById('form-register');
+  const errEl = document.getElementById('auth-error');
+
+  tabLogin.addEventListener('click', () => {
+    tabLogin.classList.add('active');
+    tabReg.classList.remove('active');
+    formLogin.classList.remove('hidden');
+    formReg.classList.add('hidden');
+    errEl.classList.add('hidden');
+  });
+
+  tabReg.addEventListener('click', () => {
+    tabReg.classList.add('active');
+    tabLogin.classList.remove('active');
+    formReg.classList.remove('hidden');
+    formLogin.classList.add('hidden');
+    errEl.classList.add('hidden');
+  });
+
+  formLogin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.classList.add('hidden');
+    const res = await loginUser({
+      username: document.getElementById('login-username').value,
+      password: document.getElementById('login-password').value,
+    });
+    if (!res.ok) {
+      errEl.textContent = t(res.error);
+      errEl.classList.remove('hidden');
+      soundFX.playError();
       return;
     }
-    state.settings.hardMode = e.target.checked;
-    saveState();
-    applyThemeAndPrefs();
+    currentUser = res.user;
+    closeModals();
+    showToast(t('welcomeUser', currentUser.displayName));
+    startLevel(currentUser.currentLevelIdx || 0);
   });
 
-  document.getElementById('toggle-hints').addEventListener('change', (e) => {
-    state.settings.showHints = e.target.checked;
-    saveState();
-    applyThemeAndPrefs();
+  formReg.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.classList.add('hidden');
+    const res = await registerUser({
+      username: document.getElementById('reg-username').value,
+      displayName: document.getElementById('reg-display').value,
+      avatar: selectedAvatar,
+      password: document.getElementById('reg-password').value,
+    });
+    if (!res.ok) {
+      errEl.textContent = t(res.error);
+      errEl.classList.remove('hidden');
+      soundFX.playError();
+      return;
+    }
+    currentUser = res.user;
+    closeModals();
+    soundFX.playWin();
+    showToast(t('welcomeUser', currentUser.displayName));
+    startLevel(0);
   });
 
-  document.getElementById('toggle-strict').addEventListener('change', (e) => {
-    state.settings.strictDict = e.target.checked;
-    saveState();
-    applyThemeAndPrefs();
+  document.getElementById('btn-guest-play').addEventListener('click', () => {
+    currentUser = loginAsGuest(prefs.lang);
+    closeModals();
+    startLevel(currentUser.currentLevelIdx || 0);
   });
 
-  // Modal close handlers
-  modalBackdrop.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop || e.target.closest('[data-close]')) {
+  document.getElementById('btn-logout').addEventListener('click', () => {
+    logoutUser();
+    currentUser = null;
+    renderAuthModal();
+    // Switch forms back to login tab
+    tabLogin.click();
+  });
+
+  // Modal close
+  backdropEl.addEventListener('click', (e) => {
+    if (e.target === backdropEl || e.target.closest('[data-close]')) {
       closeModals();
     }
   });
 
   // Physical Keyboard support (Georgian + QWERTY mapping)
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modalBackdrop.classList.contains('hidden')) {
+    if (e.key === 'Escape' && !backdropEl.classList.contains('hidden')) {
       closeModals();
       return;
     }
+    if (!backdropEl.classList.contains('hidden')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
-    if (e.key === 'Enter') {
+    if (e.key === 'Backspace') {
       e.preventDefault();
-      handleInput('ENTER');
-    } else if (e.key === 'Backspace') {
-      e.preventDefault();
-      handleInput('BACK');
-    } else if (/^[ა-ჰ]$/.test(e.key)) {
-      handleInput(e.key);
-    } else if (KEY_TO_GEORGIAN[e.key]) {
-      handleInput(KEY_TO_GEORGIAN[e.key]);
-    } else if (KEY_TO_GEORGIAN[e.key.toLowerCase()]) {
-      handleInput(KEY_TO_GEORGIAN[e.key.toLowerCase()]);
+      for (let i = currentSlots.length - 1; i >= 0; i--) {
+        if (currentSlots[i] && !lockedPositions.has(i)) {
+          removeSlotLetter(i);
+          break;
+        }
+      }
+      return;
+    }
+
+    let ch = null;
+    if (/^[ა-ჰ]$/.test(e.key)) ch = e.key;
+    else if (KEY_TO_GEORGIAN[e.key]) ch = KEY_TO_GEORGIAN[e.key];
+    else if (KEY_TO_GEORGIAN[e.key.toLowerCase()]) ch = KEY_TO_GEORGIAN[e.key.toLowerCase()];
+
+    if (ch) {
+      const tile = trayTiles.find((item) => !item.used && item.char === ch);
+      if (tile) pickTrayTile(tile.id);
     }
   });
 
-  // Native PWA Install Prompt (Android/Chrome/Edge)
+  window.addEventListener('resize', () => {
+    renderSlots();
+  });
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
@@ -1045,15 +1089,14 @@ function registerServiceWorker() {
   }
 }
 
-// Initialize
-buildBoardDOM();
-buildKeyboardDOM();
+// Initialize app
 wireEvents();
-renderAll();
 registerServiceWorker();
 
-if (!state.hasSeenHelp) {
-  state.hasSeenHelp = true;
-  saveState();
-  openModal('help');
+if (!currentUser) {
+  currentUser = loginAsGuest(prefs.lang);
+  startLevel(currentUser.currentLevelIdx || 0);
+  openModal('auth');
+} else {
+  startLevel(currentUser.currentLevelIdx || 0);
 }

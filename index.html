@@ -1,10 +1,43 @@
 <!DOCTYPE html>
-<html lang="ka" data-theme="dark" data-contrast="normal">
+<html lang="ka" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0d1117" id="meta-theme-color" />
-  <meta name="description" content="სიტყვის კონა — 5-ასოიანი ქართული სიტყვების გამოცნობის თამაში (Wordle-ის სტილი)" />
+  <meta name="theme-color" content="#0b101b" id="meta-theme-color" />
+  <meta name="description" content="სიტყვის კონა — ქართული ფოტო-ასოციაციების სიტყვების თამაში. გამოიცანი სიტყვები ფოტოებით, დააგროვე ქულები და გაიარე 60 ლეველი!" />
+  <meta name="keywords" content="სიტყვის კონა, ქართული თამაში, სიტყვების თამაში, ასოციაციები, ფოტო თამაში, Sityvis Kona, Georgian word game" />
+
+  <!-- Open Graph & Twitter -->
+  <link rel="canonical" href="https://chubinidze-debug.github.io/sityvis-kona/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="სიტყვის კონა — ფოტო-ასოციაციების ქართული თამაში" />
+  <meta property="og:description" content="გამოიცანი ქართული სიტყვები რეალური ფოტოებით, დააგროვე ქულები, იყიდე დახმარებები და გახდი რეკორდსმენი!" />
+  <meta property="og:url" content="https://chubinidze-debug.github.io/sityvis-kona/" />
+  <meta property="og:image" content="https://chubinidze-debug.github.io/sityvis-kona/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="სიტყვის კონა — ფოტო-ასოციაციების თამაში" />
+  <meta name="twitter:description" content="60 ლეველი, 120 ფოტო, ქულები, დახმარებები და რეკორდები — ითამაშე უფასოდ ტელეფონზე!" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "სიტყვის კონა — Sityvis Kona",
+    "description": "ქართული ფოტო-ასოციაციების სიტყვების თამაში 60 მზარდი სირთულის ლეველით, ქულებით და რეკორდებით.",
+    "url": "https://chubinidze-debug.github.io/sityvis-kona/",
+    "inLanguage": ["ka", "en"],
+    "genre": ["Word Game", "Puzzle"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Android, iOS, Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 
   <!-- PWA Manifest & Favicons -->
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -20,9 +53,9 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <title>სიტყვის კონა — ქართული სიტყვების თამაში</title>
+  <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -31,81 +64,251 @@
   <div class="app-shell">
     <!-- Top Header -->
     <header class="app-header">
-      <div class="header-left">
-        <button class="icon-btn" id="btn-help" type="button" aria-label="Help">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </button>
-        <button class="icon-btn install-pulse" id="btn-install" type="button" aria-label="Install App">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-        </button>
+      <button class="profile-pill" id="btn-profile" type="button" aria-label="Account">
+        <span class="profile-avatar" id="hud-avatar">🎭</span>
+        <span class="profile-name" id="hud-username">სტუმარი</span>
+      </button>
+
+      <div class="points-pill" id="btn-points-info" title="Points">
+        <span class="coin-star">⭐</span>
+        <span id="hud-points">100</span>
       </div>
 
-      <div class="brand">
-        <h1 id="app-title">სიტყვის კონა</h1>
-        <span class="brand-sub" id="app-subtitle">ქართული სიტყვები</span>
-      </div>
-
-      <div class="header-right">
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-records" type="button" aria-label="Records">🏆</button>
+        <button class="icon-btn" id="btn-levels" type="button" aria-label="Levels">🗺️</button>
         <button class="lang-pill" id="btn-lang" type="button" aria-label="Toggle Language">KA</button>
-        <button class="icon-btn" id="btn-stats" type="button" aria-label="Statistics">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="18" y1="20" x2="18" y2="10"></line>
-            <line x1="12" y1="20" x2="12" y2="4"></line>
-            <line x1="6" y1="20" x2="6" y2="14"></line>
-          </svg>
-        </button>
-        <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
-    <!-- Mode Bar -->
-    <div class="mode-bar">
-      <div class="mode-tabs" role="tablist">
-        <button class="mode-tab active" id="tab-daily" type="button" role="tab" aria-selected="true">
-          <span id="label-daily">დღის სიტყვა</span>
-          <span class="mode-badge" id="daily-number-badge">#1</span>
-        </button>
-        <button class="mode-tab" id="tab-endless" type="button" role="tab" aria-selected="false">
-          <span id="label-endless">უსასრულო</span>
-          <span class="mode-badge streak-badge" id="endless-streak-badge">🔥 0</span>
-        </button>
+    <!-- Sub-header: Level, Difficulty Tier, Streak, Help & Install -->
+    <div class="sub-strip">
+      <div class="level-meta">
+        <span class="level-badge" id="hud-level">ლეველი 1 / 60</span>
+        <span class="tier-badge" id="hud-tier">დამწყები</span>
+        <span class="streak-pill" id="hud-streak">🔥 0</span>
       </div>
-
-      <button class="hint-btn hidden" id="btn-hint" type="button" aria-label="Hint">
-        <span>💡</span>
-        <span id="label-hint">მინიშნება</span>
-      </button>
+      <div class="sub-actions">
+        <button class="mini-icon-btn" id="btn-help" type="button" aria-label="How to Play">?</button>
+        <button class="mini-icon-btn accent-icon" id="btn-install" type="button" aria-label="Install App">📲</button>
+      </div>
     </div>
 
     <!-- Toast Container -->
     <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-    <!-- Board Area -->
-    <main class="board-wrapper">
-      <div class="board" id="board" role="grid" aria-label="Game Board"></div>
-    </main>
+    <!-- Photo Stage (1st Photo + Locked/Unlocked 2nd Photo) -->
+    <section class="photo-stage" id="photo-stage" aria-label="Association Photos">
+      <div class="photo-card" id="photo-card-1">
+        <div class="photo-shimmer" id="shimmer-1"></div>
+        <img id="img-photo-1" alt="Association clue 1" loading="eager" decoding="async" />
+        <span class="photo-tag" id="tag-photo-1">ფოტო 1</span>
+        <span class="zoom-badge" aria-hidden="true">🔍</span>
+      </div>
 
-    <!-- 33-Letter Georgian Touch Keyboard -->
-    <footer class="keyboard-wrapper">
-      <div class="keyboard" id="keyboard" role="group" aria-label="Georgian Keyboard"></div>
-    </footer>
+      <div class="photo-card locked" id="photo-card-2">
+        <div class="photo-locked-overlay" id="photo-2-lock">
+          <span class="lock-icon">🔒</span>
+          <span class="lock-title" id="lbl-locked-title">მეორე ფოტო</span>
+          <span class="lock-price" id="lbl-locked-cta">გახსნა · 40 ⭐</span>
+        </div>
+        <div class="photo-shimmer hidden" id="shimmer-2"></div>
+        <img id="img-photo-2" class="hidden" alt="Association clue 2" loading="lazy" decoding="async" />
+        <span class="photo-tag hidden" id="tag-photo-2">ფოტო 2</span>
+        <span class="zoom-badge hidden" id="zoom-badge-2" aria-hidden="true">🔍</span>
+      </div>
+    </section>
+
+    <!-- Paid Hint Bar -->
+    <div class="hint-bar">
+      <button class="hint-action-btn" id="btn-hint-letter" type="button">
+        <span class="hint-left">🔤 <span id="lbl-hint-letter">პირველი ასო</span></span>
+        <span class="hint-cost" id="badge-cost-letter">25 ⭐</span>
+      </button>
+      <button class="hint-action-btn" id="btn-hint-photo" type="button">
+        <span class="hint-left">🖼️ <span id="lbl-hint-photo">მეორე ფოტო</span></span>
+        <span class="hint-cost" id="badge-cost-photo">40 ⭐</span>
+      </button>
+    </div>
+
+    <!-- Answer Slots -->
+    <section class="answer-section">
+      <div class="answer-slots" id="answer-slots" aria-label="Word Answer Slots"></div>
+    </section>
+
+    <!-- Letter Tray & Mini Controls -->
+    <section class="tray-section">
+      <div class="tray-controls">
+        <button class="ctrl-btn" id="btn-clear" type="button">⌫ <span id="lbl-clear">წაშლა</span></button>
+        <button class="ctrl-btn" id="btn-shuffle" type="button">🔀 <span id="lbl-shuffle">არევა</span></button>
+        <button class="ctrl-btn" id="btn-open-levels" type="button">🗺️ <span id="lbl-skip">სხვა ლეველი</span></button>
+      </div>
+      <div class="letter-tray" id="letter-tray" role="group" aria-label="Letter Tiles"></div>
+    </section>
   </div>
 
   <!-- Modal Backdrop -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <!-- Auth / Account Modal -->
+    <section class="modal-card hidden" id="modal-auth">
+      <div class="modal-header">
+        <h2 id="auth-title">ანგარიში</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Logged-in Account View -->
+        <div id="auth-profile-view" class="hidden">
+          <div class="account-hero">
+            <div class="account-big-avatar" id="acc-avatar">🎭</div>
+            <div class="account-info">
+              <div class="account-display" id="acc-display">მოთამაშე</div>
+              <div class="account-handle" id="acc-username">@user</div>
+            </div>
+          </div>
+          <div class="stats-grid compact">
+            <div class="stat-item">
+              <div class="stat-num" id="acc-points">100</div>
+              <div class="stat-lbl" id="lbl-acc-bal">ბალანსი ⭐</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="acc-solved">0</div>
+              <div class="stat-lbl" id="lbl-acc-solved">გავლილი</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num" id="acc-streak">0</div>
+              <div class="stat-lbl" id="lbl-acc-streak">მაქს. სერია</div>
+            </div>
+          </div>
+          <button class="secondary-btn full-width" id="btn-logout" type="button">გასვლა / სხვა ანგარიში</button>
+        </div>
+
+        <!-- Login / Register Forms -->
+        <div id="auth-forms-view">
+          <p class="muted-text" id="auth-subtitle"></p>
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-auth-login" type="button">შესვლა</button>
+            <button class="auth-tab" id="tab-auth-register" type="button">რეგისტრაცია</button>
+          </div>
+
+          <div class="form-error hidden" id="auth-error"></div>
+
+          <form id="form-login" class="auth-form">
+            <label class="form-field">
+              <span id="lbl-login-user">მომხმარებლის სახელი</span>
+              <input type="text" id="login-username" autocomplete="username" required />
+            </label>
+            <label class="form-field">
+              <span id="lbl-login-pass">პაროლი</span>
+              <input type="password" id="login-password" autocomplete="current-password" required />
+            </label>
+            <button class="primary-btn full-width" id="btn-login-submit" type="submit">შესვლა</button>
+          </form>
+
+          <form id="form-register" class="auth-form hidden">
+            <label class="form-field">
+              <span id="lbl-reg-user">მომხმარებლის სახელი (ლათინურად)</span>
+              <input type="text" id="reg-username" autocomplete="username" required />
+            </label>
+            <label class="form-field">
+              <span id="lbl-reg-display">სახელი თამაშში</span>
+              <input type="text" id="reg-display" />
+            </label>
+            <label class="form-field">
+              <span id="lbl-reg-pass">პაროლი (მინ. 4 სიმბოლო)</span>
+              <input type="password" id="reg-password" autocomplete="new-password" required />
+            </label>
+            <div class="form-field">
+              <span id="lbl-reg-avatar">აირჩიე ავატარი</span>
+              <div class="avatar-picker" id="avatar-picker"></div>
+            </div>
+            <button class="primary-btn full-width" id="btn-register-submit" type="submit">ანგარიშის შექმნა (+100 ⭐)</button>
+          </form>
+
+          <div class="divider-or"><span>ან</span></div>
+          <button class="secondary-btn full-width" id="btn-guest-play" type="button">სტუმრად თამაში</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Victory Modal -->
+    <section class="modal-card hidden" id="modal-victory">
+      <div class="modal-header">
+        <h2 id="victory-title">გილოცავ! გამოიცანი!</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="victory-word-box">
+          <div class="victory-word" id="victory-word">შუქურა</div>
+          <div class="victory-meaning">
+            <span id="lbl-victory-meaning">მნიშვნელობა:</span>
+            <strong id="victory-en">lighthouse</strong>
+          </div>
+        </div>
+
+        <div class="reward-breakdown" id="reward-breakdown"></div>
+
+        <div class="victory-actions">
+          <button class="secondary-btn" id="btn-share-win" type="button">📤 <span id="lbl-share-win">გაზიარება</span></button>
+          <button class="primary-btn" id="btn-next-level" type="button">შემდეგი ლეველი →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Records & Leaderboard Modal -->
+    <section class="modal-card hidden" id="modal-records">
+      <div class="modal-header">
+        <h2 id="records-title">რეკორდები და ქულები</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid four">
+          <div class="stat-item">
+            <div class="stat-num" id="rec-total-earned">0</div>
+            <div class="stat-lbl" id="lbl-rec-earned">სულ ქულა</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="rec-solved">0</div>
+            <div class="stat-lbl" id="lbl-rec-solved">გავლილი</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="rec-streak">0</div>
+            <div class="stat-lbl" id="lbl-rec-streak">მაქს. სერია</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="rec-nohint">0</div>
+            <div class="stat-lbl" id="lbl-rec-nohint">უდახმარებოდ</div>
+          </div>
+        </div>
+
+        <h3 class="section-sub" id="leaderboard-heading">საუკეთესო შედეგები</h3>
+        <div class="leaderboard-list" id="leaderboard-list"></div>
+      </div>
+    </section>
+
+    <!-- Levels Map Modal -->
+    <section class="modal-card hidden" id="modal-levels">
+      <div class="modal-header">
+        <h2 id="levels-title">ლეველები (60)</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="levels-subtitle"></p>
+        <div class="levels-map" id="levels-map"></div>
+      </div>
+    </section>
+
+    <!-- Photo Zoom Modal -->
+    <section class="modal-card zoom-card hidden" id="modal-zoom">
+      <div class="modal-header">
+        <h2 id="zoom-title">ფოტო</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="zoom-img-wrap">
+        <img id="zoom-img" alt="Zoomed association clue" />
+      </div>
+    </section>
+
     <!-- Help Modal -->
     <section class="modal-card hidden" id="modal-help">
       <div class="modal-header">
@@ -113,104 +316,11 @@
         <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <p id="help-intro" class="lead-text"></p>
-        <p id="help-rule1" class="muted-text"></p>
-
-        <div class="example-block">
-          <div class="example-row">
-            <div class="ex-tile correct">ს</div>
-            <div class="ex-tile">ა</div>
-            <div class="ex-tile">ხ</div>
-            <div class="ex-tile">ლ</div>
-            <div class="ex-tile">ი</div>
-          </div>
-          <p class="ex-desc" id="help-green-desc"></p>
-        </div>
-
-        <div class="example-block">
-          <div class="example-row">
-            <div class="ex-tile">წ</div>
-            <div class="ex-tile present">ი</div>
-            <div class="ex-tile">გ</div>
-            <div class="ex-tile">ნ</div>
-            <div class="ex-tile">ი</div>
-          </div>
-          <p class="ex-desc" id="help-yellow-desc"></p>
-        </div>
-
-        <div class="example-block">
-          <div class="example-row">
-            <div class="ex-tile">წ</div>
-            <div class="ex-tile">ყ</div>
-            <div class="ex-tile">ა</div>
-            <div class="ex-tile absent">ლ</div>
-            <div class="ex-tile">ი</div>
-          </div>
-          <p class="ex-desc" id="help-gray-desc"></p>
-        </div>
-
+        <p class="lead-text" id="help-intro"></p>
         <div class="info-box">
-          <h3 id="help-modes-title"></h3>
-          <p id="help-modes-desc" class="pre-line"></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Statistics & Round Result Modal -->
-    <section class="modal-card hidden" id="modal-stats">
-      <div class="modal-header">
-        <h2 id="stats-title">სტატისტიკა</h2>
-        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
-      </div>
-      <div class="modal-body">
-        <!-- Revealed Word Card (shown when round finishes) -->
-        <div class="word-reveal hidden" id="word-reveal-box">
-          <div class="reveal-label" id="reveal-label">სიტყვა იყო:</div>
-          <div class="reveal-word" id="reveal-word">სახლი</div>
-          <div class="reveal-meaning">
-            <span id="reveal-meaning-label">მნიშვნელობა:</span>
-            <strong id="reveal-meaning-text">house</strong>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-num" id="stat-played">0</div>
-            <div class="stat-lbl" id="lbl-played">ნათამაშები</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="stat-winpct">0</div>
-            <div class="stat-lbl" id="lbl-winpct">მოგება %</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="stat-curstreak">0</div>
-            <div class="stat-lbl" id="lbl-curstreak">სერია</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num" id="stat-maxstreak">0</div>
-            <div class="stat-lbl" id="lbl-maxstreak">მაქს. სერია</div>
-          </div>
-        </div>
-
-        <h3 class="section-sub" id="dist-title">ცდების განაწილება</h3>
-        <div class="dist-chart" id="dist-chart"></div>
-
-        <div class="stats-footer hidden" id="stats-footer">
-          <div class="countdown-box hidden" id="daily-countdown-box">
-            <span class="countdown-lbl" id="lbl-next-word">შემდეგი დღის სიტყვა:</span>
-            <span class="countdown-val" id="daily-countdown">00:00:00</span>
-          </div>
-          <button class="primary-btn hidden" id="btn-new-endless" type="button">ახალი სიტყვა</button>
-          <button class="share-btn" id="btn-share" type="button">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span id="lbl-share">გაზიარება</span>
-          </button>
+          <p id="help-item-1"></p>
+          <p id="help-item-2"></p>
+          <p id="help-item-3"></p>
         </div>
       </div>
     </section>
@@ -240,42 +350,10 @@
 
         <label class="setting-row">
           <div>
-            <div class="setting-title" id="set-contrast-lbl">მაღალი კონტრასტი</div>
-            <div class="setting-desc" id="set-contrast-desc">ნარინჯისფერი და ლურჯი ფერები</div>
-          </div>
-          <input type="checkbox" class="switch" id="toggle-contrast" />
-        </label>
-
-        <label class="setting-row">
-          <div>
             <div class="setting-title" id="set-sound-lbl">ხმოვანი ეფექტები</div>
-            <div class="setting-desc" id="set-sound-desc">კლავიშების და მოგების ხმები</div>
+            <div class="setting-desc" id="set-sound-desc">ასოების, მონეტების და მოგების ხმები</div>
           </div>
           <input type="checkbox" class="switch" id="toggle-sound" />
-        </label>
-
-        <label class="setting-row">
-          <div>
-            <div class="setting-title" id="set-hard-lbl">რთული რეჟიმი</div>
-            <div class="setting-desc" id="set-hard-desc">ნაპოვნი ასოები აუცილებლად გამოიყენე</div>
-          </div>
-          <input type="checkbox" class="switch" id="toggle-hard" />
-        </label>
-
-        <label class="setting-row">
-          <div>
-            <div class="setting-title" id="set-hints-lbl">ლათინური ასოები</div>
-            <div class="setting-desc" id="set-hints-desc">კლავიშებზე QWERTY მინიშნებები</div>
-          </div>
-          <input type="checkbox" class="switch" id="toggle-hints" />
-        </label>
-
-        <label class="setting-row">
-          <div>
-            <div class="setting-title" id="set-strict-lbl">მკაცრი ლექსიკონი</div>
-            <div class="setting-desc" id="set-strict-desc">მხოლოდ ლექსიკონის სიტყვების მიღება</div>
-          </div>
-          <input type="checkbox" class="switch" id="toggle-strict" />
         </label>
       </div>
     </section>
@@ -287,21 +365,17 @@
         <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
       </div>
       <div class="modal-body">
-        <p id="install-subtitle" class="lead-text"></p>
-
+        <p class="lead-text" id="install-subtitle"></p>
         <div id="install-standalone-msg" class="info-box success-box hidden"></div>
-
         <button class="primary-btn full-width hidden" id="btn-install-native" type="button">
           <span id="lbl-install-native">დაყენება ახლავე</span>
         </button>
-
         <div class="info-box">
           <h3 id="install-ios-title">iPhone / iPad (Safari)</h3>
           <p id="install-ios-1"></p>
           <p id="install-ios-2"></p>
           <p id="install-ios-3"></p>
         </div>
-
         <div class="info-box">
           <h3 id="install-android-title">Android (Chrome)</h3>
           <p id="install-android-1"></p>

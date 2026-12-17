@@ -1,13 +1,13 @@
 {
-  "name": "სიტყვის კონა — ქართული სიტყვების თამაში",
+  "name": "სიტყვის კონა — ფოტო-ასოციაციების თამაში",
   "short_name": "სიტყვის კონა",
-  "description": "5-ასოიანი ქართული სიტყვების გამოცნობა — ყოველდღიური და უსასრულო რეჟიმი",
+  "description": "გამოიცანი ქართული სიტყვები ფოტოებით — 60 მზარდი სირთულის ლეველი, ქულები, დახმარებები და რეკორდები",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0d1117",
-  "theme_color": "#0d1117",
+  "background_color": "#0b101b",
+  "theme_color": "#0b101b",
   "lang": "ka",
   "categories": ["games", "puzzle"],
   "icons": [
