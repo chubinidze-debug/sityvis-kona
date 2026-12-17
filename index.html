@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark" data-contrast="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1117" id="meta-theme-color" />
+  <meta name="description" content="სიტყვის კონა — 5-ასოიანი ქართული სიტყვების გამოცნობის თამაში (Wordle-ის სტილი)" />
+
+  <!-- PWA Manifest & Favicons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+
+  <!-- iOS Safari PWA Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="სიტყვის კონა" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;700;800&display=swap" rel="stylesheet" />
+
+  <title>სიტყვის კონა — ქართული სიტყვების თამაში</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="icon-btn" id="btn-help" type="button" aria-label="Help">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+        <button class="icon-btn install-pulse" id="btn-install" type="button" aria-label="Install App">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="brand">
+        <h1 id="app-title">სიტყვის კონა</h1>
+        <span class="brand-sub" id="app-subtitle">ქართული სიტყვები</span>
+      </div>
+
+      <div class="header-right">
+        <button class="lang-pill" id="btn-lang" type="button" aria-label="Toggle Language">KA</button>
+        <button class="icon-btn" id="btn-stats" type="button" aria-label="Statistics">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Bar -->
+    <div class="mode-bar">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" id="tab-daily" type="button" role="tab" aria-selected="true">
+          <span id="label-daily">დღის სიტყვა</span>
+          <span class="mode-badge" id="daily-number-badge">#1</span>
+        </button>
+        <button class="mode-tab" id="tab-endless" type="button" role="tab" aria-selected="false">
+          <span id="label-endless">უსასრულო</span>
+          <span class="mode-badge streak-badge" id="endless-streak-badge">🔥 0</span>
+        </button>
+      </div>
+
+      <button class="hint-btn hidden" id="btn-hint" type="button" aria-label="Hint">
+        <span>💡</span>
+        <span id="label-hint">მინიშნება</span>
+      </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Board Area -->
+    <main class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Game Board"></div>
+    </main>
+
+    <!-- 33-Letter Georgian Touch Keyboard -->
+    <footer class="keyboard-wrapper">
+      <div class="keyboard" id="keyboard" role="group" aria-label="Georgian Keyboard"></div>
+    </footer>
+  </div>
+
+  <!-- Modal Backdrop -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <!-- Help Modal -->
+    <section class="modal-card hidden" id="modal-help">
+      <div class="modal-header">
+        <h2 id="help-title">როგორ ვითამაშოთ</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="help-intro" class="lead-text"></p>
+        <p id="help-rule1" class="muted-text"></p>
+
+        <div class="example-block">
+          <div class="example-row">
+            <div class="ex-tile correct">ს</div>
+            <div class="ex-tile">ა</div>
+            <div class="ex-tile">ხ</div>
+            <div class="ex-tile">ლ</div>
+            <div class="ex-tile">ი</div>
+          </div>
+          <p class="ex-desc" id="help-green-desc"></p>
+        </div>
+
+        <div class="example-block">
+          <div class="example-row">
+            <div class="ex-tile">წ</div>
+            <div class="ex-tile present">ი</div>
+            <div class="ex-tile">გ</div>
+            <div class="ex-tile">ნ</div>
+            <div class="ex-tile">ი</div>
+          </div>
+          <p class="ex-desc" id="help-yellow-desc"></p>
+        </div>
+
+        <div class="example-block">
+          <div class="example-row">
+            <div class="ex-tile">წ</div>
+            <div class="ex-tile">ყ</div>
+            <div class="ex-tile">ა</div>
+            <div class="ex-tile absent">ლ</div>
+            <div class="ex-tile">ი</div>
+          </div>
+          <p class="ex-desc" id="help-gray-desc"></p>
+        </div>
+
+        <div class="info-box">
+          <h3 id="help-modes-title"></h3>
+          <p id="help-modes-desc" class="pre-line"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics & Round Result Modal -->
+    <section class="modal-card hidden" id="modal-stats">
+      <div class="modal-header">
+        <h2 id="stats-title">სტატისტიკა</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Revealed Word Card (shown when round finishes) -->
+        <div class="word-reveal hidden" id="word-reveal-box">
+          <div class="reveal-label" id="reveal-label">სიტყვა იყო:</div>
+          <div class="reveal-word" id="reveal-word">სახლი</div>
+          <div class="reveal-meaning">
+            <span id="reveal-meaning-label">მნიშვნელობა:</span>
+            <strong id="reveal-meaning-text">house</strong>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="stat-played">0</div>
+            <div class="stat-lbl" id="lbl-played">ნათამაშები</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-winpct">0</div>
+            <div class="stat-lbl" id="lbl-winpct">მოგება %</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-curstreak">0</div>
+            <div class="stat-lbl" id="lbl-curstreak">სერია</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="stat-maxstreak">0</div>
+            <div class="stat-lbl" id="lbl-maxstreak">მაქს. სერია</div>
+          </div>
+        </div>
+
+        <h3 class="section-sub" id="dist-title">ცდების განაწილება</h3>
+        <div class="dist-chart" id="dist-chart"></div>
+
+        <div class="stats-footer hidden" id="stats-footer">
+          <div class="countdown-box hidden" id="daily-countdown-box">
+            <span class="countdown-lbl" id="lbl-next-word">შემდეგი დღის სიტყვა:</span>
+            <span class="countdown-val" id="daily-countdown">00:00:00</span>
+          </div>
+          <button class="primary-btn hidden" id="btn-new-endless" type="button">ახალი სიტყვა</button>
+          <button class="share-btn" id="btn-share" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span id="lbl-share">გაზიარება</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <section class="modal-card hidden" id="modal-settings">
+      <div class="modal-header">
+        <h2 id="settings-title">პარამეტრები</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body settings-list">
+        <div class="setting-row">
+          <div>
+            <div class="setting-title" id="set-lang-lbl">ენა / Language</div>
+            <div class="setting-desc" id="set-lang-desc">ინტერფეისის ენის შეცვლა</div>
+          </div>
+          <button class="pill-toggle" id="btn-settings-lang" type="button">KA / EN</button>
+        </div>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-theme-lbl">ღია თემა</div>
+            <div class="setting-desc" id="set-theme-desc">მუქი და ღია რეჟიმის გადართვა</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-theme" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-contrast-lbl">მაღალი კონტრასტი</div>
+            <div class="setting-desc" id="set-contrast-desc">ნარინჯისფერი და ლურჯი ფერები</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-contrast" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-sound-lbl">ხმოვანი ეფექტები</div>
+            <div class="setting-desc" id="set-sound-desc">კლავიშების და მოგების ხმები</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-sound" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-hard-lbl">რთული რეჟიმი</div>
+            <div class="setting-desc" id="set-hard-desc">ნაპოვნი ასოები აუცილებლად გამოიყენე</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-hard" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-hints-lbl">ლათინური ასოები</div>
+            <div class="setting-desc" id="set-hints-desc">კლავიშებზე QWERTY მინიშნებები</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-hints" />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="setting-title" id="set-strict-lbl">მკაცრი ლექსიკონი</div>
+            <div class="setting-desc" id="set-strict-desc">მხოლოდ ლექსიკონის სიტყვების მიღება</div>
+          </div>
+          <input type="checkbox" class="switch" id="toggle-strict" />
+        </label>
+      </div>
+    </section>
+
+    <!-- Install App Modal -->
+    <section class="modal-card hidden" id="modal-install">
+      <div class="modal-header">
+        <h2 id="install-title">აპლიკაციად დაყენება</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="install-subtitle" class="lead-text"></p>
+
+        <div id="install-standalone-msg" class="info-box success-box hidden"></div>
+
+        <button class="primary-btn full-width hidden" id="btn-install-native" type="button">
+          <span id="lbl-install-native">დაყენება ახლავე</span>
+        </button>
+
+        <div class="info-box">
+          <h3 id="install-ios-title">iPhone / iPad (Safari)</h3>
+          <p id="install-ios-1"></p>
+          <p id="install-ios-2"></p>
+          <p id="install-ios-3"></p>
+        </div>
+
+        <div class="info-box">
+          <h3 id="install-android-title">Android (Chrome)</h3>
+          <p id="install-android-1"></p>
+          <p id="install-android-2"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
