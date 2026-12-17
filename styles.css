@@ -2760,6 +2760,10 @@ body {
   gap: 8px;
 }
 
+.home-topics-grid > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .home-topic-btn {
   background: var(--surface);
   border: 1px solid var(--border);

@@ -49,6 +49,16 @@ export const DUEL_TOPICS = [
     descKa: 'მეცნიერება, მსოფლიო, გამოგონებები, ლოგიკა',
     descEn: 'Science, World History, Inventions, Logic',
   },
+  // [TEMP_TURKISH_START]
+  {
+    id: 'turkish',
+    icon: '🧿',
+    ka: 'თურქული სერიალები',
+    en: 'Turkish TV Series',
+    descKa: 'დიდებული საუკუნე, შავი სიყვარული, ეზელი, ჩუკური და სხვა',
+    descEn: 'Magnificent Century, Endless Love, Ezel, Çukur & more',
+  },
+  // [TEMP_TURKISH_END]
 ];
 
 export const DUEL_COUNTS = [8, 10, 12];
@@ -424,6 +434,61 @@ export const MOVIES_SERIES_QUESTIONS = [
     ['შუა საუკუნეების მაგია', 'თანამედროვე ტექნოლოგიებისა და ციფრული საზოგადოების ბნელი მხარე', 'სპორტული სკანდალები', 'კოსმოსური ომები'], ['Medieval magic', 'Dark consequences of modern technology & media', 'Sports scandals', 'Galactic wars'], 1),
 ];
 
+// [TEMP_TURKISH_START]
+export const TURKISH_SERIES_QUESTIONS = [
+  q('tr1', '🧿 „დიდებულ საუკუნეში“ (Muhteşem Yüzyıl) რა იყო ჰიურემ სულთნის ნამდვილი სახელი ჰარემში მოხვედრამდე?', '🧿 In "Magnificent Century", what was Hürrem Sultan’s birth name before entering the harem?',
+    ['ანასტასია / ალექსანდრა (როქსოლანა)', 'მარიამი (გულფემი)', 'ვიქტორია (სადიქა)', 'იზაბელა ფორტუნა'], ['Anastasia / Alexandra (Roxelana)', 'Meryem (Gülfem)', 'Victoria (Sadıka)', 'Isabella Fortuna'], 0),
+  q('tr2', '🧿 „დიდებულ საუკუნეში“ ვინ ასრულებდა ჰიურემ სულთნის როლს პირველი სამი სეზონის განმავლობაში?', '🧿 Who portrayed Hürrem Sultan during the first three seasons of "Magnificent Century"?',
+    ['ვაჰიდე პერჩინი', 'მერიემ უზერლი', 'ნურ ფეთაჰოღლუ', 'სელმა ერგეჩი'], ['Vahide Perçin', 'Meryem Uzerli', 'Nur Fettahoğlu', 'Selma Ergeç'], 1),
+  q('tr3', '🧿 „დიდებულ საუკუნეში“ ვინ იყო სულთან სულეიმანის უახლოესი მეგობარი და დიდი ვეზირი ფარგადან?', '🧿 In "Magnificent Century", who was Sultan Suleiman’s childhood friend and Grand Vizier from Parga?',
+    ['რუსტემ ფაშა', 'პარგალი იბრაჰიმ ფაშა', 'ლუთფი ფაშა', 'სოკოლუ მეჰმედ ფაშა'], ['Rüstem Pasha', 'Pargalı İbrahim Pasha', 'Lütfi Pasha', 'Sokollu Mehmed Pasha'], 1),
+  q('tr4', '🧿 „შავ სიყვარულში“ (Kara Sevda) რა ქვია მთავარ შეყვარებულ წყვილს?', '🧿 What are the names of the central star-crossed lovers in "Kara Sevda" (Endless Love)?',
+    ['ემირი და ფერიჰა', 'ქემალ სოიდერე და ნიჰან სეზინი', 'ქუზეი და ჯემრე', 'სერქანი და ედა'], ['Emir & Feriha', 'Kemal Soydere & Nihan Sezin', 'Kuzey & Cemre', 'Serkan & Eda'], 1),
+  q('tr5', '🧿 რა ისტორიული ჯილდო მოიპოვა „შავმა სიყვარულმა“ (Kara Sevda) 2017 წელს, პირველად თურქულ ტელევიზიაში?', '🧿 Which historic award did "Kara Sevda" win in 2017, a first for Turkish television?',
+    ['ოქროს გლობუსი', 'საერთაშორისო Emmy (საუკეთესო ტელენოველა)', 'კანის ოქროს პალმის რტო', 'BAFTA'], ['Golden Globe', 'International Emmy Award', 'Palme d’Or', 'BAFTA'], 1),
+  q('tr6', '🧿 „შავ სიყვარულში“ ვინ არის სერიალის მთავარი ანტაგონისტი, ნიჰანის ქმარი?', '🧿 Who is Nihan’s obsessive husband and Kemal’s main rival in "Kara Sevda"?',
+    ['თარიქ სოიდერე', 'ემირ ქოზჯუოღლუ', 'ასუ ალაჯაჰანი', 'ოზან სეზინი'], ['Tarık Soydere', 'Emir Kozcuoğlu', 'Asu Alacahan', 'Ozan Sezin'], 1),
+  q('tr7', '🧿 სერიალ „ეზელში“ (Ezel) რა ერქვა მთავარ გმირს მეგობრების ღალატამდე და სახის შეცვლამდე?', '🧿 In "Ezel", what was Ezel Bayraktar’s original name before being framed and altering his face?',
+    ['ჯენგიზ ათაი', 'ომერ უჩარი', 'ალი ყირგიზი', 'მერთ უჩარი'], ['Cengiz Atay', 'Ömer Uçar', 'Ali Kırgız', 'Mert Uçar'], 1),
+  q('tr8', '🧿 „ეზელში“ (Ezel) ვინ ასრულებს ეზელის ძველი სიყვარულის, ეიშანის როლს?', '🧿 Who plays Eyşan, Ezel’s former love and key conspirator, in "Ezel"?',
+    ['თუბა ბუიუქიუსთუნი', 'ჯანსუ დერე', 'ბერენ საათი', 'ბერგიუზარ კორელი'], ['Tuba Büyüküstün', 'Cansu Dere', 'Beren Saat', 'Bergüzar Korel'], 1),
+  q('tr9', '🧿 „ეზელში“ რა პატივსაცემი მეტსახელით მიმართავენ ციხის ლეგენდასა და ეზელის მენტორს, რამიზ ყარაესქის?', '🧿 In "Ezel", what nickname does everyone use for Ezel’s prison mentor Ramiz Karaeski?',
+    ['ბაბა (მამა)', 'დაია (ბიძა / Dayı)', 'უფროსი (Ağa)', 'მასწავლებელი'], ['Baba', 'Dayı (Uncle)', 'Ağa', 'Hoca'], 1),
+  q('tr10', '🧿 „აკრძალულ სიყვარულში“ (Aşk-ı Memnu) რომელი ორი გმირი ჩაებმება საბედისწერო ფარულ რომანში?', '🧿 In "Aşk-ı Memnu" (Forbidden Love), which two characters fall into a secret affair?',
+    ['ნიჰალი და ბეშარი', 'ბიჰთერ იორეოღლუ და ბეჰლულ ჰაზნედარი', 'ფირდევსი და ადნანი', 'ფეიქერი და ნიჰათი'], ['Nihal & Beşir', 'Bihter Yöreoğlu & Behlül Haznedar', 'Firdevs & Adnan', 'Peyker & Nihat'], 1),
+  q('tr11', '🧿 „აკრძალულ სიყვარულში“ ვინ ასრულებენ ბიჰთერისა და ბეჰლულის როლებს?', '🧿 Which two mega-stars play Bihter and Behlül in "Aşk-ı Memnu"?',
+    ['ნესლიჰან ათაგიული და ბურაქ ოზჩივითი', 'ბერენ საათი და ქივანჩ თათლითუღი', 'ჰანდე ერჩელი და ქერემ ბურსინი', 'ფაჰრიე ევჯენი და ბურაქი'], ['Neslihan Atagül & Burak Özçivit', 'Beren Saat & Kıvanç Tatlıtuğ', 'Hande Erçel & Kerem Bürsin', 'Fahriye Evcen & Burak'], 1),
+  q('tr12', '🧿 „კარზე აკაკუნებს სიყვარულში“ (Sen Çal Kapımı) რაზე დებენ ხელშეკრულებას ედა და სერქან ბოლათი?', '🧿 In "Sen Çal Kapımı" (Love Is in the Air), what agreement do Eda and Serkan Bolat sign at first?',
+    ['ფარული ქორწინება 1 წლით', '2-თვიანი ფიქტიური ნიშნობა სტიპენდიის სანაცვლოდ', 'საერთო რესტორნის გახსნა', 'წარსულის დამალვა'], ['Secret 1-year marriage', 'A 2-month fake engagement for her scholarship', 'Opening a café', 'Swapping identities'], 1),
+  q('tr13', '🧿 „კარზე აკაკუნებს სიყვარულში“ ვინ ასრულებს არქიტექტორ სერქან ბოლათის როლს?', '🧿 Who stars as architect Serkan Bolat in "Sen Çal Kapımı"?',
+    ['ჯან იამანი', 'ქერემ ბურსინი', 'ბარის არდუჩი', 'ქაღლარ ერთუღრული'], ['Can Yaman', 'Kerem Bürsin', 'Barış Arduç', 'Çağlar Ertuğrul'], 1),
+  q('tr14', '🧿 „ადრეულ ფრინველში“ (Erkenci Kuş) რა მეტსახელით ეძებს სანემი თავის იდუმალ შეყვარებულს სიბნელეში კოცნის შემდეგ?', '🧿 In "Erkenci Kuş" (Daydreamer), what codename does Sanem give the mystery man she kissed in the dark?',
+    ['ფენიქსი', 'ალბატროსი', 'არწივი', 'ბულბული'], ['Phoenix', 'Albatross', 'Eagle', 'Nightingale'], 1),
+  q('tr15', '🧿 სერიალ „ორმოში / ჩუკურში“ (Çukur) რომელი ოჯახი მართავს სტამბოლის ამ უბანს?', '🧿 In the hit crime drama "Çukur" (The Pit), which family rules the Çukur neighborhood?',
+    ['ალემდარები', 'ქოჩოვალების ოჯახი', 'ქარაესქები', 'კორჰანები'], ['The Alemdars', 'The Koçovalı family', 'The Karaeskis', 'The Korhans'], 1),
+  q('tr16', '🧿 „ჩუკურში“ (Çukur) ვინ ასრულებს როკ-მუსიკოსის და შემდეგ ოჯახის ლიდერის — იამაჩ ქოჩოვალის როლს?', '🧿 Who portrays Yamaç Koçovalı in "Çukur"?',
+    ['ჩაღათაი ულუსოი', 'არას ბულუთ ინემლი', 'ქენან იმირზალიოღლუ', 'ენგინ აქიურექი'], ['Çağatay Ulusoy', 'Aras Bulut İynemli', 'Kenan İmirzalıoğlu', 'Engin Akyürek'], 1),
+  q('tr17', '🧿 „მგლების ხეობაში“ (Kurtlar Vadisi) რა სახელს იღებს საიდუმლო აგენტი ალი ჯანდანი პლასტიკური ოპერაციის შემდეგ?', '🧿 In "Valley of the Wolves" (Kurtlar Vadisi), what alias does Ali Candan take after facial reconstruction?',
+    ['ეზელ ბაირაქთარი', 'ფოლატ ალემდარი', 'იამაჩ ქოჩოვალი', 'სარფ ილმაზი'], ['Ezel Bayraktar', 'Polat Alemdar', 'Yamaç Koçovalı', 'Sarp Yılmaz'], 1),
+  q('tr18', '🧿 „1001 ღამეში“ (Binbir Gece) რატომ სჭირდება შეჰერაზადას 150,000 დოლარი სასწრაფოდ სერიალის დასაწყისში?', '🧿 In "1001 Nights" (Binbir Gece), why does Şehrazat desperately need $150,000 at the start?',
+    ['ბინის შესანარჩუნებლად', 'შვილის (ქაანის) მკურნალობისა და ოპერაციისთვის', 'კომპანიის ვალების გადასახდელად', 'სასწავლებელში ჩასაბარებლად'], ['To save her apartment', 'For her son Kaan’s medical treatment', 'To pay company debt', 'For university tuition'], 1),
+  q('tr19', '🧿 „ფერიჰაში“ (Adını Feriha Koydum) რა საიდუმლოს მალავს ფერიჰა ელიტარულ უნივერსიტეტში?', '🧿 In "Adını Feriha Koydum", what background secret does Feriha hide at her elite university?',
+    ['ის სხვა ქვეყნიდანაა', 'ის ძვირფასი კორპუსის მეკარის ქალიშვილია', 'ის პოლიციის აგენტია', 'ის ადრე უკვე გათხოვილი იყო'], ['She is from abroad', 'She is the daughter of a luxury apartment doorkeeper', 'She is undercover', 'She was previously married'], 1),
+  q('tr20', '🧿 „სასწაულ ექიმში“ (Mucize Doktor) რა განსაკუთრებული მდგომარეობა აქვს ნიჭიერ ქირურგ ალი ვეფას?', '🧿 What condition does brilliant surgical resident Ali Vefa live with in "Mucize Doktor"?',
+    ['დროებითი ამნეზია', 'აუტისტური სპექტრი და სავანტის სინდრომი', 'სმენის დაქვეითება', 'ფერთა სიბრმავე'], ['Temporary amnesia', 'Autism spectrum & Savant syndrome', 'Hearing loss', 'Color blindness'], 1),
+  q('tr21', '🧿 „შავ ფულსა და სიყვარულში“ (Kara Para Aşk) რა პროფესიისაა ომერ დემირი (ენგინ აქიურექი)?', '🧿 What is Ömer Demir’s profession in "Kara Para Aşk" (Black Money Love)?',
+    ['ძვირფასეულობის დიზაინერი', 'პოლიციის კომისარი', 'პროკურორი', 'ადვოკატი'], ['Jewelry designer', 'Police commissioner', 'Prosecutor', 'Defense lawyer'], 1),
+  q('tr22', '🧿 ისტორიულ სერიალ „აღდგომა: ერტუღრულში“ (Diriliş: Ertuğrul) რომელი იმპერიის დამაარსებლის — ოსმან I-ის მამაა მთავარი გმირი?', '🧿 In "Diriliş: Ertuğrul", Ertuğrul Gazi is the father of Osman I, founder of which empire?',
+    ['სელჩუკთა იმპერია', 'ოსმალეთის იმპერია', 'სპარსეთის იმპერია', 'ბიზანტია'], ['Seljuk Empire', 'Ottoman Empire', 'Persian Empire', 'Byzantine Empire'], 1),
+  q('tr23', '🧿 „ფათმაგულში“ (Fatmagül’ün Suçu Ne?) ვინ ხდება ფათმაგულის ქმარი და ყველაზე ერთგული დამცველი?', '🧿 Who marries Fatmagül and becomes her loyal defender in "Fatmagül’ün Suçu Ne?"?',
+    ['მუსტაფა ნალჩალი', 'ქერიმ ილგაზი', 'ვურალ ნამლი', 'ერდოღან იაშარანი'], ['Mustafa Nalçalı', 'Kerim Ilgaz', 'Vural Namlı', 'Erdoğan Yaşaran'], 1),
+  q('tr24', '🧿 სერიალ „ოქროს ბიჭში / იალი ჩაფქინიში“ (Yalı Çapkını) რომელი ქალაქიდან ჩამოჰყავთ სეირანი ფერიტის ცოლად?', '🧿 In "Yalı Çapkını" (Golden Boy), from which Turkish city is Seyran brought to marry Ferit?',
+    ['იზმირი', 'გაზიანთეფი (ანთეფი)', 'ანტალია', 'ტრაპიზონი'], ['İzmir', 'Gaziantep', 'Antalya', 'Trabzon'], 1),
+  q('tr25', '🧿 „ფოთოლცვენაში“ (Yaprak Dökümü) რა პროფესია ჰქონდა ოჯახის უფროსს, ალი რიზა თექინს სტამბოლში გადმოსვლამდე?', '🧿 In "Yaprak Dökümü" (The Fall of Leaves), what former post did patriarch Ali Rıza Tekin hold?',
+    ['სასამართლოს მოსამართლე', 'რაიონის გამგებელი (ქაიმაქამი)', 'არქიტექტორი', 'საზღვაო კაპიტანი'], ['Circuit judge', 'District governor (Kaymakam)', 'Architect', 'Sea captain'], 1),
+];
+// [TEMP_TURKISH_END]
+
 function seededRng(seed) {
   let s = seed >>> 0;
   return () => {
@@ -531,6 +596,13 @@ export function buildDuelDeck(topicId, count, seed, allPhotoLevels, sportsChalle
     const picked = prioritizeUnseen(GENERAL_KNOWLEDGE_QUESTIONS, (x) => x.id, excludeSet, rng).slice(0, count);
     return picked.map((item) => cloneMcqForDuel(item, rng));
   }
+
+  // [TEMP_TURKISH_START]
+  if (topicId === 'turkish') {
+    const picked = prioritizeUnseen(TURKISH_SERIES_QUESTIONS, (x) => x.id, excludeSet, rng).slice(0, count);
+    return picked.map((item) => cloneMcqForDuel(item, rng));
+  }
+  // [TEMP_TURKISH_END]
 
   if (topicId === 'football') {
     const splits = prioritizeUnseen(

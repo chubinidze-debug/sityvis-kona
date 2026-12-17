@@ -1,15 +1,18 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=14';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=14';
-import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=14';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=14';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=15';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=15';
+import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=15';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=15';
 import {
   DUEL_TOPICS,
   DUEL_COUNTS,
   GEORGIA_CULTURE_QUESTIONS,
   GENERAL_KNOWLEDGE_QUESTIONS,
   MOVIES_SERIES_QUESTIONS,
+  // [TEMP_TURKISH_START]
+  TURKISH_SERIES_QUESTIONS,
+  // [TEMP_TURKISH_END]
   buildDuelDeck,
-} from './duel-data.js?v=14';
+} from './duel-data.js?v=15';
 import {
   createDuelRoom,
   joinDuelRoom,
@@ -19,7 +22,7 @@ import {
   rematchDuelRoom,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=14';
+} from './live-duel.js?v=15';
 import {
   getUserRank,
   getNextRank,
@@ -28,11 +31,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=14';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=14';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=14';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=14';
-import { soundFX } from './sound.js?v=14';
+} from './progression.js?v=15';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=15';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=15';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=15';
+import { soundFX } from './sound.js?v=15';
 import {
   AVATARS,
   getCurrentUser,
@@ -47,7 +50,7 @@ import {
   totalSolvedCount,
   syncAccountToCloud,
   recordSeenQuizIds,
-} from './auth.js?v=14';
+} from './auth.js?v=15';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS, ...EXTRA_PHOTO_LEVELS];
@@ -2163,6 +2166,9 @@ function getTopicKeys(topicId) {
   if (topicId === 'movies') return MOVIES_SERIES_QUESTIONS.map((q) => q.id);
   if (topicId === 'general') return GENERAL_KNOWLEDGE_QUESTIONS.map((q) => q.id);
   if (topicId === 'football') return SPORTS_CHALLENGES.map((s) => `sport_${s.id}`);
+  // [TEMP_TURKISH_START]
+  if (topicId === 'turkish') return TURKISH_SERIES_QUESTIONS.map((q) => q.id);
+  // [TEMP_TURKISH_END]
   return [
     ...ALL_LEVELS.map((l) => `photo_${l.id}`),
     ...GEORGIA_CULTURE_QUESTIONS.map((q) => q.id),
@@ -3983,7 +3989,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=14')
+        .register('./sw.js?v=15')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
