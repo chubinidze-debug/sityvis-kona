@@ -1,6 +1,6 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=9';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=9';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=9';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=10';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=10';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=10';
 import {
   getUserRank,
   getNextRank,
@@ -9,11 +9,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=9';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=9';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=9';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=9';
-import { soundFX } from './sound.js?v=9';
+} from './progression.js?v=10';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=10';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=10';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=10';
+import { soundFX } from './sound.js?v=10';
 import {
   AVATARS,
   getCurrentUser,
@@ -23,8 +23,10 @@ import {
   loginAsGuest,
   logoutUser,
   getLeaderboard,
+  getLocalAccounts,
+  resetLocalPassword,
   totalSolvedCount,
-} from './auth.js?v=9';
+} from './auth.js?v=10';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -722,6 +724,13 @@ function applyPrefsAndTranslations() {
   document.getElementById('lbl-w-reg-pass').textContent = t('lblPassword');
   document.getElementById('lbl-w-reg-avatar').textContent = t('lblAvatar');
   document.getElementById('btn-w-register-submit').textContent = t('btnRegisterSubmit');
+  document.getElementById('btn-w-forgot-pass').textContent = t('btnForgotPass');
+  document.getElementById('lbl-w-reset-hint').textContent = t('resetPassHint');
+  document.getElementById('lbl-w-reset-user').textContent = t('lblUsername');
+  document.getElementById('welcome-reset-username').placeholder = t('phUsername');
+  document.getElementById('lbl-w-reset-pass').textContent = t('lblNewPass');
+  document.getElementById('btn-w-reset-submit').textContent = t('btnResetSubmit');
+  document.getElementById('btn-w-back-login').textContent = t('btnBackToLogin');
   document.getElementById('btn-welcome-guest').textContent = t('btnGuestPlay');
 
   // Home Hub static strings
@@ -766,6 +775,13 @@ function applyPrefsAndTranslations() {
   document.getElementById('lbl-reg-pass').textContent = t('lblPassword');
   document.getElementById('lbl-reg-avatar').textContent = t('lblAvatar');
   document.getElementById('btn-register-submit').textContent = t('btnRegisterSubmit');
+  document.getElementById('btn-forgot-pass').textContent = t('btnForgotPass');
+  document.getElementById('lbl-reset-hint').textContent = t('resetPassHint');
+  document.getElementById('lbl-reset-user').textContent = t('lblUsername');
+  document.getElementById('reset-username').placeholder = t('phUsername');
+  document.getElementById('lbl-reset-pass').textContent = t('lblNewPass');
+  document.getElementById('btn-reset-submit').textContent = t('btnResetSubmit');
+  document.getElementById('btn-back-login').textContent = t('btnBackToLogin');
   document.getElementById('btn-guest-play').textContent = t('btnGuestPlay');
   document.getElementById('btn-logout').textContent = t('accountLogout');
   document.getElementById('lbl-acc-bal').textContent = t('statBalance');
@@ -2403,25 +2419,34 @@ function bindAuthFormGroup({
   tabRegId,
   formLoginId,
   formRegId,
+  formResetId,
   errId,
   loginUserId,
   loginPassId,
   regUserId,
   regDisplayId,
   regPassId,
+  forgotBtnId,
+  backLoginBtnId,
+  resetUserId,
+  resetPassId,
+  savedAccountsId,
   guestBtnId,
 }) {
   const tabLogin = document.getElementById(tabLoginId);
   const tabReg = document.getElementById(tabRegId);
   const formLogin = document.getElementById(formLoginId);
   const formReg = document.getElementById(formRegId);
+  const formReset = document.getElementById(formResetId);
   const errEl = document.getElementById(errId);
+  const savedEl = document.getElementById(savedAccountsId);
 
   const showLoginTab = () => {
     tabLogin.classList.add('active');
     tabReg.classList.remove('active');
     formLogin.classList.remove('hidden');
     formReg.classList.add('hidden');
+    formReset.classList.add('hidden');
     errEl.classList.add('hidden');
   };
 
@@ -2431,8 +2456,48 @@ function bindAuthFormGroup({
     tabLogin.classList.remove('active');
     formReg.classList.remove('hidden');
     formLogin.classList.add('hidden');
+    formReset.classList.add('hidden');
     errEl.classList.add('hidden');
   });
+
+  document.getElementById(forgotBtnId).addEventListener('click', () => {
+    formLogin.classList.add('hidden');
+    formReg.classList.add('hidden');
+    formReset.classList.remove('hidden');
+    errEl.classList.add('hidden');
+
+    const typedUser = document.getElementById(loginUserId).value.trim();
+    const resetInput = document.getElementById(resetUserId);
+    if (typedUser) resetInput.value = typedUser;
+
+    const accounts = getLocalAccounts();
+    savedEl.innerHTML = '';
+    if (accounts.length > 0) {
+      const lbl = document.createElement('span');
+      lbl.className = 'saved-accounts-lbl';
+      lbl.textContent = t('savedAccountsLabel');
+      savedEl.appendChild(lbl);
+      for (const acc of accounts) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'saved-account-chip';
+        chip.textContent = `${acc.avatar} ${acc.username}`;
+        chip.addEventListener('click', () => {
+          resetInput.value = acc.username;
+          document.getElementById(resetPassId).focus();
+        });
+        savedEl.appendChild(chip);
+      }
+      savedEl.classList.remove('hidden');
+      if (!resetInput.value && accounts.length === 1) {
+        resetInput.value = accounts[0].username;
+      }
+    } else {
+      savedEl.classList.add('hidden');
+    }
+  });
+
+  document.getElementById(backLoginBtnId).addEventListener('click', showLoginTab);
 
   formLogin.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -2466,6 +2531,25 @@ function bindAuthFormGroup({
       return;
     }
     soundFX.playWin();
+    enterHomeAfterAuth(res.user);
+  });
+
+  formReset.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.classList.add('hidden');
+    const res = await resetLocalPassword({
+      username: document.getElementById(resetUserId).value,
+      newPassword: document.getElementById(resetPassId).value,
+    });
+    if (!res.ok) {
+      errEl.textContent = t(res.error);
+      errEl.classList.remove('hidden');
+      soundFX.playError();
+      return;
+    }
+    document.getElementById(resetPassId).value = '';
+    soundFX.playWin();
+    showToast(t('toastPassReset'));
     enterHomeAfterAuth(res.user);
   });
 
@@ -2657,12 +2741,18 @@ function wireEvents() {
     tabRegId: 'tab-auth-register',
     formLoginId: 'form-login',
     formRegId: 'form-register',
+    formResetId: 'form-reset',
     errId: 'auth-error',
     loginUserId: 'login-username',
     loginPassId: 'login-password',
     regUserId: 'reg-username',
     regDisplayId: 'reg-display',
     regPassId: 'reg-password',
+    forgotBtnId: 'btn-forgot-pass',
+    backLoginBtnId: 'btn-back-login',
+    resetUserId: 'reset-username',
+    resetPassId: 'reset-password',
+    savedAccountsId: 'modal-saved-accounts',
     guestBtnId: 'btn-guest-play',
   });
 
@@ -2671,12 +2761,18 @@ function wireEvents() {
     tabRegId: 'welcome-tab-register',
     formLoginId: 'welcome-form-login',
     formRegId: 'welcome-form-register',
+    formResetId: 'welcome-form-reset',
     errId: 'welcome-auth-error',
     loginUserId: 'welcome-login-username',
     loginPassId: 'welcome-login-password',
     regUserId: 'welcome-reg-username',
     regDisplayId: 'welcome-reg-display',
     regPassId: 'welcome-reg-password',
+    forgotBtnId: 'btn-w-forgot-pass',
+    backLoginBtnId: 'btn-w-back-login',
+    resetUserId: 'welcome-reset-username',
+    resetPassId: 'welcome-reset-password',
+    savedAccountsId: 'welcome-saved-accounts',
     guestBtnId: 'btn-welcome-guest',
   });
 
@@ -2752,7 +2848,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=9')
+        .register('./sw.js?v=10')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });

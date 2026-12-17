@@ -123,6 +123,14 @@ export const TRANSLATIONS = {
     errUserExists: 'ეს მომხმარებელი უკვე რეგისტრირებულია',
     errShortPass: 'პაროლი მინ. 4 სიმბოლო უნდა იყოს',
     errInvalidCreds: 'სახელი ან პაროლი არასწორია',
+    errUserNotFound: 'ეს მომხმარებელი ამ მოწყობილობაზე ვერ მოიძებნა',
+    btnForgotPass: '🔑 პაროლი დაგავიწყდა?',
+    resetPassHint: 'ჩაწერე შენი მომხმარებლის სახელი და ახალი პაროლი — ყველა ქულა და ლეველი შეგინარჩუნდება.',
+    lblNewPass: 'ახალი პაროლი (მინ. 4 სიმბოლო)',
+    btnResetSubmit: 'პაროლის შეცვლა და შესვლა',
+    btnBackToLogin: '← შესვლაზე დაბრუნება',
+    toastPassReset: 'პაროლი წარმატებით შეიცვალა! 🔑',
+    savedAccountsLabel: 'ამ მოწყობილობაზე შენახული:',
     welcomeUser: (name) => `მოგესალმები, ${name}!`,
 
     // Victory Modal
@@ -337,6 +345,14 @@ export const TRANSLATIONS = {
     errUserExists: 'This username is already taken',
     errShortPass: 'Password must be at least 4 characters',
     errInvalidCreds: 'Invalid username or password',
+    errUserNotFound: 'Account not found on this device',
+    btnForgotPass: '🔑 Forgot password?',
+    resetPassHint: 'Enter your username and a new password — all your points and levels stay safe.',
+    lblNewPass: 'New password (min 4 chars)',
+    btnResetSubmit: 'Reset Password & Sign In',
+    btnBackToLogin: '← Back to Sign In',
+    toastPassReset: 'Password updated successfully! 🔑',
+    savedAccountsLabel: 'Saved on this device:',
     welcomeUser: (name) => `Welcome, ${name}!`,
 
     // Victory Modal

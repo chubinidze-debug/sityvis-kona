@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -102,6 +102,7 @@
             <input type="password" id="welcome-login-password" autocomplete="current-password" required />
           </label>
           <button class="primary-btn full-width" id="btn-w-login-submit" type="submit">შესვლა</button>
+          <button class="text-link-btn" id="btn-w-forgot-pass" type="button">🔑 პაროლი დაგავიწყდა?</button>
         </form>
 
         <form id="welcome-form-register" class="auth-form hidden">
@@ -122,6 +123,21 @@
             <div class="avatar-picker" id="welcome-avatar-picker"></div>
           </div>
           <button class="primary-btn full-width" id="btn-w-register-submit" type="submit">ანგარიშის შექმნა (+50 ⭐)</button>
+        </form>
+
+        <form id="welcome-form-reset" class="auth-form hidden">
+          <p class="muted-text compact-hint" id="lbl-w-reset-hint"></p>
+          <div class="saved-accounts-row hidden" id="welcome-saved-accounts"></div>
+          <label class="form-field">
+            <span id="lbl-w-reset-user">მომხმარებლის სახელი</span>
+            <input type="text" id="welcome-reset-username" autocomplete="username" required />
+          </label>
+          <label class="form-field">
+            <span id="lbl-w-reset-pass">ახალი პაროლი (მინ. 4 სიმბოლო)</span>
+            <input type="password" id="welcome-reset-password" autocomplete="new-password" required />
+          </label>
+          <button class="primary-btn full-width" id="btn-w-reset-submit" type="submit">პაროლის შეცვლა და შესვლა</button>
+          <button class="text-link-btn" id="btn-w-back-login" type="button">← შესვლაზე დაბრუნება</button>
         </form>
 
         <div class="divider-or"><span>ან</span></div>
@@ -416,6 +432,7 @@
               <input type="password" id="login-password" autocomplete="current-password" required />
             </label>
             <button class="primary-btn full-width" id="btn-login-submit" type="submit">შესვლა</button>
+            <button class="text-link-btn" id="btn-forgot-pass" type="button">🔑 პაროლი დაგავიწყდა?</button>
           </form>
 
           <form id="form-register" class="auth-form hidden">
@@ -436,6 +453,21 @@
               <div class="avatar-picker" id="avatar-picker"></div>
             </div>
             <button class="primary-btn full-width" id="btn-register-submit" type="submit">ანგარიშის შექმნა (+50 ⭐)</button>
+          </form>
+
+          <form id="form-reset" class="auth-form hidden">
+            <p class="muted-text compact-hint" id="lbl-reset-hint"></p>
+            <div class="saved-accounts-row hidden" id="modal-saved-accounts"></div>
+            <label class="form-field">
+              <span id="lbl-reset-user">მომხმარებლის სახელი</span>
+              <input type="text" id="reset-username" autocomplete="username" required />
+            </label>
+            <label class="form-field">
+              <span id="lbl-reset-pass">ახალი პაროლი (მინ. 4 სიმბოლო)</span>
+              <input type="password" id="reset-password" autocomplete="new-password" required />
+            </label>
+            <button class="primary-btn full-width" id="btn-reset-submit" type="submit">პაროლის შეცვლა და შესვლა</button>
+            <button class="text-link-btn" id="btn-back-login" type="button">← შესვლაზე დაბრუნება</button>
           </form>
 
           <div class="divider-or"><span>ან</span></div>
@@ -751,6 +783,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=9"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>

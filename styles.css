@@ -2339,3 +2339,53 @@ body {
 .sports-actions-row > button {
   flex: 1;
 }
+
+/* Password Reset Flow */
+.text-link-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 4px 2px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.compact-hint {
+  margin: 0 0 6px;
+  font-size: 0.76rem;
+  line-height: 1.38;
+}
+
+.saved-accounts-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.saved-accounts-lbl {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.saved-account-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.saved-account-chip:active {
+  transform: scale(0.96);
+}

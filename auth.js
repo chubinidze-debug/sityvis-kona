@@ -206,6 +206,45 @@ export async function loginUser({ username, password }) {
   return { ok: true, user };
 }
 
+export function getLocalAccounts() {
+  const store = loadStore();
+  return Object.values(store.users)
+    .filter((u) => u && !u.isGuest && u.username)
+    .map((u) => ({
+      username: u.username,
+      displayName: u.displayName || u.username,
+      avatar: u.avatar || '🎭',
+    }));
+}
+
+export async function resetLocalPassword({ username, newPassword }) {
+  const cleanUser = String(username || '').trim().toLowerCase();
+  const pass = String(newPassword || '');
+
+  if (pass.length < 4) {
+    return { ok: false, error: 'errShortPass' };
+  }
+
+  const store = loadStore();
+  const user = store.users[cleanUser];
+  if (!user || user.isGuest) {
+    return { ok: false, error: 'errUserNotFound' };
+  }
+
+  const salt = randomSalt();
+  const passwordHash = await hashPassword(pass, salt);
+  const updated = ensureProfileDefaults({
+    ...user,
+    salt,
+    passwordHash,
+  });
+
+  store.users[cleanUser] = updated;
+  store.currentUsername = cleanUser;
+  saveStore(store);
+  return { ok: true, user: updated };
+}
+
 export function loginAsGuest(lang = 'ka') {
   const store = loadStore();
   if (!store.users.guest) {
