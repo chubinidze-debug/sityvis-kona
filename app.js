@@ -1,5 +1,6 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=8';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=8';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=9';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=9';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=9';
 import {
   getUserRank,
   getNextRank,
@@ -8,11 +9,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=8';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=8';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=8';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=8';
-import { soundFX } from './sound.js?v=8';
+} from './progression.js?v=9';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=9';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=9';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=9';
+import { soundFX } from './sound.js?v=9';
 import {
   AVATARS,
   getCurrentUser,
@@ -23,7 +24,7 @@ import {
   logoutUser,
   getLeaderboard,
   totalSolvedCount,
-} from './auth.js?v=8';
+} from './auth.js?v=9';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -49,12 +50,21 @@ function loadPrefs() {
 let prefs = loadPrefs();
 let currentUser = getCurrentUser();
 
-// Game Mode State: 'campaign' | 'pack' | 'daily' | 'blitz' | 'challenge'
-let gameMode = 'campaign';
+// Screen & Game Mode State
+let activeScreen = 'auth'; // 'auth' | 'home' | 'game' | 'sports'
+let gameMode = 'campaign'; // 'campaign' | 'pack' | 'daily' | 'blitz' | 'challenge'
 let activeLevel = LEVELS[0];
 let activeLevelIdx = 0;
 let activePack = null;
 let activePackIdx = 0;
+
+let sportsState = {
+  idx: 0,
+  splitPicks: [null, null, null],
+  hintUsed: false,
+  answered: false,
+  wrongOptIds: new Set(),
+};
 
 let currentSlots = [];
 let lockedPositions = new Set();
@@ -293,6 +303,7 @@ function startCampaignLevel(idx) {
   if (!currentUser) currentUser = loginAsGuest(prefs.lang);
   activeLevelIdx = Math.max(0, Math.min(LEVELS.length - 1, idx));
   const lvl = LEVELS[activeLevelIdx];
+  showScreen('game');
   loadBoardForLevel(lvl);
   preloadNextPhotos(LEVELS[activeLevelIdx + 1]);
 }
@@ -305,6 +316,7 @@ function startPackLevel(packId, levelIdxInPack) {
   activePack = pack;
   activePackIdx = Math.max(0, Math.min(pack.levels.length - 1, levelIdxInPack));
   const lvl = pack.levels[activePackIdx];
+  showScreen('game');
   loadBoardForLevel(lvl);
   preloadNextPhotos(pack.levels[activePackIdx + 1]);
 }
@@ -314,6 +326,7 @@ function startDailyChallenge() {
   gameMode = 'daily';
   const today = getLocalDateStr();
   const lvl = getDailyLevelForDate(today);
+  showScreen('game');
   loadBoardForLevel(lvl, 999);
 }
 
@@ -329,6 +342,7 @@ function startBlitzMode() {
     queue: shuffleWithRng(ALL_LEVELS, rng),
     queueIdx: 0,
   };
+  showScreen('game');
   loadBoardForLevel(blitzState.queue[0], Date.now() & 0xffff);
   preloadNextPhotos(blitzState.queue[1]);
 
@@ -396,6 +410,7 @@ function startFriendDuel(seedOverride = null) {
     shareUrl: '',
   };
 
+  showScreen('game');
   loadBoardForLevel(duelState.levels[0], seed);
   preloadNextPhotos(duelState.levels[1]);
 
@@ -589,11 +604,10 @@ function renderHud() {
   document.getElementById('hud-username').textContent = currentUser?.displayName || 'სტუმარი';
   document.getElementById('hud-points').textContent = String(currentUser?.points ?? 0);
 
-  // Mode nav active state
-  document.getElementById('nav-campaign').classList.toggle('active', gameMode === 'campaign');
-  document.getElementById('nav-daily').classList.toggle('active', gameMode === 'daily');
-  document.getElementById('nav-blitz').classList.toggle('active', gameMode === 'blitz');
-  document.getElementById('nav-packs').classList.toggle('active', gameMode === 'pack');
+  if (activeScreen === 'home') renderHomeHub();
+  if (activeScreen === 'sports') {
+    document.getElementById('sports-points').textContent = String(currentUser?.points ?? 0);
+  }
 
   const isTimed = gameMode === 'blitz' || gameMode === 'challenge';
   document.getElementById('standard-meta').classList.toggle('hidden', isTimed);
@@ -683,12 +697,50 @@ function applyPrefsAndTranslations() {
 
   document.getElementById('toggle-theme').checked = prefs.theme === 'light';
   document.getElementById('toggle-sound').checked = prefs.sound;
-  document.getElementById('btn-lang').textContent = prefs.lang.toUpperCase();
+  const langCode = prefs.lang.toUpperCase();
+  document.getElementById('btn-lang').textContent = langCode;
+  document.getElementById('btn-home-lang').textContent = langCode;
+  document.getElementById('btn-welcome-lang').textContent = langCode;
+  document.getElementById('btn-game-home').textContent = t('homeBackBtn');
+  document.getElementById('btn-sports-home').textContent = t('homeBackBtn');
 
-  document.getElementById('lbl-nav-campaign').textContent = t('navCampaign');
-  document.getElementById('lbl-nav-daily').textContent = t('navDaily');
-  document.getElementById('lbl-nav-blitz').textContent = t('navBlitz');
-  document.getElementById('lbl-nav-packs').textContent = t('navPacks');
+  // Welcome Auth screen strings
+  document.getElementById('welcome-title').textContent = t('appTitle');
+  document.getElementById('welcome-tagline').textContent = t('welcomeTagline');
+  document.getElementById('welcome-f1').textContent = t('welcomeFeature1');
+  document.getElementById('welcome-f2').textContent = t('welcomeFeature2');
+  document.getElementById('welcome-f3').textContent = t('welcomeFeature3');
+  document.getElementById('welcome-tab-login').textContent = t('tabLogin');
+  document.getElementById('welcome-tab-register').textContent = t('tabRegister');
+  document.getElementById('lbl-w-login-user').textContent = t('lblUsername');
+  document.getElementById('lbl-w-login-pass').textContent = t('lblPassword');
+  document.getElementById('btn-w-login-submit').textContent = t('btnLoginSubmit');
+  document.getElementById('lbl-w-reg-user').textContent = t('lblUsername');
+  document.getElementById('welcome-reg-username').placeholder = t('phUsername');
+  document.getElementById('lbl-w-reg-display').textContent = t('lblDisplayName');
+  document.getElementById('welcome-reg-display').placeholder = t('phDisplayName');
+  document.getElementById('lbl-w-reg-pass').textContent = t('lblPassword');
+  document.getElementById('lbl-w-reg-avatar').textContent = t('lblAvatar');
+  document.getElementById('btn-w-register-submit').textContent = t('btnRegisterSubmit');
+  document.getElementById('btn-welcome-guest').textContent = t('btnGuestPlay');
+
+  // Home Hub static strings
+  document.getElementById('home-continue-title').textContent = t('homeContinueTitle');
+  document.getElementById('btn-home-continue').textContent = t('homeContinueBtn');
+  document.getElementById('home-sports-badge').textContent = t('homeSportsBadge');
+  document.getElementById('home-sports-title').textContent = t('homeSportsTitle');
+  document.getElementById('home-sports-desc').textContent = t('homeSportsDesc');
+  document.getElementById('lbl-home-daily').textContent = t('dailyTitle');
+  document.getElementById('lbl-home-blitz').textContent = t('navBlitz');
+  document.getElementById('lbl-home-packs').textContent = t('navPacks');
+  document.getElementById('lbl-home-duel').textContent = t('navDuel');
+  document.getElementById('lbl-dock-shop').textContent = prefs.lang === 'en' ? 'Shop' : 'მაღაზია';
+  document.getElementById('lbl-dock-records').textContent = prefs.lang === 'en' ? 'Top-50' : 'ტოპ-50';
+  document.getElementById('lbl-dock-install').textContent = t('installTitle');
+
+  // Sports Arena static strings
+  document.getElementById('sports-screen-title').textContent = t('sportsTitle');
+  document.getElementById('btn-sports-next').textContent = t('sportsNextBtn');
 
   document.getElementById('tag-photo-1').textContent = t('photo1Label');
   document.getElementById('tag-photo-2').textContent = t('photo2Label');
@@ -804,6 +856,8 @@ function renderAll() {
   renderHud();
   renderSlots();
   renderTray();
+  if (activeScreen === 'home') renderHomeHub();
+  if (activeScreen === 'sports') renderSportChallenge();
 }
 
 function pickTrayTile(trayId) {
@@ -1678,18 +1732,21 @@ function renderAuthModal() {
 }
 
 function renderAvatarPicker() {
-  const el = document.getElementById('avatar-picker');
-  el.innerHTML = '';
-  for (const av of AVATARS) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = `avatar-opt${av === selectedAvatar ? ' selected' : ''}`;
-    btn.textContent = av;
-    btn.addEventListener('click', () => {
-      selectedAvatar = av;
-      renderAvatarPicker();
-    });
-    el.appendChild(btn);
+  for (const id of ['avatar-picker', 'welcome-avatar-picker']) {
+    const el = document.getElementById(id);
+    if (!el) continue;
+    el.innerHTML = '';
+    for (const av of AVATARS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `avatar-opt${av === selectedAvatar ? ' selected' : ''}`;
+      btn.textContent = av;
+      btn.addEventListener('click', () => {
+        selectedAvatar = av;
+        renderAvatarPicker();
+      });
+      el.appendChild(btn);
+    }
   }
 }
 
@@ -1925,6 +1982,500 @@ function launchConfetti() {
   requestAnimationFrame(tick);
 }
 
+function showScreen(name) {
+  activeScreen = name;
+  for (const s of ['auth', 'home', 'game', 'sports']) {
+    const el = document.getElementById(`screen-${s}`);
+    if (!el) continue;
+    el.classList.toggle('hidden', s !== name);
+    if (s === name) el.scrollTop = 0;
+  }
+  if (name === 'auth') renderAvatarPicker();
+  if (name === 'home') renderHomeHub();
+}
+
+function renderHomeHub() {
+  if (!currentUser) return;
+  document.getElementById('home-avatar').textContent = currentUser.avatar || '🎭';
+  document.getElementById('home-username').textContent = currentUser.displayName || 'სტუმარი';
+  document.getElementById('home-points').textContent = String(currentUser.points ?? 0);
+
+  const curIdx = Math.min(LEVELS.length - 1, currentUser.currentLevelIdx || 0);
+  const lvl = LEVELS[curIdx];
+  const tier = DIFFICULTY_TIERS[lvl.tier];
+  const tierName = prefs.lang === 'en' ? tier.en : tier.ka;
+  document.getElementById('home-continue-tier').textContent = `${tierName} · 🔥 ${currentUser.streak || 0}`;
+  document.getElementById('home-continue-desc').textContent = t(
+    'homeContinueDesc',
+    lvl.id,
+    LEVELS.length,
+    currentUser.solvedIds?.length || 0
+  );
+
+  const solvedSports = currentUser.solvedSportIds?.length || 0;
+  document.getElementById('home-sports-progress').textContent = t(
+    'homeSportsProgress',
+    solvedSports,
+    SPORTS_CHALLENGES.length
+  );
+
+  const todayDone = Boolean(currentUser.dailyHistory?.[getLocalDateStr()]);
+  document.getElementById('sub-home-daily').textContent = todayDone ? '✓ +35 ⭐' : '+35 ⭐';
+  document.getElementById('sub-home-blitz').textContent =
+    (currentUser.bestBlitzScore || 0) > 0
+      ? `🏆 ${currentUser.bestBlitzScore}`
+      : (prefs.lang === 'en' ? '60s Sprint' : '60წმ სპრინტი');
+  const packDone = currentUser.solvedPackIds?.length || 0;
+  document.getElementById('sub-home-packs').textContent = `${packDone}/${ALL_PACK_LEVELS.length}`;
+  document.getElementById('sub-home-duel').textContent = prefs.lang === 'en' ? 'vs Friend' : 'მეგობართან';
+}
+
+function enterHomeAfterAuth(user) {
+  currentUser = user;
+  closeModals();
+  showToast(t('welcomeUser', currentUser.displayName));
+  applyPrefsAndTranslations();
+  renderHomeHub();
+  showScreen('home');
+  triggerOnlineSync();
+}
+
+// ---------- Sports Arena ----------
+function resetSportRoundState(idx) {
+  sportsState = {
+    idx,
+    splitPicks: [null, null, null],
+    hintUsed: false,
+    answered: false,
+    wrongOptIds: new Set(),
+  };
+}
+
+function startSportsArena() {
+  stopActiveTimers();
+  if (!currentUser) currentUser = loginAsGuest(prefs.lang);
+  const solvedSet = new Set(currentUser.solvedSportIds || []);
+  const firstUnsolved = SPORTS_CHALLENGES.findIndex((c) => !solvedSet.has(c.id));
+  resetSportRoundState(firstUnsolved >= 0 ? firstUnsolved : 0);
+  showScreen('sports');
+  renderSportChallenge();
+}
+
+function renderSportChallenge() {
+  const stage = document.getElementById('sports-stage');
+  const clueBox = document.getElementById('sports-clue-box');
+  const factBox = document.getElementById('sports-fact-box');
+  const hintBtn = document.getElementById('btn-sports-hint');
+  const nextBtn = document.getElementById('btn-sports-next');
+
+  document.getElementById('sports-points').textContent = String(currentUser?.points ?? 0);
+
+  if (sportsState.idx >= SPORTS_CHALLENGES.length) {
+    document.getElementById('sports-type-badge').textContent = t('sportsTitle');
+    document.getElementById('sports-progress').textContent = `${SPORTS_CHALLENGES.length} / ${SPORTS_CHALLENGES.length}`;
+    document.getElementById('sports-reward-pill').textContent = '🏆';
+    clueBox.classList.add('hidden');
+    factBox.classList.add('hidden');
+    hintBtn.classList.add('hidden');
+    nextBtn.classList.add('hidden');
+    stage.innerHTML = '';
+
+    const h = document.createElement('h3');
+    h.className = 'sports-prompt';
+    h.textContent = t('sportsCompleteTitle');
+    const p = document.createElement('p');
+    p.className = 'muted-text';
+    p.style.textAlign = 'center';
+    p.textContent = t('sportsCompleteDesc');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'primary-btn full-width';
+    btn.textContent = prefs.lang === 'en' ? 'Play Again from #1' : 'თავიდან დაწყება (#1)';
+    btn.addEventListener('click', () => {
+      resetSportRoundState(0);
+      renderSportChallenge();
+    });
+    stage.appendChild(h);
+    stage.appendChild(p);
+    stage.appendChild(btn);
+    return;
+  }
+
+  const item = SPORTS_CHALLENGES[sportsState.idx];
+  const lang = prefs.lang === 'en' ? 'en' : 'ka';
+  const typeKeyMap = {
+    split3: 'sportsTypeSplit3',
+    career: 'sportsTypeCareer',
+    stat: 'sportsTypeStat',
+    trivia: 'sportsTypeTrivia',
+  };
+
+  document.getElementById('sports-type-badge').textContent = t(typeKeyMap[item.type] || 'sportsTypeTrivia');
+  document.getElementById('sports-progress').textContent = `${sportsState.idx + 1} / ${SPORTS_CHALLENGES.length}`;
+  document.getElementById('sports-reward-pill').textContent = `+${item.reward} ⭐`;
+
+  hintBtn.classList.toggle('hidden', sportsState.answered || sportsState.hintUsed);
+  hintBtn.textContent = t('sportsHintBtn', SPORT_HINT_PRICE);
+  nextBtn.classList.toggle('hidden', !sportsState.answered);
+  nextBtn.textContent = t('sportsNextBtn');
+
+  if (sportsState.hintUsed) {
+    clueBox.textContent = `💡 ${item.hint[lang]}`;
+    clueBox.classList.remove('hidden');
+  } else {
+    clueBox.classList.add('hidden');
+  }
+
+  if (sportsState.answered) {
+    factBox.textContent = `✅ ${item.fact[lang]}`;
+    factBox.classList.remove('hidden');
+  } else {
+    factBox.classList.add('hidden');
+  }
+
+  stage.innerHTML = '';
+  const promptEl = document.createElement('h3');
+  promptEl.className = 'sports-prompt';
+  promptEl.textContent = item.prompt[lang];
+  stage.appendChild(promptEl);
+
+  if (item.type === 'split3') {
+    const layout = document.createElement('div');
+    layout.className = 'split3-layout';
+
+    const frame = document.createElement('div');
+    frame.className = 'split3-frame';
+    item.slices.forEach((sl, pos) => {
+      const sliceEl = document.createElement('div');
+      sliceEl.className = 'split3-slice';
+      sliceEl.dataset.pos = String(pos);
+      const img = document.createElement('img');
+      img.className = 'slice-img';
+      img.src = sl.img;
+      img.alt = `${pos + 1}`;
+      img.decoding = 'async';
+      const tag = document.createElement('span');
+      tag.className = 'split3-slice-tag';
+      tag.textContent = String(pos + 1);
+      sliceEl.appendChild(img);
+      sliceEl.appendChild(tag);
+      frame.appendChild(sliceEl);
+    });
+    layout.appendChild(frame);
+
+    const slotLabels = [t('splitSlice1'), t('splitSlice2'), t('splitSlice3')];
+    const slotsCol = document.createElement('div');
+    slotsCol.className = 'split3-slots-col';
+    sportsState.splitPicks.forEach((pickedId, pos) => {
+      const slotBtn = document.createElement('button');
+      slotBtn.type = 'button';
+      slotBtn.className = 'split3-slot';
+      const leftSpan = document.createElement('span');
+      leftSpan.textContent = slotLabels[pos];
+      const rightSpan = document.createElement('strong');
+      if (pickedId) {
+        const ch = item.choices.find((c) => c.id === pickedId);
+        rightSpan.textContent = ch ? `${ch[lang]}${sportsState.answered ? '' : ' ✕'}` : '';
+        slotBtn.classList.add('filled');
+        if (sportsState.answered) {
+          slotBtn.classList.add(pickedId === item.answer[pos] ? 'correct' : 'wrong');
+        }
+      } else {
+        rightSpan.textContent = '—';
+      }
+      slotBtn.appendChild(leftSpan);
+      slotBtn.appendChild(rightSpan);
+      if (!sportsState.answered && pickedId) {
+        slotBtn.addEventListener('click', () => removeSplitSlot(pos));
+      }
+      slotsCol.appendChild(slotBtn);
+    });
+    layout.appendChild(slotsCol);
+
+    if (sportsState.answered) {
+      const revRow = document.createElement('div');
+      revRow.className = 'split3-reveal-row';
+      item.slices.forEach((sl) => {
+        const card = document.createElement('div');
+        card.className = 'split3-mini-card';
+        const img = document.createElement('img');
+        img.src = sl.img;
+        img.alt = sl[lang];
+        const sp = document.createElement('span');
+        sp.textContent = sl[lang];
+        card.appendChild(img);
+        card.appendChild(sp);
+        revRow.appendChild(card);
+      });
+      layout.appendChild(revRow);
+    } else {
+      const pickLbl = document.createElement('div');
+      pickLbl.className = 'split3-pick-label';
+      pickLbl.textContent = t('splitPickPrompt');
+      layout.appendChild(pickLbl);
+
+      const shuffledChoices = shuffleWithRng(item.choices, seededRng(item.id * 97));
+      const choicesGrid = document.createElement('div');
+      choicesGrid.className = 'split3-choices';
+      const usedSet = new Set(sportsState.splitPicks.filter(Boolean));
+      for (const ch of shuffledChoices) {
+        const cBtn = document.createElement('button');
+        cBtn.type = 'button';
+        cBtn.className = `split3-choice${usedSet.has(ch.id) ? ' used' : ''}`;
+        cBtn.textContent = ch[lang];
+        cBtn.disabled = usedSet.has(ch.id);
+        cBtn.addEventListener('click', () => pickSplitChoice(ch.id));
+        choicesGrid.appendChild(cBtn);
+      }
+      layout.appendChild(choicesGrid);
+
+      if (sportsState.splitPicks.every(Boolean)) {
+        const checkBtn = document.createElement('button');
+        checkBtn.type = 'button';
+        checkBtn.className = 'primary-btn full-width';
+        checkBtn.id = 'btn-split-check';
+        checkBtn.textContent = t('splitCheckBtn');
+        checkBtn.addEventListener('click', checkSplit3Answer);
+        layout.appendChild(checkBtn);
+      }
+    }
+
+    stage.appendChild(layout);
+    return;
+  }
+
+  if (item.type === 'career') {
+    const track = document.createElement('div');
+    track.className = 'career-track';
+    item.clubs[lang].forEach((club, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'career-club-chip';
+      chip.textContent = club;
+      track.appendChild(chip);
+      if (idx < item.clubs[lang].length - 1) {
+        const arr = document.createElement('span');
+        arr.className = 'career-arrow';
+        arr.textContent = '→';
+        track.appendChild(arr);
+      }
+    });
+    stage.appendChild(track);
+  } else if (item.type === 'stat') {
+    const grid = document.createElement('div');
+    grid.className = 'stat-grid';
+    item.stats[lang].forEach((st) => {
+      const card = document.createElement('div');
+      card.className = 'stat-badge-card';
+      card.textContent = st;
+      grid.appendChild(card);
+    });
+    stage.appendChild(grid);
+  }
+
+  if (sportsState.answered && item.portrait) {
+    const ansOpt = item.options[item.answerIdx];
+    const rev = document.createElement('div');
+    rev.className = 'sports-reveal-portrait';
+    const img = document.createElement('img');
+    img.src = item.portrait;
+    img.alt = ansOpt[lang];
+    const nameEl = document.createElement('strong');
+    nameEl.textContent = ansOpt[lang];
+    rev.appendChild(img);
+    rev.appendChild(nameEl);
+    stage.appendChild(rev);
+  }
+
+  const optsGrid = document.createElement('div');
+  optsGrid.className = 'sports-options-grid';
+  item.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sports-opt';
+    btn.textContent = opt[lang];
+    if (sportsState.wrongOptIds.has(idx)) {
+      btn.classList.add('wrong');
+      btn.disabled = true;
+    }
+    if (sportsState.answered && idx === item.answerIdx) {
+      btn.classList.add('correct');
+    }
+    if (sportsState.answered) {
+      btn.disabled = true;
+    } else {
+      btn.addEventListener('click', () => answerSportMcq(idx));
+    }
+    optsGrid.appendChild(btn);
+  });
+  stage.appendChild(optsGrid);
+}
+
+function pickSplitChoice(choiceId) {
+  if (sportsState.answered) return;
+  const emptyIdx = sportsState.splitPicks.findIndex((p) => p === null);
+  if (emptyIdx === -1) return;
+  soundFX.playKey();
+  sportsState.splitPicks[emptyIdx] = choiceId;
+  renderSportChallenge();
+}
+
+function removeSplitSlot(pos) {
+  if (sportsState.answered) return;
+  soundFX.playDelete();
+  sportsState.splitPicks[pos] = null;
+  renderSportChallenge();
+}
+
+function checkSplit3Answer() {
+  const item = SPORTS_CHALLENGES[sportsState.idx];
+  if (!item || sportsState.answered) return;
+  const isRight = item.answer.every((id, i) => sportsState.splitPicks[i] === id);
+  if (isRight) {
+    completeSportChallenge(item);
+  } else {
+    soundFX.playError();
+    showToast(t('splitWrongToast'));
+  }
+}
+
+function answerSportMcq(optIdx) {
+  const item = SPORTS_CHALLENGES[sportsState.idx];
+  if (!item || sportsState.answered) return;
+  if (optIdx === item.answerIdx) {
+    completeSportChallenge(item);
+  } else {
+    sportsState.wrongOptIds.add(optIdx);
+    soundFX.playError();
+    renderSportChallenge();
+  }
+}
+
+function completeSportChallenge(item) {
+  sportsState.answered = true;
+  const already = (currentUser?.solvedSportIds || []).includes(item.id);
+  const pts = already ? 0 : item.reward;
+
+  if (!already) {
+    currentUser = saveCurrentUser((u) => {
+      const set = new Set(u.solvedSportIds || []);
+      set.add(item.id);
+      u.solvedSportIds = Array.from(set);
+      u.points = (u.points || 0) + pts;
+      u.totalEarned = (u.totalEarned || 0) + pts;
+      return u;
+    });
+    soundFX.playWin();
+    launchConfetti();
+    showToast(t('sportsCorrectToast', pts));
+    checkAndAwardAchievements();
+    triggerOnlineSync();
+  } else {
+    soundFX.playWin();
+    showToast(t('sportsAlreadySolved'));
+  }
+  renderSportChallenge();
+}
+
+function useSportHint() {
+  const item = SPORTS_CHALLENGES[sportsState.idx];
+  if (!item || sportsState.answered || sportsState.hintUsed) return;
+  if ((currentUser?.points || 0) < SPORT_HINT_PRICE) {
+    soundFX.playError();
+    showToast(t('notEnoughPoints', SPORT_HINT_PRICE));
+    return;
+  }
+  currentUser = saveCurrentUser((u) => {
+    u.points = Math.max(0, (u.points || 0) - SPORT_HINT_PRICE);
+    return u;
+  });
+  sportsState.hintUsed = true;
+  soundFX.playHintBuy();
+  renderSportChallenge();
+}
+
+function nextSportChallenge() {
+  resetSportRoundState(sportsState.idx + 1);
+  renderSportChallenge();
+}
+
+function bindAuthFormGroup({
+  tabLoginId,
+  tabRegId,
+  formLoginId,
+  formRegId,
+  errId,
+  loginUserId,
+  loginPassId,
+  regUserId,
+  regDisplayId,
+  regPassId,
+  guestBtnId,
+}) {
+  const tabLogin = document.getElementById(tabLoginId);
+  const tabReg = document.getElementById(tabRegId);
+  const formLogin = document.getElementById(formLoginId);
+  const formReg = document.getElementById(formRegId);
+  const errEl = document.getElementById(errId);
+
+  const showLoginTab = () => {
+    tabLogin.classList.add('active');
+    tabReg.classList.remove('active');
+    formLogin.classList.remove('hidden');
+    formReg.classList.add('hidden');
+    errEl.classList.add('hidden');
+  };
+
+  tabLogin.addEventListener('click', showLoginTab);
+  tabReg.addEventListener('click', () => {
+    tabReg.classList.add('active');
+    tabLogin.classList.remove('active');
+    formReg.classList.remove('hidden');
+    formLogin.classList.add('hidden');
+    errEl.classList.add('hidden');
+  });
+
+  formLogin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.classList.add('hidden');
+    const res = await loginUser({
+      username: document.getElementById(loginUserId).value,
+      password: document.getElementById(loginPassId).value,
+    });
+    if (!res.ok) {
+      errEl.textContent = t(res.error);
+      errEl.classList.remove('hidden');
+      soundFX.playError();
+      return;
+    }
+    enterHomeAfterAuth(res.user);
+  });
+
+  formReg.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errEl.classList.add('hidden');
+    const res = await registerUser({
+      username: document.getElementById(regUserId).value,
+      displayName: document.getElementById(regDisplayId).value,
+      avatar: selectedAvatar,
+      password: document.getElementById(regPassId).value,
+    });
+    if (!res.ok) {
+      errEl.textContent = t(res.error);
+      errEl.classList.remove('hidden');
+      soundFX.playError();
+      return;
+    }
+    soundFX.playWin();
+    enterHomeAfterAuth(res.user);
+  });
+
+  document.getElementById(guestBtnId).addEventListener('click', () => {
+    enterHomeAfterAuth(loginAsGuest(prefs.lang));
+  });
+
+  return showLoginTab;
+}
+
 function wireEvents() {
   document.getElementById('btn-profile').addEventListener('click', () => openModal('auth'));
   document.getElementById('btn-points-info').addEventListener('click', () => openModal('shop'));
@@ -1940,13 +2491,36 @@ function wireEvents() {
   document.getElementById('btn-bonus-next').addEventListener('click', () => renderBonusModal());
   document.getElementById('btn-install').addEventListener('click', () => openModal('install'));
 
-  // Mode Nav Bar
-  document.getElementById('nav-campaign').addEventListener('click', () => {
+  // Home Hub & Screen Navigation
+  const goHome = () => {
+    stopActiveTimers();
+    renderHomeHub();
+    showScreen('home');
+  };
+  document.getElementById('btn-game-home').addEventListener('click', goHome);
+  document.getElementById('btn-sports-home').addEventListener('click', goHome);
+
+  document.getElementById('btn-home-profile').addEventListener('click', () => openModal('auth'));
+  document.getElementById('btn-home-points').addEventListener('click', () => openModal('shop'));
+  document.getElementById('btn-home-bonus').addEventListener('click', () => openModal('bonus'));
+  document.getElementById('btn-home-help').addEventListener('click', () => openModal('help'));
+  document.getElementById('btn-home-settings').addEventListener('click', () => openModal('settings'));
+
+  document.getElementById('btn-home-continue').addEventListener('click', () => {
     startCampaignLevel(currentUser?.currentLevelIdx || 0);
   });
-  document.getElementById('nav-daily').addEventListener('click', () => openModal('daily'));
-  document.getElementById('nav-blitz').addEventListener('click', startBlitzMode);
-  document.getElementById('nav-packs').addEventListener('click', () => openModal('packs'));
+  document.getElementById('card-home-sports').addEventListener('click', startSportsArena);
+  document.getElementById('card-home-daily').addEventListener('click', () => openModal('daily'));
+  document.getElementById('card-home-blitz').addEventListener('click', startBlitzMode);
+  document.getElementById('card-home-packs').addEventListener('click', () => openModal('packs'));
+  document.getElementById('card-home-duel').addEventListener('click', () => openDuelModal(null));
+  document.getElementById('btn-home-shop').addEventListener('click', () => openModal('shop'));
+  document.getElementById('btn-home-records').addEventListener('click', () => openModal('records'));
+  document.getElementById('btn-home-install').addEventListener('click', () => openModal('install'));
+
+  // Sports Arena actions
+  document.getElementById('btn-sports-hint').addEventListener('click', useSportHint);
+  document.getElementById('btn-sports-next').addEventListener('click', nextSportChallenge);
 
   document.getElementById('btn-play-daily').addEventListener('click', () => {
     closeModals();
@@ -1960,7 +2534,7 @@ function wireEvents() {
   });
   document.getElementById('btn-blitz-back').addEventListener('click', () => {
     closeModals();
-    startCampaignLevel(currentUser?.currentLevelIdx || 0);
+    goHome();
   });
 
   // 1v1 Duel
@@ -1971,7 +2545,7 @@ function wireEvents() {
   });
   document.getElementById('btn-duel-back').addEventListener('click', () => {
     closeModals();
-    startCampaignLevel(currentUser?.currentLevelIdx || 0);
+    goHome();
   });
   document.getElementById('btn-duel-copy').addEventListener('click', async () => {
     if (!duelState.shareUrl) return;
@@ -2018,6 +2592,8 @@ function wireEvents() {
     renderAll();
   };
   document.getElementById('btn-lang').addEventListener('click', toggleLanguage);
+  document.getElementById('btn-home-lang').addEventListener('click', toggleLanguage);
+  document.getElementById('btn-welcome-lang').addEventListener('click', toggleLanguage);
   document.getElementById('btn-settings-lang').addEventListener('click', toggleLanguage);
 
   document.getElementById('toggle-theme').addEventListener('change', (e) => {
@@ -2075,83 +2651,43 @@ function wireEvents() {
     showToast(t('toastCopied'));
   });
 
-  // Auth tabs & forms
-  const tabLogin = document.getElementById('tab-auth-login');
-  const tabReg = document.getElementById('tab-auth-register');
-  const formLogin = document.getElementById('form-login');
-  const formReg = document.getElementById('form-register');
-  const errEl = document.getElementById('auth-error');
-
-  tabLogin.addEventListener('click', () => {
-    tabLogin.classList.add('active');
-    tabReg.classList.remove('active');
-    formLogin.classList.remove('hidden');
-    formReg.classList.add('hidden');
-    errEl.classList.add('hidden');
+  // Auth tabs & forms (Welcome Screen + Account Modal)
+  const resetModalAuthTab = bindAuthFormGroup({
+    tabLoginId: 'tab-auth-login',
+    tabRegId: 'tab-auth-register',
+    formLoginId: 'form-login',
+    formRegId: 'form-register',
+    errId: 'auth-error',
+    loginUserId: 'login-username',
+    loginPassId: 'login-password',
+    regUserId: 'reg-username',
+    regDisplayId: 'reg-display',
+    regPassId: 'reg-password',
+    guestBtnId: 'btn-guest-play',
   });
 
-  tabReg.addEventListener('click', () => {
-    tabReg.classList.add('active');
-    tabLogin.classList.remove('active');
-    formReg.classList.remove('hidden');
-    formLogin.classList.add('hidden');
-    errEl.classList.add('hidden');
-  });
-
-  formLogin.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errEl.classList.add('hidden');
-    const res = await loginUser({
-      username: document.getElementById('login-username').value,
-      password: document.getElementById('login-password').value,
-    });
-    if (!res.ok) {
-      errEl.textContent = t(res.error);
-      errEl.classList.remove('hidden');
-      soundFX.playError();
-      return;
-    }
-    currentUser = res.user;
-    closeModals();
-    showToast(t('welcomeUser', currentUser.displayName));
-    startCampaignLevel(currentUser.currentLevelIdx || 0);
-    triggerOnlineSync();
-  });
-
-  formReg.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    errEl.classList.add('hidden');
-    const res = await registerUser({
-      username: document.getElementById('reg-username').value,
-      displayName: document.getElementById('reg-display').value,
-      avatar: selectedAvatar,
-      password: document.getElementById('reg-password').value,
-    });
-    if (!res.ok) {
-      errEl.textContent = t(res.error);
-      errEl.classList.remove('hidden');
-      soundFX.playError();
-      return;
-    }
-    currentUser = res.user;
-    closeModals();
-    soundFX.playWin();
-    showToast(t('welcomeUser', currentUser.displayName));
-    startCampaignLevel(0);
-    triggerOnlineSync();
-  });
-
-  document.getElementById('btn-guest-play').addEventListener('click', () => {
-    currentUser = loginAsGuest(prefs.lang);
-    closeModals();
-    startCampaignLevel(currentUser.currentLevelIdx || 0);
+  const resetWelcomeAuthTab = bindAuthFormGroup({
+    tabLoginId: 'welcome-tab-login',
+    tabRegId: 'welcome-tab-register',
+    formLoginId: 'welcome-form-login',
+    formRegId: 'welcome-form-register',
+    errId: 'welcome-auth-error',
+    loginUserId: 'welcome-login-username',
+    loginPassId: 'welcome-login-password',
+    regUserId: 'welcome-reg-username',
+    regDisplayId: 'welcome-reg-display',
+    regPassId: 'welcome-reg-password',
+    guestBtnId: 'btn-welcome-guest',
   });
 
   document.getElementById('btn-logout').addEventListener('click', () => {
     logoutUser();
     currentUser = null;
-    renderAuthModal();
-    tabLogin.click();
+    closeModals();
+    resetModalAuthTab();
+    resetWelcomeAuthTab();
+    applyPrefsAndTranslations();
+    showScreen('auth');
   });
 
   // Modal close
@@ -2168,6 +2704,9 @@ function wireEvents() {
       return;
     }
     if (!backdropEl.classList.contains('hidden')) return;
+    if (activeScreen !== 'game') return;
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
 
     if (e.key === 'Backspace') {
@@ -2213,7 +2752,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=8')
+        .register('./sw.js?v=9')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
@@ -2223,14 +2762,15 @@ function registerServiceWorker() {
 // Initialize app & check incoming 1v1 challenge link
 wireEvents();
 registerServiceWorker();
+applyPrefsAndTranslations();
 
 const urlParams = new URLSearchParams(window.location.search);
 const incomingSeed = Number(urlParams.get('c'));
 
 if (!currentUser) {
-  currentUser = loginAsGuest(prefs.lang);
-  startCampaignLevel(currentUser.currentLevelIdx || 0);
   if (incomingSeed) {
+    currentUser = loginAsGuest(prefs.lang);
+    startCampaignLevel(currentUser.currentLevelIdx || 0);
     openDuelModal({
       seed: incomingSeed,
       from: urlParams.get('from') || 'Friend',
@@ -2238,17 +2778,20 @@ if (!currentUser) {
       time: Number(urlParams.get('t') || 0),
     });
   } else {
-    openModal('auth');
+    showScreen('auth');
   }
 } else {
-  startCampaignLevel(currentUser.currentLevelIdx || 0);
   triggerOnlineSync();
   if (incomingSeed) {
+    startCampaignLevel(currentUser.currentLevelIdx || 0);
     openDuelModal({
       seed: incomingSeed,
       from: urlParams.get('from') || 'Friend',
       solved: Number(urlParams.get('s') || 0),
       time: Number(urlParams.get('t') || 0),
     });
+  } else {
+    renderHomeHub();
+    showScreen('home');
   }
 }

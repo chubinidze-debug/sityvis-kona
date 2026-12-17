@@ -1703,3 +1703,639 @@ body {
     gap: 4px;
   }
 }
+
+/* =========================================================
+   V9: MULTI-SCREEN ARCHITECTURE & SPORTS ARENA
+   ========================================================= */
+.screen.scrollable {
+  width: 100%;
+  height: 100dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.screen-inner {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.back-home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.back-home-btn:active {
+  transform: scale(0.95);
+}
+
+.header-mid-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.profile-pill.compact {
+  max-width: 104px;
+  padding: 3px 8px 3px 5px;
+}
+
+/* ---------- Screen 1: Welcome & Auth ---------- */
+.welcome-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.welcome-brand-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.welcome-hero {
+  text-align: center;
+  padding: 6px 4px 2px;
+}
+
+.welcome-logo {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+
+.welcome-title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.welcome-tagline {
+  margin: 6px 0 12px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.welcome-features {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.welcome-feature-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.welcome-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Screen 2: Home Hub ---------- */
+.hub-hero-card {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+}
+
+.hub-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hub-hero-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.hub-hero-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.hub-hero-desc {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.hub-hero-icon {
+  font-size: 2.3rem;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.hub-sports-card {
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: var(--text);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(56, 189, 248, 0.14) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.55);
+  border-radius: 18px;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.hub-sports-card:active {
+  transform: scale(0.98);
+}
+
+.hub-sports-top-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hub-sports-badge {
+  background: var(--accent);
+  color: #052e16;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.hub-sports-progress {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+.hub-sports-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+
+.hub-sports-desc {
+  margin: 4px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.hub-sports-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #052e16;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hub-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.hub-mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 13px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  color: var(--text);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s ease, border-color 0.15s ease;
+}
+
+.hub-mode-card:active {
+  transform: scale(0.97);
+}
+
+.hub-mode-icon {
+  font-size: 1.35rem;
+}
+
+.hub-mode-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.hub-mode-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.hub-bottom-dock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.hub-dock-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.hub-dock-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Screen 4: Sports Arena ---------- */
+.sports-header-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sports-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sports-type-badge {
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #38bdf8;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.sports-stage {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sports-prompt {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.38;
+  text-align: center;
+}
+
+/* Split-3 Footballer Composite */
+.split3-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.split3-frame {
+  width: 176px;
+  height: 222px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.split3-slice {
+  position: relative;
+  width: 100%;
+  height: 74px;
+  overflow: hidden;
+  border-bottom: 1.5px solid rgba(251, 191, 36, 0.75);
+}
+
+.split3-slice:last-child {
+  border-bottom: none;
+}
+
+.split3-slice .slice-img {
+  display: block;
+  width: 100%;
+  height: 222px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  pointer-events: none;
+}
+
+.split3-slice[data-pos="0"] .slice-img { transform: translateY(0); }
+.split3-slice[data-pos="1"] .slice-img { transform: translateY(-74px); }
+.split3-slice[data-pos="2"] .slice-img { transform: translateY(-148px); }
+
+.split3-slice-tag {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  background: rgba(11, 16, 27, 0.8);
+  color: #f8fafc;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+}
+
+.split3-slots-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.split3-slot {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 11px;
+  background: var(--bg);
+  border: 1.5px dashed var(--border);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.split3-slot.filled {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--text);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.split3-slot.correct {
+  border-color: var(--accent);
+  background: rgba(16, 185, 129, 0.22);
+}
+
+.split3-slot.wrong {
+  border-color: var(--danger);
+  background: rgba(244, 63, 94, 0.18);
+}
+
+.split3-pick-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.split3-choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.split3-choice {
+  padding: 10px 8px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+
+.split3-choice.used {
+  opacity: 0.35;
+}
+
+.split3-reveal-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.split3-mini-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.split3-mini-card img {
+  width: 100%;
+  height: 76px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  display: block;
+}
+
+.split3-mini-card span {
+  display: block;
+  padding: 5px 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+/* Career Path & Stat Dossier */
+.career-track {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.career-club-chip {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.career-arrow {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.stat-badge-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sports-reveal-portrait {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 8px 12px;
+}
+
+.sports-reveal-portrait img {
+  width: 56px;
+  height: 68px;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.sports-options-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.sports-opt {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.sports-opt:active {
+  transform: scale(0.98);
+}
+
+.sports-opt.correct {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--accent);
+}
+
+.sports-opt.wrong {
+  background: rgba(244, 63, 94, 0.2);
+  border-color: var(--danger);
+}
+
+.sports-clue-box {
+  background: var(--gold-bg);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  color: var(--gold);
+  border-radius: 13px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sports-fact-box {
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 13px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sports-actions-row {
+  display: flex;
+  gap: 8px;
+}
+
+.sports-actions-row > button {
+  flex: 1;
+}

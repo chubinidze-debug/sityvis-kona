@@ -56,22 +56,193 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=8" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <!-- Global Toast Container (shared across all screens) -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="app-header">
-      <button class="profile-pill" id="btn-profile" type="button" aria-label="Account">
-        <span class="profile-avatar" id="hud-avatar">🎭</span>
-        <span class="profile-name" id="hud-username">სტუმარი</span>
+  <!-- =========================================================
+       SCREEN 1: WELCOME & AUTH LANDING (#screen-auth)
+       ========================================================= -->
+  <section class="screen scrollable hidden" id="screen-auth" aria-label="Welcome & Sign In">
+    <div class="screen-inner welcome-wrap">
+      <div class="welcome-top-row">
+        <div class="welcome-brand-pill">✨ PWA · Offline Ready</div>
+        <button class="lang-pill" id="btn-welcome-lang" type="button" aria-label="Toggle Language">KA</button>
+      </div>
+
+      <div class="welcome-hero">
+        <div class="welcome-logo">🧩⚽</div>
+        <h1 class="welcome-title" id="welcome-title">სიტყვის კონა</h1>
+        <p class="welcome-tagline" id="welcome-tagline">ასოციაციების, ფეხბურთისა და ინტელექტუალური გამოწვევების სამყარო</p>
+        <div class="welcome-features">
+          <div class="welcome-feature-item" id="welcome-f1">📸 100+ ფოტო-ასოციაციის ლეველი და ბლიც-რეჟიმი</div>
+          <div class="welcome-feature-item" id="welcome-f2">⚽ სპორტული არენა: 34 საფეხბურთო და სპორტული ქვიზი</div>
+          <div class="welcome-feature-item" id="welcome-f3">🌍 გლობალური ტოპ-50, 1v1 დუელები და ჯილდოების მაღაზია</div>
+        </div>
+      </div>
+
+      <div class="welcome-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="welcome-tab-login" type="button">შესვლა</button>
+          <button class="auth-tab" id="welcome-tab-register" type="button">რეგისტრაცია</button>
+        </div>
+
+        <div class="form-error hidden" id="welcome-auth-error"></div>
+
+        <form id="welcome-form-login" class="auth-form">
+          <label class="form-field">
+            <span id="lbl-w-login-user">მომხმარებლის სახელი</span>
+            <input type="text" id="welcome-login-username" autocomplete="username" required />
+          </label>
+          <label class="form-field">
+            <span id="lbl-w-login-pass">პაროლი</span>
+            <input type="password" id="welcome-login-password" autocomplete="current-password" required />
+          </label>
+          <button class="primary-btn full-width" id="btn-w-login-submit" type="submit">შესვლა</button>
+        </form>
+
+        <form id="welcome-form-register" class="auth-form hidden">
+          <label class="form-field">
+            <span id="lbl-w-reg-user">მომხმარებლის სახელი (ლათინურად)</span>
+            <input type="text" id="welcome-reg-username" autocomplete="username" required />
+          </label>
+          <label class="form-field">
+            <span id="lbl-w-reg-display">სახელი თამაშში</span>
+            <input type="text" id="welcome-reg-display" />
+          </label>
+          <label class="form-field">
+            <span id="lbl-w-reg-pass">პაროლი (მინ. 4 სიმბოლო)</span>
+            <input type="password" id="welcome-reg-password" autocomplete="new-password" required />
+          </label>
+          <div class="form-field">
+            <span id="lbl-w-reg-avatar">აირჩიე ავატარი</span>
+            <div class="avatar-picker" id="welcome-avatar-picker"></div>
+          </div>
+          <button class="primary-btn full-width" id="btn-w-register-submit" type="submit">ანგარიშის შექმნა (+50 ⭐)</button>
+        </form>
+
+        <div class="divider-or"><span>ან</span></div>
+        <button class="secondary-btn full-width" id="btn-welcome-guest" type="button">სტუმრად თამაში</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: HOME HUB (#screen-home)
+       ========================================================= -->
+  <section class="screen scrollable hidden" id="screen-home" aria-label="Home Hub">
+    <div class="screen-inner home-wrap">
+      <header class="app-header">
+        <button class="profile-pill" id="btn-home-profile" type="button" aria-label="Account">
+          <span class="profile-avatar" id="home-avatar">🎭</span>
+          <span class="profile-name" id="home-username">სტუმარი</span>
+        </button>
+
+        <div class="points-pill" id="btn-home-points" title="Points">
+          <span class="coin-star">⭐</span>
+          <span id="home-points">50</span>
+        </div>
+
+        <div class="header-actions">
+          <button class="icon-btn" id="btn-home-bonus" type="button" aria-label="Bonus Quiz">⚡</button>
+          <button class="icon-btn" id="btn-home-help" type="button" aria-label="Help">?</button>
+          <button class="lang-pill" id="btn-home-lang" type="button" aria-label="Toggle Language">KA</button>
+          <button class="icon-btn" id="btn-home-settings" type="button" aria-label="Settings">⚙️</button>
+        </div>
+      </header>
+
+      <!-- Hero Card: Continue Photo Campaign -->
+      <div class="hub-hero-card" id="card-home-campaign">
+        <div class="hub-hero-top">
+          <div>
+            <div class="hub-hero-eyebrow" id="home-continue-tier">დამწყები · 🔥 0</div>
+            <h2 class="hub-hero-title" id="home-continue-title">კამპანიის გაგრძელება</h2>
+            <p class="hub-hero-desc" id="home-continue-desc">ლეველი 1/60 · გავლილი: 0</p>
+          </div>
+          <div class="hub-hero-icon">📸</div>
+        </div>
+        <button class="primary-btn full-width" id="btn-home-continue" type="button">თამაშის გაგრძელება ▶</button>
+      </div>
+
+      <!-- Featured Card: Sports Arena -->
+      <button class="hub-sports-card" id="card-home-sports" type="button">
+        <div class="hub-sports-left">
+          <div class="hub-sports-top-row">
+            <span class="hub-sports-badge" id="home-sports-badge">⚽ ახალი</span>
+            <span class="hub-sports-progress" id="home-sports-progress">0/34 გავლილი</span>
+          </div>
+          <h3 class="hub-sports-title" id="home-sports-title">სპორტული არენა</h3>
+          <p class="hub-sports-desc" id="home-sports-desc">3-ნაწილიანი ფოტოები, კარიერები, სტატისტიკა და ქვიზები (ფეხბურთი)</p>
+        </div>
+        <div class="hub-sports-arrow">▶</div>
       </button>
 
-      <div class="points-pill" id="btn-points-info" title="Points">
-        <span class="coin-star">⭐</span>
-        <span id="hud-points">50</span>
+      <!-- 2x2 Secondary Game Modes -->
+      <div class="hub-modes-grid">
+        <button class="hub-mode-card" id="card-home-daily" type="button">
+          <span class="hub-mode-icon">📅</span>
+          <span class="hub-mode-title" id="lbl-home-daily">დღის გამოწვევა</span>
+          <span class="hub-mode-sub" id="sub-home-daily">+35 ⭐</span>
+        </button>
+
+        <button class="hub-mode-card" id="card-home-blitz" type="button">
+          <span class="hub-mode-icon">⏱️</span>
+          <span class="hub-mode-title" id="lbl-home-blitz">ბლიც-რეჟიმი</span>
+          <span class="hub-mode-sub" id="sub-home-blitz">60წმ სპრინტი</span>
+        </button>
+
+        <button class="hub-mode-card" id="card-home-packs" type="button">
+          <span class="hub-mode-icon">📚</span>
+          <span class="hub-mode-title" id="lbl-home-packs">თემატური პაკეტები</span>
+          <span class="hub-mode-sub" id="sub-home-packs">40 ლეველი</span>
+        </button>
+
+        <button class="hub-mode-card" id="card-home-duel" type="button">
+          <span class="hub-mode-icon">⚔️</span>
+          <span class="hub-mode-title" id="lbl-home-duel">1v1 დუელი</span>
+          <span class="hub-mode-sub" id="sub-home-duel">მეგობართან</span>
+        </button>
+      </div>
+
+      <!-- Bottom Dock -->
+      <div class="hub-bottom-dock">
+        <button class="hub-dock-btn" id="btn-home-shop" type="button">
+          <span>🛍️</span>
+          <span id="lbl-dock-shop">მაღაზია</span>
+        </button>
+        <button class="hub-dock-btn" id="btn-home-records" type="button">
+          <span>🌍</span>
+          <span id="lbl-dock-records">ტოპ-50</span>
+        </button>
+        <button class="hub-dock-btn" id="btn-home-install" type="button">
+          <span>📲</span>
+          <span id="lbl-dock-install">დაყენება</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3: PHOTO GAMEPLAY (#screen-game)
+       ========================================================= -->
+  <div class="app-shell screen hidden" id="screen-game">
+    <!-- Top Header -->
+    <header class="app-header">
+      <button class="back-home-btn" id="btn-game-home" type="button">← მთავარი</button>
+
+      <div class="header-mid-group">
+        <button class="profile-pill compact" id="btn-profile" type="button" aria-label="Account">
+          <span class="profile-avatar" id="hud-avatar">🎭</span>
+          <span class="profile-name" id="hud-username">სტუმარი</span>
+        </button>
+
+        <div class="points-pill" id="btn-points-info" title="Points">
+          <span class="coin-star">⭐</span>
+          <span id="hud-points">50</span>
+        </div>
       </div>
 
       <div class="header-actions">
@@ -82,15 +253,7 @@
       </div>
     </header>
 
-    <!-- Mode Navigation Bar -->
-    <nav class="mode-nav" aria-label="Game Modes">
-      <button class="mode-pill active" id="nav-campaign" type="button">🎯 <span id="lbl-nav-campaign">კამპანია</span></button>
-      <button class="mode-pill" id="nav-daily" type="button">📅 <span id="lbl-nav-daily">დღის</span></button>
-      <button class="mode-pill" id="nav-blitz" type="button">⏱️ <span id="lbl-nav-blitz">ბლიცი</span></button>
-      <button class="mode-pill" id="nav-packs" type="button">📚 <span id="lbl-nav-packs">პაკეტები</span></button>
-    </nav>
-
-    <!-- Sub-header: Active Mode Status, Duel, Bonus Quiz, Help & Install -->
+    <!-- Sub-header: Active Mode Status, Bonus Quiz & Help -->
     <div class="sub-strip">
       <div class="level-meta" id="standard-meta">
         <span class="level-badge" id="hud-level">ლეველი 1 / 60</span>
@@ -108,12 +271,9 @@
         <button class="duel-chip-btn" id="btn-duel" type="button" aria-label="1v1 Duel">⚔️</button>
         <button class="bonus-chip-btn" id="btn-bonus-quiz" type="button">⚡ <span id="lbl-bonus-btn">+15 ⭐</span></button>
         <button class="mini-icon-btn" id="btn-help" type="button" aria-label="How to Play">?</button>
-        <button class="mini-icon-btn accent-icon" id="btn-install" type="button" aria-label="Install App">📲</button>
+        <button class="mini-icon-btn accent-icon hidden" id="btn-install" type="button" aria-label="Install App">📲</button>
       </div>
     </div>
-
-    <!-- Toast Container -->
-    <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
     <!-- Photo Stage (Both Association Photos Open) -->
     <section class="photo-stage" id="photo-stage" aria-label="Association Photos">
@@ -166,6 +326,40 @@
       <div class="letter-tray" id="letter-tray" role="group" aria-label="Letter Tiles"></div>
     </section>
   </div>
+
+  <!-- =========================================================
+       SCREEN 4: SPORTS ARENA (#screen-sports)
+       ========================================================= -->
+  <section class="screen scrollable hidden" id="screen-sports" aria-label="Sports Arena">
+    <div class="screen-inner sports-wrap">
+      <header class="app-header">
+        <button class="back-home-btn" id="btn-sports-home" type="button">← მთავარი</button>
+        <div class="sports-header-title" id="sports-screen-title">⚽ სპორტული არენა</div>
+        <div class="points-pill">
+          <span class="coin-star">⭐</span>
+          <span id="sports-points">50</span>
+        </div>
+      </header>
+
+      <div class="sports-meta-row">
+        <span class="sports-type-badge" id="sports-type-badge">🧩 3-ნაწილიანი ფოტო</span>
+        <span class="level-badge" id="sports-progress">1 / 34</span>
+        <span class="streak-pill" id="sports-reward-pill">+30 ⭐</span>
+      </div>
+
+      <!-- Dynamic Challenge Card -->
+      <div class="sports-stage" id="sports-stage"></div>
+
+      <!-- Hint + Result Feedback -->
+      <div class="sports-clue-box hidden" id="sports-clue-box"></div>
+      <div class="sports-fact-box hidden" id="sports-fact-box"></div>
+
+      <div class="sports-actions-row">
+        <button class="secondary-btn" id="btn-sports-hint" type="button">💡 მინიშნება (15 ⭐)</button>
+        <button class="primary-btn hidden" id="btn-sports-next" type="button">შემდეგი გამოწვევა →</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Modal Backdrop -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
@@ -557,6 +751,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>

@@ -69,6 +69,7 @@ function ensureProfileDefaults(u) {
     ...u,
     solvedIds: Array.isArray(u.solvedIds) ? u.solvedIds : [],
     solvedPackIds: Array.isArray(u.solvedPackIds) ? u.solvedPackIds : [],
+    solvedSportIds: Array.isArray(u.solvedSportIds) ? u.solvedSportIds : [],
     levelHints: u.levelHints && typeof u.levelHints === 'object' ? u.levelHints : {},
     bonusQuiz: u.bonusQuiz && typeof u.bonusQuiz === 'object' ? u.bonusQuiz : { date: '', earnedToday: 0, seenIds: [] },
     dailyHistory: u.dailyHistory && typeof u.dailyHistory === 'object' ? u.dailyHistory : {},
@@ -87,7 +88,7 @@ function ensureProfileDefaults(u) {
 
 export function totalSolvedCount(u) {
   if (!u) return 0;
-  return (u.solvedIds?.length || 0) + (u.solvedPackIds?.length || 0);
+  return (u.solvedIds?.length || 0) + (u.solvedPackIds?.length || 0) + (u.solvedSportIds?.length || 0);
 }
 
 function createFreshProfile({ username, displayName, avatar, salt, passwordHash, isGuest = false }) {
@@ -103,6 +104,7 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     currentLevelIdx: 0,
     solvedIds: [],
     solvedPackIds: [],
+    solvedSportIds: [],
     streak: 0,
     bestStreak: 0,
     hintsUsed: 0,
