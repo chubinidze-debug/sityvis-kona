@@ -2063,8 +2063,9 @@ body {
 }
 
 .split3-frame {
-  width: 176px;
-  height: 222px;
+  box-sizing: content-box;
+  width: 208px;
+  height: 240px;
   border-radius: 16px;
   overflow: hidden;
   border: 2px solid var(--accent);
@@ -2078,9 +2079,9 @@ body {
 .split3-slice {
   position: relative;
   width: 100%;
-  height: 74px;
+  height: 80px;
   overflow: hidden;
-  border-bottom: 1.5px solid rgba(251, 191, 36, 0.75);
+  border-bottom: 1.5px solid rgba(251, 191, 36, 0.8);
 }
 
 .split3-slice:last-child {
@@ -2089,16 +2090,16 @@ body {
 
 .split3-slice .slice-img {
   display: block;
-  width: 100%;
-  height: 222px;
+  width: 208px;
+  height: 240px;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 50%;
   pointer-events: none;
 }
 
 .split3-slice[data-pos="0"] .slice-img { transform: translateY(0); }
-.split3-slice[data-pos="1"] .slice-img { transform: translateY(-74px); }
-.split3-slice[data-pos="2"] .slice-img { transform: translateY(-148px); }
+.split3-slice[data-pos="1"] .slice-img { transform: translateY(-80px); }
+.split3-slice[data-pos="2"] .slice-img { transform: translateY(-160px); }
 
 .split3-slice-tag {
   position: absolute;
@@ -2200,9 +2201,9 @@ body {
 
 .split3-mini-card img {
   width: 100%;
-  height: 76px;
+  height: 92px;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 45%;
   display: block;
 }
 
@@ -2267,10 +2268,10 @@ body {
 }
 
 .sports-reveal-portrait img {
-  width: 56px;
-  height: 68px;
+  width: 60px;
+  height: 70px;
   object-fit: cover;
-  object-position: 50% 18%;
+  object-position: 50% 45%;
   border-radius: 10px;
   flex-shrink: 0;
 }

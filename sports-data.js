@@ -1,5 +1,5 @@
 // Sports Arena challenges — medium difficulty, football-prioritized & varied formats.
-// Generated and portrait-verified against Wikimedia API.
+// Local anatomically-aligned 260x300 face crops in assets/faces/.
 export const SPORT_HINT_PRICE = 15;
 
 export const SPORTS_CHALLENGES = [
@@ -15,19 +15,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Khvicha_Kvaratskhelia",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kvaratskhelia_asse_psg_2425.png/500px-Kvaratskhelia_asse_psg_2425.png",
+        "img": "./assets/faces/khvicha_kvaratskhelia.jpg?v=11",
         "ka": "ხვიჩა კვარაცხელია",
         "en": "Khvicha Kvaratskhelia"
       },
       {
         "id": "Lionel_Messi",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+        "img": "./assets/faces/lionel_messi.jpg?v=11",
         "ka": "ლიონელ მესი",
         "en": "Lionel Messi"
       },
       {
         "id": "Cristiano_Ronaldo",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+        "img": "./assets/faces/cristiano_ronaldo.jpg?v=11",
         "ka": "კრიშტიანუ რონალდუ",
         "en": "Cristiano Ronaldo"
       }
@@ -107,7 +107,7 @@ export const SPORTS_CHALLENGES = [
         "PSG"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Kvaratskhelia_asse_psg_2425.png/500px-Kvaratskhelia_asse_psg_2425.png",
+    "portrait": "./assets/faces/khvicha_kvaratskhelia.jpg?v=11",
     "options": [
       {
         "id": "Khvicha_Kvaratskhelia",
@@ -204,7 +204,7 @@ export const SPORTS_CHALLENGES = [
         "⚽ 672 goals for Barcelona"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/500px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "portrait": "./assets/faces/lionel_messi.jpg?v=11",
     "options": [
       {
         "id": "Lionel_Messi",
@@ -249,19 +249,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Giorgi_Mamardashvili",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liverpool_Players_04012026_%285%29_-_Mamardashvili.jpg/500px-Liverpool_Players_04012026_%285%29_-_Mamardashvili.jpg",
+        "img": "./assets/faces/giorgi_mamardashvili.jpg?v=11",
         "ka": "გიორგი მამარდაშვილი",
         "en": "Giorgi Mamardashvili"
       },
       {
         "id": "Georges_Mikautadze",
-        "img": "https://upload.wikimedia.org/wikipedia/commons/6/60/Mikautadze_asse_ol_2425.png",
+        "img": "./assets/faces/georges_mikautadze.jpg?v=11",
         "ka": "გიორგი მიქაუტაძე",
         "en": "Georges Mikautadze"
       },
       {
         "id": "Luka_Modrić",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg/500px-Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
+        "img": "./assets/faces/luka_modric.jpg?v=11",
         "ka": "ლუკა მოდრიჩი",
         "en": "Luka Modrić"
       }
@@ -378,7 +378,7 @@ export const SPORTS_CHALLENGES = [
         "Santos"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/500px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg",
+    "portrait": "./assets/faces/neymar.jpg?v=11",
     "options": [
       {
         "id": "Ronaldinho",
@@ -434,7 +434,7 @@ export const SPORTS_CHALLENGES = [
         "📍 Center Forward"
       ]
     },
-    "portrait": "https://upload.wikimedia.org/wikipedia/commons/6/60/Mikautadze_asse_ol_2425.png",
+    "portrait": "./assets/faces/georges_mikautadze.jpg?v=11",
     "options": [
       {
         "id": "Khvicha_Kvaratskhelia",
@@ -479,19 +479,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Kylian_Mbappé",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/500px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg",
+        "img": "./assets/faces/kylian_mbappe.jpg?v=11",
         "ka": "კილიან მბაპე",
         "en": "Kylian Mbappé"
       },
       {
         "id": "Erling_Haaland",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg",
+        "img": "./assets/faces/erling_haaland.jpg?v=11",
         "ka": "ერლინგ ჰაალანდი",
         "en": "Erling Haaland"
       },
       {
         "id": "Jude_Bellingham",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg/500px-Jude_Bellingham_England_v_Ghana_23_June_2026-061_%28cropped%29.jpg",
+        "img": "./assets/faces/jude_bellingham.jpg?v=11",
         "ka": "ჯუდ ბელინგემი",
         "en": "Jude Bellingham"
       }
@@ -608,7 +608,7 @@ export const SPORTS_CHALLENGES = [
         "Manchester City"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Erling_Braut_Haaland_Norway.jpg/500px-Erling_Braut_Haaland_Norway.jpg",
+    "portrait": "./assets/faces/erling_haaland.jpg?v=11",
     "options": [
       {
         "id": "Harry_Kane",
@@ -694,19 +694,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Ronaldinho",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg/500px-2019_-_Press_conferences_-_Day_1_ENX_6950_%2849019873887%29_%28cropped%29.jpg",
+        "img": "./assets/faces/ronaldinho.jpg?v=11",
         "ka": "რონალდინიო",
         "en": "Ronaldinho"
       },
       {
         "id": "Zinedine_Zidane",
-        "img": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg",
+        "img": "./assets/faces/zinedine_zidane.jpg?v=11",
         "ka": "ზინედინ ზიდანი",
         "en": "Zinedine Zidane"
       },
       {
         "id": "David_Beckham",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/David_Beckham_UNICEF_%28cropped2%29.jpg/500px-David_Beckham_UNICEF_%28cropped2%29.jpg",
+        "img": "./assets/faces/david_beckham.jpg?v=11",
         "ka": "დევიდ ბექჰემი",
         "en": "David Beckham"
       }
@@ -780,7 +780,7 @@ export const SPORTS_CHALLENGES = [
         "🤍 Real Madrid since 2024"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg/500px-Kylian_Mbappe_France_v_Senegal_16_June_2026-391_%28cropped%29.jpg",
+    "portrait": "./assets/faces/kylian_mbappe.jpg?v=11",
     "options": [
       {
         "id": "Vinícius_Júnior",
@@ -881,7 +881,7 @@ export const SPORTS_CHALLENGES = [
         "Al-Nassr"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/500px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+    "portrait": "./assets/faces/cristiano_ronaldo.jpg?v=11",
     "options": [
       {
         "id": "Cristiano_Ronaldo",
@@ -926,19 +926,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Mohamed_Salah",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg/500px-Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg",
+        "img": "./assets/faces/mohamed_salah.jpg?v=11",
         "ka": "მოჰამედ სალაჰი",
         "en": "Mohamed Salah"
       },
       {
         "id": "Kevin_De_Bruyne",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg/500px-Kevin_De_Bruyne_USMNT_v_Belgium_Mar_28_2026-64_%28cropped%29.jpg",
+        "img": "./assets/faces/kevin_de_bruyne.jpg?v=11",
         "ka": "კევინ დე ბრუინი",
         "en": "Kevin De Bruyne"
       },
       {
         "id": "Harry_Kane",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg/500px-Harry_Kane_England_v_Ghana_23_June_2026-219_%28cropped%29.jpg",
+        "img": "./assets/faces/harry_kane.jpg?v=11",
         "ka": "ჰარი კეინი",
         "en": "Harry Kane"
       }
@@ -1053,7 +1053,7 @@ export const SPORTS_CHALLENGES = [
         "⬛⬜ 19 years at Juventus"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg/500px-Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg",
+    "portrait": "./assets/faces/gianluigi_buffon.jpg?v=11",
     "options": [
       {
         "id": "Andrea_Pirlo",
@@ -1119,7 +1119,7 @@ export const SPORTS_CHALLENGES = [
         "AC Milan"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Zlatan_Ibrahimovi%C4%87_nyc.jpg/500px-Zlatan_Ibrahimovi%C4%87_nyc.jpg",
+    "portrait": "./assets/faces/zlatan_ibrahimovic.jpg?v=11",
     "options": [
       {
         "id": "Karim_Benzema",
@@ -1164,19 +1164,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Neymar",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg/500px-Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg",
+        "img": "./assets/faces/neymar.jpg?v=11",
         "ka": "ნეიმარი",
         "en": "Neymar"
       },
       {
         "id": "Vinícius_Júnior",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg/500px-Vin%C3%ADcius_J%C3%BAnior_Brazil_V_Morocco_13_June_2026-207_%28cropped%29.jpg",
+        "img": "./assets/faces/vinicius_junior.jpg?v=11",
         "ka": "ვინისიუს ჟუნიორი",
         "en": "Vinícius Júnior"
       },
       {
         "id": "Karim_Benzema",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg/500px-Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg",
+        "img": "./assets/faces/karim_benzema.jpg?v=11",
         "ka": "ქარიმ ბენზემა",
         "en": "Karim Benzema"
       }
@@ -1295,7 +1295,7 @@ export const SPORTS_CHALLENGES = [
         "Liverpool"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg/500px-Mohamed_Salah_Argentina_v_Egypt_7_July_2026-163_%28cropped%29.jpg",
+    "portrait": "./assets/faces/mohamed_salah.jpg?v=11",
     "options": [
       {
         "id": "Mohamed_Salah",
@@ -1351,7 +1351,7 @@ export const SPORTS_CHALLENGES = [
         "🇫🇷 14 seasons in Madrid"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg/500px-Karim_Benzema_vs._FC_Schalke_04_%2816647992937%29.jpg",
+    "portrait": "./assets/faces/karim_benzema.jpg?v=11",
     "options": [
       {
         "id": "Karim_Benzema",
@@ -1396,19 +1396,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Gianluigi_Buffon",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg/500px-Norway_Italy_-_June_2025_A_44_%28Gianluigi_Buffon%29.jpg",
+        "img": "./assets/faces/gianluigi_buffon.jpg?v=11",
         "ka": "ჯანლუიჯი ბუფონი",
         "en": "Gianluigi Buffon"
       },
       {
         "id": "Sergio_Ramos",
-        "img": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Sergio_Ramos_Interview_2021_%28cropped%29.jpg",
+        "img": "./assets/faces/sergio_ramos.jpg?v=11",
         "ka": "სერხიო რამოსი",
         "en": "Sergio Ramos"
       },
       {
         "id": "Andrea_Pirlo",
-        "img": "https://upload.wikimedia.org/wikipedia/commons/6/6e/20150616_-_Portugal_-_Italie_-_Gen%C3%A8ve_-_Andrea_Pirlo_%28cropped%29.jpg",
+        "img": "./assets/faces/andrea_pirlo.jpg?v=11",
         "ka": "ანდრეა პირლო",
         "en": "Andrea Pirlo"
       }
@@ -1523,7 +1523,7 @@ export const SPORTS_CHALLENGES = [
         "Liverpool"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Liverpool_Players_04012026_%285%29_-_Mamardashvili.jpg/500px-Liverpool_Players_04012026_%285%29_-_Mamardashvili.jpg",
+    "portrait": "./assets/faces/giorgi_mamardashvili.jpg?v=11",
     "options": [
       {
         "id": "Giorgi_Mamardashvili",
@@ -1609,19 +1609,19 @@ export const SPORTS_CHALLENGES = [
     "slices": [
       {
         "id": "Zlatan_Ibrahimović",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Zlatan_Ibrahimovi%C4%87_nyc.jpg/500px-Zlatan_Ibrahimovi%C4%87_nyc.jpg",
+        "img": "./assets/faces/zlatan_ibrahimovic.jpg?v=11",
         "ka": "ზლატან იბრაჰიმოვიჩი",
         "en": "Zlatan Ibrahimović"
       },
       {
         "id": "Robert_Lewandowski",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg/500px-Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+        "img": "./assets/faces/robert_lewandowski.jpg?v=11",
         "ka": "რობერტ ლევანდოვსკი",
         "en": "Robert Lewandowski"
       },
       {
         "id": "Andrés_Iniesta",
-        "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg/500px-Andr%C3%A9s_Iniesta_Argentina_v_Spain_19_July_2026-034_%28cropped%29.jpg",
+        "img": "./assets/faces/andres_iniesta.jpg?v=11",
         "ka": "ანდრეს ინიესტა",
         "en": "Andrés Iniesta"
       }
@@ -1695,7 +1695,7 @@ export const SPORTS_CHALLENGES = [
         "🔵🔴 Barcelona #9"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg/500px-Robert_Lewandowski_NYCFC_v_Chicago_25_July_2026-383.jpg",
+    "portrait": "./assets/faces/robert_lewandowski.jpg?v=11",
     "options": [
       {
         "id": "Erling_Haaland",
@@ -1749,7 +1749,7 @@ export const SPORTS_CHALLENGES = [
         "Real Madrid"
       ]
     },
-    "portrait": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg/500px-Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
+    "portrait": "./assets/faces/luka_modric.jpg?v=11",
     "options": [
       {
         "id": "Andrés_Iniesta",

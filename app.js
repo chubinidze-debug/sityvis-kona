@@ -1,6 +1,6 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=10';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=10';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=10';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=11';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=11';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=11';
 import {
   getUserRank,
   getNextRank,
@@ -9,11 +9,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=10';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=10';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=10';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=10';
-import { soundFX } from './sound.js?v=10';
+} from './progression.js?v=11';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=11';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=11';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=11';
+import { soundFX } from './sound.js?v=11';
 import {
   AVATARS,
   getCurrentUser,
@@ -26,7 +26,7 @@ import {
   getLocalAccounts,
   resetLocalPassword,
   totalSolvedCount,
-} from './auth.js?v=10';
+} from './auth.js?v=11';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -2848,7 +2848,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=10')
+        .register('./sw.js?v=11')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
