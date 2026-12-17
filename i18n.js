@@ -19,6 +19,8 @@ export const TRANSLATIONS = {
     tapToZoom: 'გადიდება',
     hintFirstLetter: 'პირველი ასო',
     hintSecondPhoto: 'მეორე ფოტო',
+    hintRemoveWrong: 'ზედმეტი ასოები',
+    hintTextClue: 'მინიშნება',
     hintUsedBadge: 'გახსნილია ✓',
     btnClear: 'წაშლა',
     btnShuffle: 'არევა',
@@ -27,6 +29,8 @@ export const TRANSLATIONS = {
     notEnoughPoints: (need) => `საჭიროა ${need} ⭐ — გამოიცანი სიტყვები ქულებისთვის!`,
     boughtFirstLetter: (letter) => `პირველი ასო „${letter}“ ჩაისვა!`,
     boughtSecondPhoto: 'მეორე ასოციაციური ფოტო გაიხსნა!',
+    boughtRemoveWrong: (count) => `${count} ზედმეტი ასო წაიშალა!`,
+    boughtTextClue: 'ტექსტური მინიშნება გაიხსნა!',
     hintAlreadyUsed: 'ეს დახმარება უკვე გამოყენებულია ამ ლეველზე',
 
     // Auth Modal
@@ -88,7 +92,7 @@ export const TRANSLATIONS = {
     helpTitle: 'როგორ ვითამაშოთ',
     helpIntro: 'დააკვირდი ფოტოს და ასოებიდან ააწყვე ის ქართული სიტყვა, რომელსაც ფოტო ასოცირდება.',
     helpItem1: '• ყოველ გამოცნობილ სიტყვაზე იღებ ქულებს (⭐), დახმარების გარეშე გამოცნობასა და სერიებზე კი დამატებითი ბონუსები გემატება.',
-    helpItem2: '• ქულებით შეგიძლია იყიდო ორი დახმარება: „პირველი ასო“ (25 ⭐) და „მეორე ფოტო“ (40 ⭐).',
+    helpItem2: '• ქულებით შეგიძლია იყიდო 4 დახმარება: „მინიშნება“ (20 ⭐), „პირველი ასო“ (25 ⭐), „ზედმეტი ასოები“ (30 ⭐) და „მეორე ფოტო“ (40 ⭐).',
     helpItem3: '• ლეველები იყოფა 4 სირთულედ: დამწყები, საშუალო, რთული და ოსტატი.',
 
     // Settings & Install Modals
@@ -122,6 +126,8 @@ export const TRANSLATIONS = {
     tapToZoom: 'Zoom',
     hintFirstLetter: '1st Letter',
     hintSecondPhoto: '2nd Photo',
+    hintRemoveWrong: 'Trim Letters',
+    hintTextClue: 'Text Clue',
     hintUsedBadge: 'Unlocked ✓',
     btnClear: 'Clear',
     btnShuffle: 'Shuffle',
@@ -130,6 +136,8 @@ export const TRANSLATIONS = {
     notEnoughPoints: (need) => `Need ${need} ⭐ — solve words to earn points!`,
     boughtFirstLetter: (letter) => `First letter "${letter}" inserted!`,
     boughtSecondPhoto: 'Second association photo unlocked!',
+    boughtRemoveWrong: (count) => `Removed ${count} wrong letters!`,
+    boughtTextClue: 'Text clue unlocked!',
     hintAlreadyUsed: 'This hint is already unlocked on this level',
 
     // Auth Modal
@@ -191,7 +199,7 @@ export const TRANSLATIONS = {
     helpTitle: 'How to Play',
     helpIntro: 'Look at the photo and assemble the Georgian word associated with it using the letter tiles.',
     helpItem1: '• Earn points (⭐) for every word solved, plus extra bonuses for streaks and solving without hints.',
-    helpItem2: '• Spend points on two hints: "1st Letter" (25 ⭐) and "2nd Photo" (40 ⭐).',
+    helpItem2: '• Spend points on 4 hints: "Text Clue" (20 ⭐), "1st Letter" (25 ⭐), "Trim Letters" (30 ⭐), and "2nd Photo" (40 ⭐).',
     helpItem3: '• 60 progressive levels across 4 tiers: Beginner, Intermediate, Hard, and Master.',
 
     // Settings & Install Modals

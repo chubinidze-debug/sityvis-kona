@@ -87,28 +87,76 @@ function shuffleWithRng(arr, rng) {
 
 function buildTrayForLevel(level) {
   const targetChars = [...level.word];
+  const targetSet = new Set(targetChars);
   const trayTotal = targetChars.length <= 6 ? 12 : 14;
   const rng = seededRng(level.id * 7919 + 1337);
 
-  const letters = [...targetChars];
-  const distractorsPool = [...GEORGIAN_LETTERS];
-  while (letters.length < trayTotal) {
-    const ch = distractorsPool[Math.floor(rng() * distractorsPool.length)];
-    letters.push(ch);
-  }
-
-  return shuffleWithRng(letters, rng).map((char, idx) => ({
-    id: idx,
+  const uniqueDistractorPool = shuffleWithRng(
+    [...GEORGIAN_LETTERS].filter((ch) => !targetSet.has(ch)),
+    rng
+  );
+  const neededDistractors = Math.max(0, trayTotal - targetChars.length);
+  const distractors = uniqueDistractorPool.slice(0, neededDistractors).map((char) => ({
     char,
+    isDistractor: true,
+  }));
+  const answers = targetChars.map((char) => ({
+    char,
+    isDistractor: false,
+  }));
+
+  return shuffleWithRng([...answers, ...distractors], rng).map((item, idx) => ({
+    id: idx,
+    char: item.char,
+    isDistractor: item.isDistractor,
     used: false,
+    eliminated: false,
   }));
 }
 
 function getLevelHints(levelId) {
   if (!currentUser || !currentUser.levelHints) {
-    return { firstLetter: false, secondPhoto: false };
+    return { firstLetter: false, secondPhoto: false, removedDistractors: false, textClue: false };
   }
-  return currentUser.levelHints[levelId] || { firstLetter: false, secondPhoto: false };
+  const saved = currentUser.levelHints[levelId] || {};
+  return {
+    firstLetter: Boolean(saved.firstLetter),
+    secondPhoto: Boolean(saved.secondPhoto),
+    removedDistractors: Boolean(saved.removedDistractors),
+    textClue: Boolean(saved.textClue),
+  };
+}
+
+function applyRemovedDistractors() {
+  const distractors = trayTiles.filter((tItem) => tItem.isDistractor && !tItem.eliminated);
+  const toEliminate = distractors.slice(0, Math.min(5, distractors.length));
+  let count = 0;
+
+  for (const tile of toEliminate) {
+    if (tile.used) {
+      for (let i = 0; i < currentSlots.length; i++) {
+        if (currentSlots[i] && currentSlots[i].trayId === tile.id) {
+          currentSlots[i] = null;
+        }
+      }
+      tile.used = false;
+    }
+    tile.eliminated = true;
+    count += 1;
+  }
+  return count;
+}
+
+function renderClueBanner(level, hints) {
+  const banner = document.getElementById('clue-banner');
+  if (hints.textClue) {
+    const clueText = prefs.lang === 'en' ? level.clueEn : level.clueKa;
+    banner.textContent = `💡 ${clueText}`;
+    banner.classList.remove('hidden');
+  } else {
+    banner.textContent = '';
+    banner.classList.add('hidden');
+  }
 }
 
 function startLevel(idx, { animatePhoto = false } = {}) {
@@ -126,12 +174,16 @@ function startLevel(idx, { animatePhoto = false } = {}) {
 
   if (hints.firstLetter) {
     const firstChar = level.word[0];
-    const match = trayTiles.find((tile) => !tile.used && tile.char === firstChar);
+    const match = trayTiles.find((tile) => !tile.used && !tile.eliminated && tile.char === firstChar);
     if (match) {
       match.used = true;
       currentSlots[0] = { char: firstChar, trayId: match.id };
       lockedPositions.add(0);
     }
+  }
+
+  if (hints.removedDistractors) {
+    applyRemovedDistractors();
   }
 
   renderPhotos(level, hints, animatePhoto);
@@ -238,7 +290,10 @@ function renderTray() {
     btn.type = 'button';
     btn.className = 'tray-tile';
     btn.textContent = tile.char;
-    if (tile.used) {
+    if (tile.eliminated) {
+      btn.classList.add('eliminated');
+      btn.disabled = true;
+    } else if (tile.used) {
       btn.classList.add('used');
       btn.disabled = true;
     }
@@ -276,6 +331,20 @@ function renderHud() {
   btnPhoto.classList.toggle('used', Boolean(hints.secondPhoto));
   btnPhoto.disabled = Boolean(hints.secondPhoto);
   costPhoto.textContent = hints.secondPhoto ? t('hintUsedBadge') : `${HINT_PRICES.secondPhoto} ⭐`;
+
+  const btnTrim = document.getElementById('btn-hint-trim');
+  const costTrim = document.getElementById('badge-cost-trim');
+  btnTrim.classList.toggle('used', Boolean(hints.removedDistractors));
+  btnTrim.disabled = Boolean(hints.removedDistractors);
+  costTrim.textContent = hints.removedDistractors ? t('hintUsedBadge') : `${HINT_PRICES.removeDistractors} ⭐`;
+
+  const btnClue = document.getElementById('btn-hint-clue');
+  const costClue = document.getElementById('badge-cost-clue');
+  btnClue.classList.toggle('used', Boolean(hints.textClue));
+  btnClue.disabled = Boolean(hints.textClue);
+  costClue.textContent = hints.textClue ? t('hintUsedBadge') : `${HINT_PRICES.textClue} ⭐`;
+
+  renderClueBanner(level, hints);
 }
 
 function applyPrefsAndTranslations() {
@@ -297,6 +366,8 @@ function applyPrefsAndTranslations() {
   document.getElementById('lbl-locked-cta').textContent = t('lockedPhotoCta', HINT_PRICES.secondPhoto);
   document.getElementById('lbl-hint-letter').textContent = t('hintFirstLetter');
   document.getElementById('lbl-hint-photo').textContent = t('hintSecondPhoto');
+  document.getElementById('lbl-hint-trim').textContent = t('hintRemoveWrong');
+  document.getElementById('lbl-hint-clue').textContent = t('hintTextClue');
   document.getElementById('lbl-clear').textContent = t('btnClear');
   document.getElementById('lbl-shuffle').textContent = t('btnShuffle');
   document.getElementById('lbl-skip').textContent = t('btnSkipLevel');
@@ -374,7 +445,7 @@ function renderAll() {
 function pickTrayTile(trayId) {
   if (isLevelLockedAnim) return;
   const tile = trayTiles.find((item) => item.id === trayId);
-  if (!tile || tile.used) return;
+  if (!tile || tile.used || tile.eliminated) return;
 
   const emptyIdx = currentSlots.findIndex((s) => s === null);
   if (emptyIdx === -1) return;
@@ -424,16 +495,13 @@ function clearUnlockedSlots() {
 
 function shuffleUnusedTray() {
   if (isLevelLockedAnim) return;
-  const used = trayTiles.filter((tItem) => tItem.used);
-  const unused = trayTiles.filter((tItem) => !tItem.used);
-  for (let i = unused.length - 1; i > 0; i--) {
+  const active = trayTiles.filter((tItem) => !tItem.used && !tItem.eliminated);
+  for (let i = active.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [unused[i], unused[j]] = [unused[j], unused[i]];
+    [active[i], active[j]] = [active[j], active[i]];
   }
-  // Re-mix positions while keeping used/unused mapping intact
-  const unusedChars = unused.map((u) => ({ ...u }));
-  let uPtr = 0;
-  trayTiles = trayTiles.map((item) => (item.used ? item : unusedChars[uPtr++]));
+  let ptr = 0;
+  trayTiles = trayTiles.map((item) => (item.used || item.eliminated ? item : active[ptr++]));
   soundFX.playKey();
   renderTray();
 }
@@ -465,7 +533,9 @@ function handleLevelWin(level) {
   const tier = DIFFICULTY_TIERS[level.tier];
   const hints = getLevelHints(level.id);
   const alreadySolved = (currentUser.solvedIds || []).includes(level.id);
-  const usedAnyHint = Boolean(hints.firstLetter || hints.secondPhoto);
+  const usedAnyHint = Boolean(
+    hints.firstLetter || hints.secondPhoto || hints.removedDistractors || hints.textClue
+  );
 
   let breakdown = [];
   let totalAdded = 0;
@@ -632,6 +702,63 @@ function buySecondPhotoHint() {
   soundFX.playHintBuy();
   showToast(t('boughtSecondPhoto'));
   renderPhotos(level, getLevelHints(level.id), true);
+  renderHud();
+}
+
+function buyRemoveDistractorsHint() {
+  if (isLevelLockedAnim) return;
+  const level = LEVELS[activeLevelIdx];
+  const hints = getLevelHints(level.id);
+  if (hints.removedDistractors) {
+    showToast(t('hintAlreadyUsed'));
+    return;
+  }
+  const price = HINT_PRICES.removeDistractors;
+  if ((currentUser?.points || 0) < price) {
+    soundFX.playError();
+    showToast(t('notEnoughPoints', price));
+    return;
+  }
+
+  currentUser = saveCurrentUser((u) => {
+    u.points -= price;
+    u.hintsUsed = (u.hintsUsed || 0) + 1;
+    u.levelHints = u.levelHints || {};
+    u.levelHints[level.id] = { ...(u.levelHints[level.id] || {}), removedDistractors: true };
+    return u;
+  });
+
+  const removedCount = applyRemovedDistractors();
+  soundFX.playHintBuy();
+  showToast(t('boughtRemoveWrong', removedCount));
+  renderAll();
+}
+
+function buyTextClueHint() {
+  if (isLevelLockedAnim) return;
+  const level = LEVELS[activeLevelIdx];
+  const hints = getLevelHints(level.id);
+  if (hints.textClue) {
+    showToast(t('hintAlreadyUsed'));
+    return;
+  }
+  const price = HINT_PRICES.textClue;
+  if ((currentUser?.points || 0) < price) {
+    soundFX.playError();
+    showToast(t('notEnoughPoints', price));
+    return;
+  }
+
+  currentUser = saveCurrentUser((u) => {
+    u.points -= price;
+    u.hintsUsed = (u.hintsUsed || 0) + 1;
+    u.levelHints = u.levelHints || {};
+    u.levelHints[level.id] = { ...(u.levelHints[level.id] || {}), textClue: true };
+    return u;
+  });
+
+  soundFX.playHintBuy();
+  showToast(t('boughtTextClue'));
   renderHud();
 }
 
@@ -918,6 +1045,8 @@ function wireEvents() {
   // Hints & Tray Controls
   document.getElementById('btn-hint-letter').addEventListener('click', buyFirstLetterHint);
   document.getElementById('btn-hint-photo').addEventListener('click', buySecondPhotoHint);
+  document.getElementById('btn-hint-trim').addEventListener('click', buyRemoveDistractorsHint);
+  document.getElementById('btn-hint-clue').addEventListener('click', buyTextClueHint);
   document.getElementById('btn-clear').addEventListener('click', clearUnlockedSlots);
   document.getElementById('btn-shuffle').addEventListener('click', shuffleUnusedTray);
 
@@ -1057,7 +1186,7 @@ function wireEvents() {
     else if (KEY_TO_GEORGIAN[e.key.toLowerCase()]) ch = KEY_TO_GEORGIAN[e.key.toLowerCase()];
 
     if (ch) {
-      const tile = trayTiles.find((item) => !item.used && item.char === ch);
+      const tile = trayTiles.find((item) => !item.used && !item.eliminated && item.char === ch);
       if (tile) pickTrayTile(tile.id);
     }
   });

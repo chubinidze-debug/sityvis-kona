@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sityvis-kona-v2';
+const CACHE_NAME = 'sityvis-kona-v3';
 
 const CORE_ASSETS = [
   './',
