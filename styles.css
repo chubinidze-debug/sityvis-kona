@@ -1841,19 +1841,19 @@ body {
 .hub-hero-card {
   background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 12px 13px;
+  border-radius: 15px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
 }
 
 .hub-hero-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hub-hero-top > div:first-child {
@@ -1861,153 +1861,136 @@ body {
 }
 
 .hub-hero-eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   color: var(--accent);
-  margin-bottom: 2px;
+  margin-bottom: 1px;
 }
 
 .hub-hero-title {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 0.98rem;
   font-weight: 800;
 }
 
 .hub-hero-desc {
   margin: 2px 0 0;
-  font-size: 0.76rem;
+  font-size: 0.73rem;
   color: var(--text-muted);
 }
 
 .hub-hero-icon {
-  font-size: 1.85rem;
-  width: 46px;
-  height: 46px;
+  font-size: 1.55rem;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 11px;
   flex-shrink: 0;
 }
 
-.hub-sports-card {
+.hub-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.hub-sports-card,
+.hub-movies-card {
+  min-width: 0;
   width: 100%;
   text-align: left;
   font-family: inherit;
   color: var(--text);
+  border-radius: 15px;
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.12s ease;
+  position: relative;
+}
+
+.hub-sports-card {
   background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(56, 189, 248, 0.14) 100%);
   border: 1.5px solid rgba(16, 185, 129, 0.55);
-  border-radius: 16px;
-  padding: 11px 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  transition: transform 0.12s ease;
+}
+
+.hub-movies-card {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
+  border: 1.5px solid rgba(168, 85, 247, 0.52);
 }
 
 .hub-sports-left {
   min-width: 0;
 }
 
-.hub-sports-card:active {
+.hub-sports-card:active,
+.hub-movies-card:active {
   transform: scale(0.98);
 }
 
 .hub-sports-top-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 4px;
   margin-bottom: 4px;
+  flex-wrap: wrap;
 }
 
 .hub-sports-badge {
   background: var(--accent);
   color: #052e16;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
 }
 
 .hub-sports-progress {
-  font-size: 0.71rem;
+  font-size: 0.66rem;
   font-weight: 800;
   color: var(--gold);
 }
 
 .hub-sports-title {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.85rem;
   font-weight: 800;
+  line-height: 1.22;
 }
 
 .hub-sports-desc {
-  margin: 2px 0 0;
-  font-size: 0.72rem;
+  margin: 3px 0 0;
+  font-size: 0.66rem;
   color: var(--text-muted);
-  line-height: 1.3;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-.hub-sports-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: var(--accent);
-  color: #052e16;
-  font-weight: 800;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.hub-movies-card {
-  width: 100%;
-  text-align: left;
-  font-family: inherit;
-  color: var(--text);
-  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(245, 158, 11, 0.14) 100%);
-  border: 1.5px solid rgba(168, 85, 247, 0.52);
-  border-radius: 16px;
-  padding: 11px 13px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  cursor: pointer;
-  transition: transform 0.12s ease;
-}
-
-.hub-movies-card:active {
-  transform: scale(0.98);
+.hub-sports-arrow,
+.hub-movies-arrow {
+  display: none;
 }
 
 .hub-movies-badge {
   background: #a855f7;
   color: #faf5ff;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 800;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
-}
-
-.hub-movies-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 999px;
-  background: #a855f7;
-  color: #faf5ff;
-  font-weight: 800;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
 }
 
 .hub-modes-grid {
@@ -2811,23 +2794,25 @@ body {
 }
 
 .home-topics-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 7px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 2px;
 }
 
-.home-topics-grid > :last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.home-topics-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .home-topic-btn {
-  min-width: 0;
-  width: 100%;
-  overflow: hidden;
+  flex: 0 0 auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 7px 8px;
+  padding: 7px 10px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -2843,13 +2828,12 @@ body {
 }
 
 .home-topic-icon {
-  font-size: 1.1rem;
+  font-size: 1.08rem;
   flex-shrink: 0;
 }
 
 .home-topic-info {
   min-width: 0;
-  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1px;
@@ -2859,14 +2843,13 @@ body {
   font-size: 0.74rem;
   font-weight: 800;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .home-topic-meta {
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 700;
   color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .duel-round-pill {
@@ -2952,91 +2935,36 @@ body {
     padding: 10px 11px;
     font-size: 0.81rem;
   }
+  .profile-pill.compact {
+    max-width: 74px;
+  }
+  .header-mid-group {
+    gap: 4px;
+  }
+  .sub-strip {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .app-shell {
+    padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+    gap: 4px;
+  }
+  .hub-hero-card .primary-btn {
+    padding: 9px 12px;
+    font-size: 0.86rem;
+  }
 }
 
-/* Temporary 30s Supra Alarm Overlay */
-.supra-pause-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(127, 29, 29, 0.88);
-  backdrop-filter: blur(10px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  animation: alarm-bg-strobe 0.85s infinite alternate;
-}
-
-@keyframes alarm-bg-strobe {
-  from { background: rgba(127, 29, 29, 0.9); }
-  to { background: rgba(15, 23, 42, 0.95); }
-}
-
-.supra-pause-card {
-  width: min(100%, 400px);
-  background: linear-gradient(155deg, #450a0a 0%, #111827 100%);
-  border: 3px solid #ef4444;
-  border-radius: 24px;
-  padding: 28px 18px;
-  text-align: center;
-  box-shadow: 0 0 42px rgba(239, 68, 68, 0.65), 0 24px 60px rgba(0, 0, 0, 0.75);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  animation: alarm-card-pulse 0.7s infinite alternate;
-}
-
-@keyframes alarm-card-pulse {
-  from { transform: scale(1); box-shadow: 0 0 24px rgba(239, 68, 68, 0.5); }
-  to { transform: scale(1.02); box-shadow: 0 0 54px rgba(239, 68, 68, 0.9); }
-}
-
-.supra-alarm-badge {
-  background: #ef4444;
-  color: #ffffff;
-  font-size: 0.9rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  padding: 5px 14px;
-  border-radius: 999px;
-  animation: alarm-shake 0.45s infinite ease-in-out;
-}
-
-@keyframes alarm-shake {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(-2.5deg); }
-  75% { transform: rotate(2.5deg); }
-}
-
-.supra-pause-icon {
-  font-size: 3.4rem;
-  line-height: 1;
-}
-
-.supra-pause-title {
-  margin: 0;
-  font-size: 1.52rem;
-  font-weight: 800;
-  line-height: 1.3;
-  color: #ffffff;
-}
-
-.supra-pause-sub {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #fecaca;
-}
-
-.supra-pause-timer {
-  margin-top: 6px;
-  padding: 10px 24px;
-  border-radius: 999px;
-  background: rgba(251, 191, 36, 0.2);
-  border: 2px solid #fbbf24;
-  color: #fbbf24;
-  font-size: 1.5rem;
-  font-weight: 800;
+@media (max-height: 740px) {
+  .photo-stage {
+    max-height: 168px;
+  }
+  .tray-tile {
+    height: 35px;
+    font-size: 1rem;
+  }
+  .hint-action-btn {
+    padding: 4px 3px;
+    font-size: 0.66rem;
+  }
 }

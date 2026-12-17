@@ -56,20 +56,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=18" />
+  <link rel="stylesheet" href="./styles.css?v=19" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
-  <!-- Temporary 30s Supra Alarm Overlay -->
-  <div class="supra-pause-overlay hidden" id="supra-pause-overlay" role="alertdialog" aria-modal="true">
-    <div class="supra-pause-card">
-      <div class="supra-alarm-badge">🚨 განგაში · ALARM 🚨</div>
-      <div class="supra-pause-icon">🚨🍷🚨</div>
-      <h2 class="supra-pause-title">გადი თამაშიდან და დაბრუნდი სუფრაზე!</h2>
-      <p class="supra-pause-sub">თამაში დაბლოკილია და დაპაუზებულია 30 წამით</p>
-      <div class="supra-pause-timer" id="supra-pause-timer">⏳ 30წმ</div>
-    </div>
-  </div>
   <!-- Global Toast Container (shared across all screens) -->
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
@@ -204,31 +194,32 @@
         <button class="primary-btn full-width" id="btn-home-continue" type="button">თამაშის გაგრძელება ▶</button>
       </div>
 
-      <!-- Featured Card: Sports Arena -->
-      <button class="hub-sports-card" id="card-home-sports" type="button">
-        <div class="hub-sports-left">
-          <div class="hub-sports-top-row">
-            <span class="hub-sports-badge" id="home-sports-badge">⚽ ახალი</span>
-            <span class="hub-sports-progress" id="home-sports-progress">0/72 გავლილი</span>
+      <!-- Side-by-Side Featured Cards: Sports Arena & Movies/TV -->
+      <div class="hub-featured-grid">
+        <button class="hub-sports-card" id="card-home-sports" type="button">
+          <div class="hub-sports-left">
+            <div class="hub-sports-top-row">
+              <span class="hub-sports-badge" id="home-sports-badge">⚽ 72</span>
+              <span class="hub-sports-progress" id="home-sports-progress">0/72</span>
+            </div>
+            <h3 class="hub-sports-title" id="home-sports-title">სპორტული არენა</h3>
+            <p class="hub-sports-desc" id="home-sports-desc">3-ნაწილიანი ფოტოები, კარიერები, სტატისტიკა და ქვიზები</p>
           </div>
-          <h3 class="hub-sports-title" id="home-sports-title">სპორტული არენა</h3>
-          <p class="hub-sports-desc" id="home-sports-desc">3-ნაწილიანი ფოტოები, კარიერები, სტატისტიკა და ქვიზები (ფეხბურთი)</p>
-        </div>
-        <div class="hub-sports-arrow">▶</div>
-      </button>
+          <div class="hub-sports-arrow">▶</div>
+        </button>
 
-      <!-- Featured Card: Movies & TV Series -->
-      <button class="hub-movies-card" id="card-home-movies" type="button">
-        <div class="hub-sports-left">
-          <div class="hub-sports-top-row">
-            <span class="hub-movies-badge" id="home-movies-badge">🎬 ახალი</span>
-            <span class="hub-sports-progress" id="home-movies-count">65 ❓ · 1v1 / სოლო</span>
+        <button class="hub-movies-card" id="card-home-movies" type="button">
+          <div class="hub-sports-left">
+            <div class="hub-sports-top-row">
+              <span class="hub-movies-badge" id="home-movies-badge">🎬 65</span>
+              <span class="hub-sports-progress" id="home-movies-count">65 ❓</span>
+            </div>
+            <h3 class="hub-sports-title" id="home-movies-title">ფილმები და სერიალები</h3>
+            <p class="hub-sports-desc" id="home-movies-desc">ოსკარები, ლეგენდარული კინო და სერიალები</p>
           </div>
-          <h3 class="hub-sports-title" id="home-movies-title">ფილმები და სერიალები</h3>
-          <p class="hub-sports-desc" id="home-movies-desc">ოსკარები, ლეგენდარული კინო, ჰიტ-სერიალები — სოლო ან მეგობართან</p>
-        </div>
-        <div class="hub-movies-arrow">▶</div>
-      </button>
+          <div class="hub-movies-arrow">▶</div>
+        </button>
+      </div>
 
       <!-- Solo Topic Quick-Launcher -->
       <div class="home-section-head">
@@ -917,6 +908,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=18"></script>
+  <script type="module" src="./app.js?v=19"></script>
 </body>
 </html>

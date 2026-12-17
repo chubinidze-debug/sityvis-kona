@@ -76,12 +76,6 @@ class SoundFX {
       this._tone(n, 0.28, 'triangle', 0.07, idx * 0.08);
     });
   }
-
-  playAlarmSiren() {
-    this._tone(960, 0.22, 'sawtooth', 0.14, 0);
-    this._tone(680, 0.22, 'sawtooth', 0.14, 0.23);
-    this._tone(960, 0.22, 'sawtooth', 0.14, 0.46);
-  }
 }
 
 export const soundFX = new SoundFX();
