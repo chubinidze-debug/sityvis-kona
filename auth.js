@@ -5,12 +5,12 @@ const AUTH_STORAGE_KEY = 'sityvis_kona_auth_v2';
 export const AVATARS = ['🦊', '🦁', '🦉', '🐺', '🦅', '🐼', '🌟', '🔥', '🏔️', '🎭'];
 
 const BENCHMARK_PLAYERS = [
-  { username: 'nino_k', displayName: 'ნინო', avatar: '🦉', totalEarned: 1120, solvedCount: 44, bestStreak: 14, isBenchmark: true },
-  { username: 'giorgi_t', displayName: 'გიორგი', avatar: '🦅', totalEarned: 860, solvedCount: 35, bestStreak: 11, isBenchmark: true },
-  { username: 'mariami_m', displayName: 'მარიამი', avatar: '🌟', totalEarned: 580, solvedCount: 24, bestStreak: 8, isBenchmark: true },
-  { username: 'luka_g', displayName: 'ლუკა', avatar: '🐺', totalEarned: 370, solvedCount: 16, bestStreak: 6, isBenchmark: true },
-  { username: 'ana_b', displayName: 'ანა', avatar: '🦊', totalEarned: 210, solvedCount: 9, bestStreak: 4, isBenchmark: true },
-  { username: 'daviti_s', displayName: 'დავითი', avatar: '🦁', totalEarned: 115, solvedCount: 4, bestStreak: 3, isBenchmark: true },
+  { username: 'nino_k', displayName: 'ნინო', avatar: '🦉', totalEarned: 1120, solvedCount: 44, bestStreak: 14, bestBlitzScore: 9, isBenchmark: true },
+  { username: 'giorgi_t', displayName: 'გიორგი', avatar: '🦅', totalEarned: 860, solvedCount: 35, bestStreak: 11, bestBlitzScore: 7, isBenchmark: true },
+  { username: 'mariami_m', displayName: 'მარიამი', avatar: '🌟', totalEarned: 580, solvedCount: 24, bestStreak: 8, bestBlitzScore: 5, isBenchmark: true },
+  { username: 'luka_g', displayName: 'ლუკა', avatar: '🐺', totalEarned: 370, solvedCount: 16, bestStreak: 6, bestBlitzScore: 4, isBenchmark: true },
+  { username: 'ana_b', displayName: 'ანა', avatar: '🦊', totalEarned: 210, solvedCount: 9, bestStreak: 4, bestBlitzScore: 3, isBenchmark: true },
+  { username: 'daviti_s', displayName: 'დავითი', avatar: '🦁', totalEarned: 115, solvedCount: 4, bestStreak: 3, bestBlitzScore: 2, isBenchmark: true },
 ];
 
 function loadStore() {
@@ -63,8 +63,34 @@ async function hashPassword(password, salt) {
   return (h >>> 0).toString(16).padStart(8, '0');
 }
 
-function createFreshProfile({ username, displayName, avatar, salt, passwordHash, isGuest = false }) {
+function ensureProfileDefaults(u) {
+  if (!u) return null;
   return {
+    ...u,
+    solvedIds: Array.isArray(u.solvedIds) ? u.solvedIds : [],
+    solvedPackIds: Array.isArray(u.solvedPackIds) ? u.solvedPackIds : [],
+    levelHints: u.levelHints && typeof u.levelHints === 'object' ? u.levelHints : {},
+    bonusQuiz: u.bonusQuiz && typeof u.bonusQuiz === 'object' ? u.bonusQuiz : { date: '', earnedToday: 0, seenIds: [] },
+    dailyHistory: u.dailyHistory && typeof u.dailyHistory === 'object' ? u.dailyHistory : {},
+    dailyStreak: u.dailyStreak || 0,
+    bestDailyStreak: u.bestDailyStreak || 0,
+    bestBlitzScore: u.bestBlitzScore || 0,
+    blitzGames: u.blitzGames || 0,
+    unlockedAchievements: Array.isArray(u.unlockedAchievements) ? u.unlockedAchievements : [],
+    ownedThemes: Array.isArray(u.ownedThemes) && u.ownedThemes.length ? u.ownedThemes : ['dark'],
+    activeTheme: u.activeTheme || 'dark',
+    ownedAvatars: Array.isArray(u.ownedAvatars) ? u.ownedAvatars : [],
+    challengesCompleted: u.challengesCompleted || 0,
+  };
+}
+
+export function totalSolvedCount(u) {
+  if (!u) return 0;
+  return (u.solvedIds?.length || 0) + (u.solvedPackIds?.length || 0);
+}
+
+function createFreshProfile({ username, displayName, avatar, salt, passwordHash, isGuest = false }) {
+  return ensureProfileDefaults({
     username,
     displayName,
     avatar: AVATARS.includes(avatar) ? avatar : AVATARS[0],
@@ -75,27 +101,39 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     totalEarned: 50,
     currentLevelIdx: 0,
     solvedIds: [],
+    solvedPackIds: [],
     streak: 0,
     bestStreak: 0,
     hintsUsed: 0,
     noHintWins: 0,
     levelHints: {},
     bonusQuiz: { date: '', earnedToday: 0, seenIds: [] },
+    dailyHistory: {},
+    dailyStreak: 0,
+    bestDailyStreak: 0,
+    bestBlitzScore: 0,
+    blitzGames: 0,
+    unlockedAchievements: [],
+    ownedThemes: ['dark'],
+    activeTheme: 'dark',
+    ownedAvatars: [],
+    challengesCompleted: 0,
     createdAt: Date.now(),
-  };
+  });
 }
 
 export function getCurrentUser() {
   const store = loadStore();
-  if (!store.currentUsername) return null;
-  return store.users[store.currentUsername] || null;
+  if (!store.currentUsername || !store.users[store.currentUsername]) return null;
+  return ensureProfileDefaults(store.users[store.currentUsername]);
 }
 
 export function saveCurrentUser(mutatorFn) {
   const store = loadStore();
   const key = store.currentUsername;
   if (!key || !store.users[key]) return null;
-  const updated = mutatorFn(structuredClone(store.users[key])) || store.users[key];
+  const base = ensureProfileDefaults(structuredClone(store.users[key]));
+  const updated = ensureProfileDefaults(mutatorFn(base) || base);
   store.users[key] = updated;
   saveStore(store);
   return updated;
@@ -186,14 +224,16 @@ export function getLeaderboard() {
   const currentKey = store.currentUsername;
 
   const localPlayers = Object.values(store.users)
-    .filter((u) => !u.isGuest || u.username === currentKey || (u.solvedIds?.length || 0) > 0)
+    .map(ensureProfileDefaults)
+    .filter((u) => !u.isGuest || u.username === currentKey || totalSolvedCount(u) > 0)
     .map((u) => ({
       username: u.username,
       displayName: u.displayName,
       avatar: u.avatar,
       totalEarned: u.totalEarned || 0,
-      solvedCount: (u.solvedIds || []).length,
+      solvedCount: totalSolvedCount(u),
       bestStreak: u.bestStreak || 0,
+      bestBlitzScore: u.bestBlitzScore || 0,
       isCurrent: u.username === currentKey,
       isBenchmark: false,
     }));

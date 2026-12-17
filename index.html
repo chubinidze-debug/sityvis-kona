@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -75,21 +75,37 @@
       </div>
 
       <div class="header-actions">
+        <button class="icon-btn" id="btn-shop" type="button" aria-label="Shop and Medals">🛍️</button>
         <button class="icon-btn" id="btn-records" type="button" aria-label="Records">🏆</button>
-        <button class="icon-btn" id="btn-levels" type="button" aria-label="Levels">🗺️</button>
         <button class="lang-pill" id="btn-lang" type="button" aria-label="Toggle Language">KA</button>
         <button class="icon-btn" id="btn-settings" type="button" aria-label="Settings">⚙️</button>
       </div>
     </header>
 
-    <!-- Sub-header: Level, Difficulty Tier, Streak, Help & Install -->
+    <!-- Mode Navigation Bar -->
+    <nav class="mode-nav" aria-label="Game Modes">
+      <button class="mode-pill active" id="nav-campaign" type="button">🎯 <span id="lbl-nav-campaign">კამპანია</span></button>
+      <button class="mode-pill" id="nav-daily" type="button">📅 <span id="lbl-nav-daily">დღის</span></button>
+      <button class="mode-pill" id="nav-blitz" type="button">⏱️ <span id="lbl-nav-blitz">ბლიცი</span></button>
+      <button class="mode-pill" id="nav-packs" type="button">📚 <span id="lbl-nav-packs">პაკეტები</span></button>
+    </nav>
+
+    <!-- Sub-header: Active Mode Status, Duel, Bonus Quiz, Help & Install -->
     <div class="sub-strip">
-      <div class="level-meta">
+      <div class="level-meta" id="standard-meta">
         <span class="level-badge" id="hud-level">ლეველი 1 / 60</span>
         <span class="tier-badge" id="hud-tier">დამწყები</span>
         <span class="streak-pill" id="hud-streak">🔥 0</span>
       </div>
+
+      <div class="timed-meta hidden" id="timed-meta">
+        <span class="timer-pill" id="hud-timer">⏱️ 60წმ</span>
+        <span class="blitz-score-pill" id="hud-timed-score">0 ⭐</span>
+        <button class="skip-pill-btn" id="btn-timed-skip" type="button">⏭️ <span id="lbl-timed-skip">გამოტოვება (-5წმ)</span></button>
+      </div>
+
       <div class="sub-actions">
+        <button class="duel-chip-btn" id="btn-duel" type="button" aria-label="1v1 Duel">⚔️</button>
         <button class="bonus-chip-btn" id="btn-bonus-quiz" type="button">⚡ <span id="lbl-bonus-btn">+15 ⭐</span></button>
         <button class="mini-icon-btn" id="btn-help" type="button" aria-label="How to Play">?</button>
         <button class="mini-icon-btn accent-icon" id="btn-install" type="button" aria-label="Install App">📲</button>
@@ -117,7 +133,7 @@
     </section>
 
     <!-- Paid Hint Bar (3 Hints) -->
-    <div class="hint-bar">
+    <div class="hint-bar" id="hint-bar">
       <button class="hint-action-btn" id="btn-hint-letter" type="button">
         <span class="hint-left">🔤 <span id="lbl-hint-letter">პირველი ასო</span></span>
         <span class="hint-cost" id="badge-cost-letter">25 ⭐</span>
@@ -286,6 +302,7 @@
 
         <h3 class="section-sub" id="leaderboard-heading">საუკეთესო შედეგები</h3>
         <div class="leaderboard-list" id="leaderboard-list"></div>
+        <p class="muted-text online-note" id="records-online-note"></p>
       </div>
     </section>
 
@@ -384,6 +401,129 @@
       </div>
     </section>
 
+    <!-- Daily Challenge Modal -->
+    <section class="modal-card hidden" id="modal-daily">
+      <div class="modal-header">
+        <h2 id="daily-title">დღის გამოწვევა</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="daily-subtitle"></p>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="daily-cur-streak">0</div>
+            <div class="stat-lbl" id="lbl-daily-streak">დღიური სერია</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="daily-best-streak">0</div>
+            <div class="stat-lbl" id="lbl-daily-best">მაქს. დღეები</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="daily-total-days">0</div>
+            <div class="stat-lbl" id="lbl-daily-total">სულ დღეები</div>
+          </div>
+        </div>
+        <div class="daily-status-box" id="daily-status-box"></div>
+        <div class="daily-calendar" id="daily-calendar"></div>
+        <button class="primary-btn full-width" id="btn-play-daily" type="button">დღის სიტყვის თამაში (+35 ⭐)</button>
+      </div>
+    </section>
+
+    <!-- Thematic Packs Modal -->
+    <section class="modal-card hidden" id="modal-packs">
+      <div class="modal-header">
+        <h2 id="packs-title">თემატური პაკეტები (40)</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text" id="packs-subtitle"></p>
+        <div class="packs-list" id="packs-list"></div>
+      </div>
+    </section>
+
+    <!-- Shop, Ranks & Achievements Modal -->
+    <section class="modal-card hidden" id="modal-shop">
+      <div class="modal-header">
+        <h2 id="shop-title">მაღაზია და მიღწევები</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="rank-banner" id="rank-banner">
+          <div class="rank-top">
+            <span class="rank-name" id="rank-name">🌱 მოსწავლე</span>
+            <span class="rank-league" id="rank-league">🥉 ბრინჯაო</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fill" id="rank-bar-fill"></div></div>
+          <div class="rank-next" id="rank-next"></div>
+        </div>
+
+        <div class="shop-tabs">
+          <button class="shop-tab active" id="tab-shop-themes" type="button">🎨 თემები</button>
+          <button class="shop-tab" id="tab-shop-avatars" type="button">🎭 ავატარები</button>
+          <button class="shop-tab" id="tab-shop-medals" type="button">🏅 მედლები</button>
+        </div>
+
+        <div id="shop-panel-themes" class="shop-grid"></div>
+        <div id="shop-panel-avatars" class="shop-grid hidden"></div>
+        <div id="shop-panel-medals" class="medals-list hidden"></div>
+      </div>
+    </section>
+
+    <!-- Blitz End Modal -->
+    <section class="modal-card hidden" id="modal-blitz-end">
+      <div class="modal-header">
+        <h2 id="blitz-end-title">ბლიცის დრო ამოიწურა!</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box success-box hidden" id="blitz-record-banner"></div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-num" id="blitz-res-solved">0</div>
+            <div class="stat-lbl" id="lbl-blitz-solved">გამოცნობილი</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="blitz-res-earned">0 ⭐</div>
+            <div class="stat-lbl" id="lbl-blitz-earned">მიღებული ⭐</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" id="blitz-res-best">0</div>
+            <div class="stat-lbl" id="lbl-blitz-best">ბლიც-რეკორდი</div>
+          </div>
+        </div>
+        <div class="victory-actions">
+          <button class="secondary-btn" id="btn-blitz-back" type="button">კამპანიაზე დაბრუნება</button>
+          <button class="primary-btn" id="btn-blitz-again" type="button">თავიდან თამაში ⏱️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1v1 Friend Challenge Modal -->
+    <section class="modal-card hidden" id="modal-challenge">
+      <div class="modal-header">
+        <h2 id="duel-title">⚔️ მეგობრის გამოწვევა (1v1)</h2>
+        <button class="modal-close" data-close type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="duel-intro-view">
+          <div class="info-box success-box hidden" id="duel-incoming-banner"></div>
+          <p class="muted-text" id="duel-create-desc"></p>
+          <button class="primary-btn full-width" id="btn-duel-start" type="button">დაიწყე 5-სიტყვიანი დუელი ⚔️</button>
+        </div>
+        <div id="duel-result-view" class="hidden">
+          <div class="victory-word-box">
+            <div class="victory-word" id="duel-res-headline">დუელი დასრულდა!</div>
+            <div class="victory-meaning" id="duel-res-detail"></div>
+          </div>
+          <div class="info-box" id="duel-res-verdict"></div>
+          <div class="victory-actions" style="margin-top: 12px;">
+            <button class="secondary-btn" id="btn-duel-back" type="button">კამპანიაზე</button>
+            <button class="primary-btn" id="btn-duel-copy" type="button">დუელის ლინკის კოპირება 🔗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Install App Modal -->
     <section class="modal-card hidden" id="modal-install">
       <div class="modal-header">
@@ -411,6 +551,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=6"></script>
+  <script type="module" src="./app.js?v=7"></script>
 </body>
 </html>

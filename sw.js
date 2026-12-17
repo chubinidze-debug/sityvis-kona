@@ -1,15 +1,17 @@
-const CACHE_NAME = 'sityvis-kona-v6';
+const CACHE_NAME = 'sityvis-kona-v7';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
-  './levels-data.js?v=6',
-  './bonus-quiz-data.js?v=6',
-  './auth.js?v=6',
-  './i18n.js?v=6',
-  './sound.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
+  './levels-data.js?v=7',
+  './packs-data.js?v=7',
+  './progression.js?v=7',
+  './bonus-quiz-data.js?v=7',
+  './auth.js?v=7',
+  './i18n.js?v=7',
+  './sound.js?v=7',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',
