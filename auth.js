@@ -150,8 +150,8 @@ function ensureProfileDefaults(u) {
     activeTheme: u.activeTheme || 'dark',
     ownedAvatars: Array.isArray(u.ownedAvatars) ? u.ownedAvatars : [],
     challengesCompleted: u.challengesCompleted || 0,
-    seenQuizIds: Array.isArray(u.seenQuizIds) ? u.seenQuizIds.slice(-400) : [],
-    seenBlitzIds: Array.isArray(u.seenBlitzIds) ? u.seenBlitzIds.slice(-200) : [],
+    seenQuizIds: Array.isArray(u.seenQuizIds) ? u.seenQuizIds.slice(-1000) : [],
+    seenBlitzIds: Array.isArray(u.seenBlitzIds) ? u.seenBlitzIds.slice(-300) : [],
     cloudSynced: Boolean(u.cloudSynced),
     syncSecret: u.syncSecret || '',
   };
@@ -227,7 +227,7 @@ export function recordSeenQuizIds(ids = []) {
   if (!Array.isArray(ids) || ids.length === 0) return null;
   return saveCurrentUser((u) => {
     const merged = Array.from(new Set([...(u.seenQuizIds || []), ...ids.map(String)]));
-    u.seenQuizIds = merged.slice(-400);
+    u.seenQuizIds = merged.slice(-1000);
     return u;
   });
 }

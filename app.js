@@ -1,7 +1,7 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=19';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=19';
-import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=19';
-import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=19';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=20';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=20';
+import { EXTRA_PHOTO_LEVELS } from './extra-photos-data.js?v=20';
+import { SPORTS_CHALLENGES, SPORT_HINT_PRICE } from './sports-data.js?v=20';
 import {
   DUEL_TOPICS,
   DUEL_COUNTS,
@@ -12,7 +12,7 @@ import {
   TURKISH_SERIES_QUESTIONS,
   // [TEMP_TURKISH_END]
   buildDuelDeck,
-} from './duel-data.js?v=19';
+} from './duel-data.js?v=20';
 import {
   createDuelRoom,
   joinDuelRoom,
@@ -22,7 +22,7 @@ import {
   rematchDuelRoom,
   generateRoomCode,
   getDuelPlayerId,
-} from './live-duel.js?v=19';
+} from './live-duel.js?v=20';
 import {
   getUserRank,
   getNextRank,
@@ -31,11 +31,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=19';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=19';
-import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=19';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=19';
-import { soundFX } from './sound.js?v=19';
+} from './progression.js?v=20';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=20';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=20';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=20';
+import { soundFX } from './sound.js?v=20';
 import {
   AVATARS,
   getCurrentUser,
@@ -50,7 +50,7 @@ import {
   totalSolvedCount,
   syncAccountToCloud,
   recordSeenQuizIds,
-} from './auth.js?v=19';
+} from './auth.js?v=20';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS, ...EXTRA_PHOTO_LEVELS];
@@ -2810,9 +2810,34 @@ function getTopicLabel(topicId) {
   return `${tp.icon} ${prefs.lang === 'en' ? tp.en : tp.ka}`;
 }
 
+function pickOptimalDuelSeed(topicId, count, extraExcludeIds = []) {
+  pruneExhaustedTopicSeen(topicId);
+  const excludeSet = new Set([
+    ...(currentUser?.seenQuizIds || []),
+    ...(extraExcludeIds || []),
+  ]);
+  let bestSeed = (Date.now() % 900000) + 100000;
+  let bestOverlap = Infinity;
+  for (let attempt = 0; attempt < 36; attempt++) {
+    const cand = Math.floor(100000 + Math.random() * 900000);
+    const sampleDeck = buildDuelDeck(topicId, count, cand, ALL_LEVELS, SPORTS_CHALLENGES);
+    let overlap = 0;
+    for (const it of sampleDeck) {
+      const k = it.deckId || it.id;
+      if (k && excludeSet.has(k)) overlap += 1;
+    }
+    if (overlap < bestOverlap) {
+      bestOverlap = overlap;
+      bestSeed = cand;
+      if (overlap === 0) break;
+    }
+  }
+  return bestSeed;
+}
+
 async function createAndEnterDuelRoom() {
   const code = generateRoomCode();
-  const seed = (Date.now() % 900000) + 100000;
+  const seed = pickOptimalDuelSeed(liveDuel.topic, liveDuel.count);
   const pid = getDuelPlayerId(currentUser?.username);
 
   const res = await createDuelRoom({
@@ -3045,10 +3070,11 @@ function startDuelMatch() {
   );
 
   const deckKeys = liveDuel.deck.map((it) => it.deckId || it.id).filter(Boolean);
-  if (liveDuel.solo && deckKeys.length > 0) {
+  if (deckKeys.length > 0) {
     currentUser = recordSeenQuizIds(deckKeys) || currentUser;
-  } else if (!liveDuel.solo && deckKeys.length > 0) {
-    liveDuel.usedRoomIds = Array.from(new Set([...(liveDuel.usedRoomIds || []), ...deckKeys])).slice(-200);
+    if (!liveDuel.solo) {
+      liveDuel.usedRoomIds = Array.from(new Set([...(liveDuel.usedRoomIds || []), ...deckKeys])).slice(-400);
+    }
   }
 
   liveDuel.idx = 0;
@@ -3372,7 +3398,7 @@ function populateRematchControls() {
 async function requestDuelRematch() {
   const sel = document.getElementById('duel-rematch-topic');
   const nextTopic = sel?.value || liveDuel.topic || 'mixed';
-  const freshSeed = (Date.now() % 900000) + 100000;
+  const freshSeed = pickOptimalDuelSeed(nextTopic, liveDuel.count, liveDuel.usedRoomIds);
 
   if (liveDuel.solo || !liveDuel.roomCode) {
     liveDuel.topic = nextTopic;
@@ -3989,7 +4015,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=19')
+        .register('./sw.js?v=20')
         .then((reg) => {
           reg.update().catch(() => {});
           document.addEventListener('visibilitychange', () => {
