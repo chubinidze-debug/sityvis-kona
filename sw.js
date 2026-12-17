@@ -1,17 +1,18 @@
-const CACHE_NAME = 'sityvis-kona-v7';
+const CACHE_NAME = 'sityvis-kona-v8';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css?v=7',
-  './app.js?v=7',
-  './levels-data.js?v=7',
-  './packs-data.js?v=7',
-  './progression.js?v=7',
-  './bonus-quiz-data.js?v=7',
-  './auth.js?v=7',
-  './i18n.js?v=7',
-  './sound.js?v=7',
+  './styles.css?v=8',
+  './app.js?v=8',
+  './levels-data.js?v=8',
+  './packs-data.js?v=8',
+  './progression.js?v=8',
+  './bonus-quiz-data.js?v=8',
+  './online-leaderboard.js?v=8',
+  './auth.js?v=8',
+  './i18n.js?v=8',
+  './sound.js?v=8',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -45,6 +46,11 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  // Never cache live Supabase leaderboard requests
+  if (url.hostname.endsWith('.supabase.co')) {
+    return;
+  }
 
   // Runtime cache for Wikimedia photographs and Google Fonts
   if (

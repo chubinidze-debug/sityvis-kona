@@ -56,7 +56,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <title>სიტყვის კონა — ფოტო-ასოციაციების თამაში</title>
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=8" />
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
@@ -301,6 +301,12 @@
         </div>
 
         <h3 class="section-sub" id="leaderboard-heading">საუკეთესო შედეგები</h3>
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-lb-global" type="button">🌍 გლობალური</button>
+          <button class="auth-tab" id="tab-lb-local" type="button">📱 ლოკალური</button>
+        </div>
+        <div class="lb-status-line" id="lb-status"></div>
+        <div class="lb-guest-note hidden" id="lb-guest-note"></div>
         <div class="leaderboard-list" id="leaderboard-list"></div>
         <p class="muted-text online-note" id="records-online-note"></p>
       </div>
@@ -551,6 +557,6 @@
     </section>
   </div>
 
-  <script type="module" src="./app.js?v=7"></script>
+  <script type="module" src="./app.js?v=8"></script>
 </body>
 </html>

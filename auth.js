@@ -81,6 +81,7 @@ function ensureProfileDefaults(u) {
     activeTheme: u.activeTheme || 'dark',
     ownedAvatars: Array.isArray(u.ownedAvatars) ? u.ownedAvatars : [],
     challengesCompleted: u.challengesCompleted || 0,
+    syncSecret: u.syncSecret || '',
   };
 }
 
@@ -118,6 +119,7 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
     activeTheme: 'dark',
     ownedAvatars: [],
     challengesCompleted: 0,
+    syncSecret: isGuest ? '' : randomSalt() + randomSalt(),
     createdAt: Date.now(),
   });
 }
@@ -125,7 +127,13 @@ function createFreshProfile({ username, displayName, avatar, salt, passwordHash,
 export function getCurrentUser() {
   const store = loadStore();
   if (!store.currentUsername || !store.users[store.currentUsername]) return null;
-  return ensureProfileDefaults(store.users[store.currentUsername]);
+  const user = ensureProfileDefaults(store.users[store.currentUsername]);
+  if (user && !user.isGuest && !user.syncSecret) {
+    user.syncSecret = randomSalt() + randomSalt();
+    store.users[store.currentUsername] = user;
+    saveStore(store);
+  }
+  return user;
 }
 
 export function saveCurrentUser(mutatorFn) {

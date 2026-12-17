@@ -100,7 +100,7 @@ export const TRANSLATIONS = {
     duelCopyLinkBtn: 'დუელის ლინკის კოპირება 🔗',
     duelLinkCopied: 'დუელის ლინკი დაკოპირდა!',
     duelBackBtn: 'კამპანიაზე დაბრუნება',
-    recordsOnlineNote: '💡 ამჟამად რეკორდები ინახება მოწყობილობაზე. გლობალური ონლაინ ტოპ-50-ის ჩასართავად შეგიძლია უფასო Supabase ბაზის მიბმა.',
+    recordsOnlineNote: '🟢 რეალური გლობალური ლიდერბორდი აქტიურია (Supabase) — ქულები ავტომატურად ინახება ონლაინ.',
 
     // Auth Modal
     authTitle: 'ანგარიში',
@@ -151,6 +151,13 @@ export const TRANSLATIONS = {
     statNoHint: 'უდახმარებოდ',
     leaderboardHeading: 'საუკეთესო შედეგები',
     youBadge: 'შენ',
+    lbTabGlobal: '🌍 გლობალური',
+    lbTabLocal: '📱 ლოკალური',
+    lbLoading: '📡 იტვირთება გლობალური რეიტინგი...',
+    lbOnlineStatus: (n) => `🟢 ონლაინ · ${n} მოთამაშე`,
+    lbEmptyGlobal: 'ჯერ არავინ დაფიქსირებულა — იყავი პირველი რეგისტრაციით!',
+    lbOfflineFallback: '⚠️ ინტერნეტი მიუწვდომელია — ნაჩვენებია ლოკალური სია',
+    lbGuestPrompt: '💡 გლობალურ ტოპ-50-ში მოსახვედრად შექმენი უფასო ანგარიში (პროფილის ღილაკიდან).',
 
     // Levels Map Modal
     levelsTitle: 'ლეველები (60)',
@@ -276,7 +283,7 @@ export const TRANSLATIONS = {
     duelCopyLinkBtn: 'Copy Duel Link 🔗',
     duelLinkCopied: 'Duel link copied!',
     duelBackBtn: 'Back to Levels',
-    recordsOnlineNote: '💡 Records are stored locally on your device. A free Supabase backend can be connected anytime for a live global Top 50.',
+    recordsOnlineNote: '🟢 Live Global Leaderboard active (Supabase) — scores sync automatically.',
 
     // Auth Modal
     authTitle: 'Account',
@@ -327,6 +334,13 @@ export const TRANSLATIONS = {
     statNoHint: 'No-Hint Wins',
     leaderboardHeading: 'Top Players',
     youBadge: 'You',
+    lbTabGlobal: '🌍 Global Top 50',
+    lbTabLocal: '📱 Local',
+    lbLoading: '📡 Loading global leaderboard...',
+    lbOnlineStatus: (n) => `🟢 Live Online · ${n} players`,
+    lbEmptyGlobal: 'No players yet — register to claim #1!',
+    lbOfflineFallback: '⚠️ Offline — showing local records',
+    lbGuestPrompt: '💡 Register a free account (top-left profile) to appear on the Global Top 50!',
 
     // Levels Map Modal
     levelsTitle: 'Levels (60)',

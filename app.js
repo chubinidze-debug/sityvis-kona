@@ -1,5 +1,5 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=7';
-import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=7';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=8';
+import { THEMATIC_PACKS, ALL_PACK_LEVELS } from './packs-data.js?v=8';
 import {
   getUserRank,
   getNextRank,
@@ -8,10 +8,11 @@ import {
   SHOP_AVATARS,
   ACHIEVEMENTS,
   evaluateNewAchievements,
-} from './progression.js?v=7';
-import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=7';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=7';
-import { soundFX } from './sound.js?v=7';
+} from './progression.js?v=8';
+import { BONUS_QUESTIONS, BONUS_REWARD, MAX_DAILY_BONUSES } from './bonus-quiz-data.js?v=8';
+import { syncScoreToOnline, fetchGlobalLeaderboard } from './online-leaderboard.js?v=8';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=8';
+import { soundFX } from './sound.js?v=8';
 import {
   AVATARS,
   getCurrentUser,
@@ -22,7 +23,7 @@ import {
   logoutUser,
   getLeaderboard,
   totalSolvedCount,
-} from './auth.js?v=7';
+} from './auth.js?v=8';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 const ALL_LEVELS = [...LEVELS, ...ALL_PACK_LEVELS];
@@ -61,6 +62,12 @@ let trayTiles = [];
 let isLevelLockedAnim = false;
 let selectedAvatar = AVATARS[0];
 let deferredInstallPrompt = null;
+let activeLbTab = 'global';
+
+function triggerOnlineSync() {
+  if (!currentUser || currentUser.isGuest) return Promise.resolve({ ok: false });
+  return syncScoreToOnline(currentUser, totalSolvedCount(currentUser));
+}
 
 // Bonus Quiz state
 let activeBonusQuestion = null;
@@ -369,6 +376,7 @@ function finishBlitzMode() {
   }
 
   openModal('blitz-end');
+  triggerOnlineSync();
 }
 
 function startFriendDuel(seedOverride = null) {
@@ -437,6 +445,7 @@ function finishFriendDuel() {
   });
 
   checkAndAwardAchievements();
+  triggerOnlineSync();
 
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const params = new URLSearchParams({
@@ -718,6 +727,9 @@ function applyPrefsAndTranslations() {
   document.getElementById('lbl-rec-streak').textContent = t('statBestStreak');
   document.getElementById('lbl-rec-nohint').textContent = t('statNoHint');
   document.getElementById('leaderboard-heading').textContent = t('leaderboardHeading');
+  document.getElementById('tab-lb-global').textContent = t('lbTabGlobal');
+  document.getElementById('tab-lb-local').textContent = t('lbTabLocal');
+  document.getElementById('lb-guest-note').textContent = t('lbGuestPrompt');
   document.getElementById('records-online-note').textContent = t('recordsOnlineNote');
 
   document.getElementById('levels-title').textContent = t('levelsTitle');
@@ -1024,6 +1036,7 @@ function handleLevelWin(level) {
     }
 
     checkAndAwardAchievements();
+    triggerOnlineSync();
   } else {
     breakdown.push({ label: t('rewardAlreadySolved'), value: '0 ⭐', isTotal: true });
     soundFX.playWin();
@@ -1458,6 +1471,7 @@ function renderShopModal() {
         soundFX.playKey();
         renderHud();
         renderShopModal();
+        triggerOnlineSync();
       });
     } else {
       btn.textContent = t('shopBuyBtn', av.price);
@@ -1477,6 +1491,7 @@ function renderShopModal() {
         showToast(t('shopBoughtToast'));
         renderHud();
         renderShopModal();
+        triggerOnlineSync();
       });
     }
 
@@ -1612,6 +1627,7 @@ function handleBonusAnswer(chosenIdx) {
     fb.className = 'bonus-feedback ok';
     showToast(t('bonusCorrect'));
     renderHud();
+    triggerOnlineSync();
   } else {
     currentUser = saveCurrentUser((u) => {
       u.bonusQuiz = {
@@ -1677,15 +1693,9 @@ function renderAvatarPicker() {
   }
 }
 
-function renderRecordsModal() {
-  document.getElementById('rec-total-earned').textContent = String(currentUser?.totalEarned || 0);
-  document.getElementById('rec-solved').textContent = `${totalSolvedCount(currentUser)}/${ALL_LEVELS.length}`;
-  document.getElementById('rec-streak').textContent = String(currentUser?.bestStreak || 0);
-  document.getElementById('rec-nohint').textContent = String(currentUser?.noHintWins || 0);
-
+function renderLeaderboardRows(rows) {
   const listEl = document.getElementById('leaderboard-list');
   listEl.innerHTML = '';
-  const rows = getLeaderboard();
 
   rows.forEach((p, idx) => {
     const row = document.createElement('div');
@@ -1738,6 +1748,49 @@ function renderRecordsModal() {
     row.appendChild(right);
     listEl.appendChild(row);
   });
+}
+
+async function renderRecordsModal() {
+  document.getElementById('rec-total-earned').textContent = String(currentUser?.totalEarned || 0);
+  document.getElementById('rec-solved').textContent = `${totalSolvedCount(currentUser)}/${ALL_LEVELS.length}`;
+  document.getElementById('rec-streak').textContent = String(currentUser?.bestStreak || 0);
+  document.getElementById('rec-nohint').textContent = String(currentUser?.noHintWins || 0);
+
+  document.getElementById('tab-lb-global').classList.toggle('active', activeLbTab === 'global');
+  document.getElementById('tab-lb-local').classList.toggle('active', activeLbTab === 'local');
+
+  const guestNote = document.getElementById('lb-guest-note');
+  guestNote.classList.toggle('hidden', activeLbTab !== 'global' || (currentUser && !currentUser.isGuest));
+
+  const statusEl = document.getElementById('lb-status');
+  if (activeLbTab === 'local') {
+    statusEl.textContent = '';
+    renderLeaderboardRows(getLeaderboard());
+    return;
+  }
+
+  statusEl.textContent = t('lbLoading');
+  document.getElementById('leaderboard-list').innerHTML = '';
+
+  await triggerOnlineSync();
+  const res = await fetchGlobalLeaderboard(currentUser?.username, 50);
+
+  if (activeLbTab !== 'global') return;
+
+  if (!res.ok) {
+    statusEl.textContent = t('lbOfflineFallback');
+    renderLeaderboardRows(getLeaderboard());
+    return;
+  }
+
+  if (res.rows.length === 0) {
+    statusEl.textContent = t('lbEmptyGlobal');
+    renderLeaderboardRows([]);
+    return;
+  }
+
+  statusEl.textContent = t('lbOnlineStatus', res.rows.length);
+  renderLeaderboardRows(res.rows);
 }
 
 function renderLevelsModal() {
@@ -1938,6 +1991,16 @@ function wireEvents() {
     showToast(t('duelLinkCopied'));
   });
 
+  // Leaderboard Tabs
+  document.getElementById('tab-lb-global').addEventListener('click', () => {
+    activeLbTab = 'global';
+    renderRecordsModal();
+  });
+  document.getElementById('tab-lb-local').addEventListener('click', () => {
+    activeLbTab = 'local';
+    renderRecordsModal();
+  });
+
   // Shop Tabs
   const shopTabs = ['themes', 'avatars', 'medals'];
   shopTabs.forEach((tab) => {
@@ -2052,6 +2115,7 @@ function wireEvents() {
     closeModals();
     showToast(t('welcomeUser', currentUser.displayName));
     startCampaignLevel(currentUser.currentLevelIdx || 0);
+    triggerOnlineSync();
   });
 
   formReg.addEventListener('submit', async (e) => {
@@ -2074,6 +2138,7 @@ function wireEvents() {
     soundFX.playWin();
     showToast(t('welcomeUser', currentUser.displayName));
     startCampaignLevel(0);
+    triggerOnlineSync();
   });
 
   document.getElementById('btn-guest-play').addEventListener('click', () => {
@@ -2148,7 +2213,7 @@ function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker
-        .register('./sw.js?v=7')
+        .register('./sw.js?v=8')
         .then((reg) => reg.update().catch(() => {}))
         .catch(() => {});
     });
@@ -2177,6 +2242,7 @@ if (!currentUser) {
   }
 } else {
   startCampaignLevel(currentUser.currentLevelIdx || 0);
+  triggerOnlineSync();
   if (incomingSeed) {
     openDuelModal({
       seed: incomingSeed,
