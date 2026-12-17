@@ -1,14 +1,14 @@
-const CACHE_NAME = 'sityvis-kona-v4';
+const CACHE_NAME = 'sityvis-kona-v5';
 
 const CORE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
-  './levels-data.js',
-  './auth.js',
-  './i18n.js',
-  './sound.js',
+  './styles.css?v=5',
+  './app.js?v=5',
+  './levels-data.js?v=5',
+  './auth.js?v=5',
+  './i18n.js?v=5',
+  './sound.js?v=5',
   './manifest.webmanifest',
   './icons/favicon.svg',
   './icons/icon-192.png',
@@ -67,10 +67,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin HTML/JS/CSS: network-first with cache fallback so updates apply immediately
+  // Same-origin HTML/JS/CSS: bypass HTTP cache when online so updates apply immediately
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));

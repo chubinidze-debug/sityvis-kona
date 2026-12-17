@@ -1,6 +1,6 @@
-import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js';
-import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js';
-import { soundFX } from './sound.js';
+import { LEVELS, DIFFICULTY_TIERS, HINT_PRICES, GEORGIAN_LETTERS } from './levels-data.js?v=5';
+import { TRANSLATIONS, KEY_TO_GEORGIAN } from './i18n.js?v=5';
+import { soundFX } from './sound.js?v=5';
 import {
   AVATARS,
   getCurrentUser,
@@ -10,7 +10,7 @@ import {
   loginAsGuest,
   logoutUser,
   getLeaderboard,
-} from './auth.js';
+} from './auth.js?v=5';
 
 const PREFS_KEY = 'sityvis_kona_prefs_v2';
 
@@ -1144,7 +1144,10 @@ function wireEvents() {
 function registerServiceWorker() {
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      navigator.serviceWorker
+        .register('./sw.js?v=5')
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     });
   }
 }
